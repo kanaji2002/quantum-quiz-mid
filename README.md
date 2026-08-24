@@ -34,3 +34,6 @@ Open http://127.0.0.1:5001 in your browser.
 - `data/ch1.yaml` – `data/ch4.yaml`: question data (YAML). 30 questions each, with `ja`/`en`/`th` translations.
 - `static/images/ch1-4/`: figures extracted from the textbook PDF.
 - `quiz.db`: SQLite database auto-generated at runtime (wrong-answer log). Excluded via `.gitignore`.
+
+<img width="826" height="617" alt="image" src="https://github.com/user-attachments/assets/edda2895-bfcf-4656-9a05-6bfe7715d45f" />
+
