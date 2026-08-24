@@ -1,0 +1,845 @@
+chapter: "2"
+title:
+  ja: "複数量子ビット (Multi Qubit)"
+  en: "Multiple Qubits"
+  th: "หลายควอนตัมบิต (Multi Qubit)"
+questions:
+  - id: ch3_q01
+    question:
+      ja: "通常の古典ビットと同様に、N個の量子ビットからなるレジスタが表現できる異なる値の数はいくつか？"
+      en: "Just like with classical bits, how many distinct values can a register made of N qubits represent?"
+      th: "เช่นเดียวกับบิตแบบคลาสสิก รีจิสเตอร์ที่ประกอบด้วยควอนตัมบิตจำนวน N บิต สามารถแทนค่าที่แตกต่างกันได้กี่ค่า?"
+    image: null
+    options:
+      ja:
+        - "N個"
+        - "2N個"
+        - "N^2個"
+        - "2^N個"
+      en:
+        - "N"
+        - "2N"
+        - "N^2"
+        - "2^N"
+      th:
+        - "N ค่า"
+        - "2N ค่า"
+        - "N^2 ค่า"
+        - "2^N ค่า"
+    answer_index: 3
+    explanation:
+      ja: "N個の量子ビットのレジスタはN個の古典ビットと同じく2^N個の異なる値のうちの1つを表現できる。"
+      en: "Just like a register of N classical bits, a register of N qubits can represent one of 2^N distinct values."
+      th: "รีจิสเตอร์ที่มีควอนตัมบิต N บิต สามารถแทนค่าได้หนึ่งใน 2^N ค่าที่แตกต่างกัน เช่นเดียวกับรีจิสเตอร์ของบิตคลาสสิก N บิต"
+
+  - id: ch3_q02
+    question:
+      ja: "下図は1量子ビット、2量子ビット、3量子ビットに対する円表記(Figure 3-1)である。3量子ビットレジスタの状態を円表記で表すには、何個の円が必要か？"
+      en: "The figure below shows the circle notation for 1, 2, and 3 qubits (Figure 3-1). How many circles are needed to represent the state of a 3-qubit register in circle notation?"
+      th: "ภาพด้านล่างแสดงสัญกรณ์วงกลม (circle notation) สำหรับ 1 ควอนตัมบิต, 2 ควอนตัมบิต และ 3 ควอนตัมบิต (Figure 3-1) การแทนสถานะของรีจิสเตอร์ 3 ควอนตัมบิตด้วยสัญกรณ์วงกลมต้องใช้วงกลมกี่วง?"
+    image: "images/ch3/img-000.png"
+    options:
+      ja:
+        - "3個"
+        - "6個"
+        - "8個"
+        - "9個"
+      en:
+        - "3"
+        - "6"
+        - "8"
+        - "9"
+      th:
+        - "3 วง"
+        - "6 วง"
+        - "8 วง"
+        - "9 วง"
+    answer_index: 2
+    explanation:
+      ja: "N量子ビットには2^N個の円が必要であり、3量子ビットでは2^3=8個の円(|0〉〜|7〉)が用いられる。"
+      en: "N qubits require 2^N circles, so a 3-qubit register uses 2^3 = 8 circles (|0〉 through |7〉)."
+      th: "ควอนตัมบิต N บิตต้องใช้วงกลม 2^N วง ดังนั้นรีจิสเตอร์ 3 ควอนตัมบิตจึงใช้วงกลม 2^3 = 8 วง (|0〉 ถึง |7〉)"
+
+  - id: ch3_q03
+    question:
+      ja: "各量子ビットに独立した2つの円(|0〉と|1〉)を割り当てるという素朴な円表記の拡張には限界がある。本文が指摘するその限界とは何か？"
+      en: "A naive extension of circle notation assigns each qubit its own independent pair of circles (|0〉 and |1〉), but this approach has a limitation. What limitation does the text point out?"
+      th: "การขยายสัญกรณ์วงกลมแบบง่ายๆ โดยกำหนดวงกลมอิสระสองวง (|0〉 และ |1〉) ให้กับควอนตัมบิตแต่ละบิตนั้นมีข้อจำกัด ข้อจำกัดที่เนื้อหากล่าวถึงคืออะไร?"
+    image: null
+    options:
+      ja:
+        - "個々の量子ビットの重ね合わせを一切表現できない"
+        - "量子ビットのグループにまたがる重ね合わせ(もつれ)を表現できない場合がある"
+        - "位相を表現できない"
+        - "確率の合計が常に100%を超えてしまう"
+      en:
+        - "It cannot represent superposition of an individual qubit at all"
+        - "It can fail to represent superposition that spans a group of qubits (entanglement)"
+        - "It cannot represent phase"
+        - "The total probability always exceeds 100%"
+      th:
+        - "ไม่สามารถแทนการซ้อนทับ (superposition) ของควอนตัมบิตแต่ละบิตได้เลย"
+        - "อาจไม่สามารถแทนการซ้อนทับที่ครอบคลุมกลุ่มของควอนตัมบิต (การพัวพัน/entanglement) ได้"
+        - "ไม่สามารถแทนเฟส (phase) ได้"
+        - "ผลรวมของความน่าจะเป็นจะเกิน 100% เสมอ"
+    answer_index: 1
+    explanation:
+      ja: "個々の量子ビットに独立な円のペアを使うだけの素朴な表記では、1つの量子ビット単体の重ね合わせは表せても、複数量子ビットにまたがる重ね合わせ(もつれ)の一部は表現できない。"
+      en: "A naive notation that uses only an independent pair of circles for each qubit can represent the superposition of a single qubit on its own, but it cannot represent some superpositions that span multiple qubits (entanglement)."
+      th: "สัญกรณ์แบบง่ายที่ใช้เพียงวงกลมคู่อิสระสำหรับควอนตัมบิตแต่ละบิตสามารถแทนการซ้อนทับของควอนตัมบิตเดี่ยวได้ แต่ไม่สามารถแทนการซ้อนทับบางส่วนที่ครอบคลุมหลายควอนตัมบิต (การพัวพัน) ได้"
+
+  - id: ch3_q04
+    question:
+      ja: "下図(Figure 3-3)は3量子ビットレジスタが|0〉と|7〉の等しい重ね合わせにある状態を示している。この状態について正しい記述はどれか？"
+      en: "The figure below (Figure 3-3) shows a 3-qubit register in an equal superposition of |0〉 and |7〉. Which statement about this state is correct?"
+      th: "ภาพด้านล่าง (Figure 3-3) แสดงรีจิสเตอร์ 3 ควอนตัมบิตที่อยู่ในสถานะซ้อนทับเท่าๆ กันของ |0〉 และ |7〉 ข้อความใดเกี่ยวกับสถานะนี้ถูกต้อง?"
+    image: "images/ch3/img-003.png"
+    options:
+      ja:
+        - "3つの量子ビットそれぞれについて独立した円表記を書くことができる"
+        - "個々の量子ビットの状態としては記述できない、もつれた状態である"
+        - "読み出すと必ず異なる値の組み合わせが得られる"
+        - "HAD操作を1回適用するだけで得られる状態である"
+      en:
+        - "Independent circle notation can be written for each of the three qubits"
+        - "It is an entangled state that cannot be described as the states of individual qubits"
+        - "Reading it out always yields a combination of differing values"
+        - "It is a state obtained by applying just a single HAD operation"
+      th:
+        - "สามารถเขียนสัญกรณ์วงกลมอิสระสำหรับควอนตัมบิตทั้งสามบิตแยกกันได้"
+        - "เป็นสถานะพัวพัน (entangled) ที่ไม่สามารถอธิบายเป็นสถานะของควอนตัมบิตแต่ละบิตแยกกันได้"
+        - "เมื่ออ่านค่าจะได้ค่าที่ต่างกันเสมอ"
+        - "เป็นสถานะที่ได้จากการใช้ HAD เพียงครั้งเดียว"
+    answer_index: 1
+    explanation:
+      ja: "0と7は二進数で000と111であり、3つの量子ビットは読み出すと常に同じ値になるようもつれている。この相関は個々の量子ビットの独立した状態としては書き表せない。"
+      en: "0 and 7 are 000 and 111 in binary, and the three qubits are entangled so that reading them out always gives the same value for each. This correlation cannot be written as independent states of individual qubits."
+      th: "0 และ 7 ในเลขฐานสองคือ 000 และ 111 ควอนตัมบิตทั้งสามบิตพัวพันกันในลักษณะที่เมื่ออ่านค่าจะได้ค่าเดียวกันเสมอ ความสัมพันธ์นี้ไม่สามารถเขียนเป็นสถานะอิสระของควอนตัมบิตแต่ละบิตได้"
+
+  - id: ch3_q05
+    question:
+      ja: "エンタングルメント(もつれ)状態の生成について、本文の記述として正しいものはどれか？"
+      en: "Regarding the creation of entangled states, which statement matches the text?"
+      th: "เกี่ยวกับการสร้างสถานะพัวพัน (entanglement) ข้อความใดตรงกับเนื้อหา?"
+    image: null
+    options:
+      ja:
+        - "単一量子ビット操作だけからでも生成できる"
+        - "単一量子ビット操作だけからは生成できない"
+        - "READ操作を行うことで初めて生成される"
+        - "PHASE操作だけから必ず生成される"
+      en:
+        - "It can be created using only single-qubit operations"
+        - "It cannot be created using only single-qubit operations"
+        - "It is created only once a READ operation is performed"
+        - "It is always created from PHASE operations alone"
+      th:
+        - "สามารถสร้างได้จากการดำเนินการควอนตัมบิตเดี่ยวเท่านั้น"
+        - "ไม่สามารถสร้างได้จากการดำเนินการควอนตัมบิตเดี่ยวเท่านั้น"
+        - "จะถูกสร้างขึ้นก็ต่อเมื่อทำการ READ เท่านั้น"
+        - "จะถูกสร้างขึ้นจากการดำเนินการ PHASE เท่านั้นเสมอ"
+    answer_index: 1
+    explanation:
+      ja: "本文には「単一量子ビット操作だけからもつれた状態を生成することは不可能である」と明記されており、もつれの生成には複数量子ビット操作が必要となる。"
+      en: "The text explicitly states that it is impossible to create an entangled state from single-qubit operations alone; creating entanglement requires multi-qubit operations."
+      th: "เนื้อหาระบุไว้ชัดเจนว่าเป็นไปไม่ได้ที่จะสร้างสถานะพัวพันจากการดำเนินการควอนตัมบิตเดี่ยวเพียงอย่างเดียว การสร้างการพัวพันจำเป็นต้องใช้การดำเนินการที่เกี่ยวข้องกับหลายควอนตัมบิต"
+
+  - id: ch3_q06
+    question:
+      ja: "複数量子ビットレジスタに単一量子ビット操作(NOT・HAD・PHASEなど)を適用する際、円表記上でどの円同士が対になるかを決める考え方は何と呼ばれるか？"
+      en: "When applying a single-qubit operation (NOT, HAD, PHASE, etc.) to a multi-qubit register, what is the concept called that determines which circles are paired together in circle notation?"
+      th: "เมื่อใช้การดำเนินการควอนตัมบิตเดี่ยว (NOT, HAD, PHASE ฯลฯ) กับรีจิสเตอร์ที่มีหลายควอนตัมบิต แนวคิดที่ใช้กำหนดว่าวงกลมคู่ใดจะจับคู่กันในสัญกรณ์วงกลมเรียกว่าอะไร?"
+    image: null
+    options:
+      ja:
+        - "演算子ペア(operator pairs)"
+        - "位相キックバック"
+        - "フィデリティ"
+        - "スワップテスト"
+      en:
+        - "Operator pairs"
+        - "Phase kickback"
+        - "Fidelity"
+        - "Swap test"
+      th:
+        - "คู่ตัวดำเนินการ (operator pairs)"
+        - "การสะท้อนกลับของเฟส (phase kickback)"
+        - "ฟิเดลิตี (fidelity)"
+        - "การทดสอบสวอป (swap test)"
+    answer_index: 0
+    explanation:
+      ja: "対象となる量子ビットのビット値の分だけ値が異なる円同士を「演算子ペア」とし、そのペアに対してあたかも1量子ビットの|0〉,|1〉であるかのように操作を適用する。"
+      en: "Circles whose values differ by exactly the bit value of the target qubit are treated as an 'operator pair,' and the operation is applied to that pair as if it were the |0〉 and |1〉 of a single qubit."
+      th: "วงกลมที่มีค่าต่างกันตามค่าบิตของควอนตัมบิตเป้าหมายพอดีจะถูกจัดเป็น \"คู่ตัวดำเนินการ (operator pair)\" และการดำเนินการจะถูกใช้กับคู่นั้นราวกับว่าเป็น |0〉 และ |1〉 ของควอนตัมบิตเดี่ยว"
+
+  - id: ch3_q07
+    question:
+      ja: "3量子ビット以上のレジスタで、量子ビット0x4に対してNOT操作を適用する場合、演算子ペアを構成する2つの円の値はどのような関係にあるか？"
+      en: "In a register of 3 or more qubits, when applying a NOT operation to qubit 0x4, what relationship holds between the values of the two circles making up an operator pair?"
+      th: "ในรีจิสเตอร์ที่มีตั้งแต่ 3 ควอนตัมบิตขึ้นไป เมื่อใช้การดำเนินการ NOT กับควอนตัมบิต 0x4 ค่าของวงกลมสองวงที่ประกอบเป็นคู่ตัวดำเนินการมีความสัมพันธ์กันอย่างไร?"
+    image: null
+    options:
+      ja:
+        - "値の差がちょうど4である"
+        - "値の和が4である"
+        - "どちらも4の倍数である"
+        - "値の差が1である"
+      en:
+        - "Their values differ by exactly 4"
+        - "Their values sum to 4"
+        - "Both are multiples of 4"
+        - "Their values differ by 1"
+      th:
+        - "ค่าต่างกันพอดี 4"
+        - "ผลรวมของค่าเท่ากับ 4"
+        - "ทั้งสองค่าเป็นพหุคูณของ 4"
+        - "ค่าต่างกันพอดี 1"
+    answer_index: 0
+    explanation:
+      ja: "本文には「qubit 0x4を操作する場合、各ペアは値がちょうど4だけ異なる円を含む」と説明されている。"
+      en: "The text explains that when operating on qubit 0x4, each pair consists of circles whose values differ by exactly 4."
+      th: "เนื้อหาอธิบายว่าเมื่อดำเนินการกับควอนตัมบิต 0x4 แต่ละคู่จะประกอบด้วยวงกลมที่มีค่าต่างกันพอดี 4"
+
+  - id: ch3_q08
+    question:
+      ja: "単一量子ビットのPHASE操作を複数量子ビットレジスタのある1つの量子ビットに適用したとき、レジスタ全体の円のうち回転する円の割合はどうなるか？"
+      en: "When a single-qubit PHASE operation is applied to one qubit of a multi-qubit register, what fraction of the register's circles get rotated?"
+      th: "เมื่อใช้การดำเนินการ PHASE ของควอนตัมบิตเดี่ยวกับควอนตัมบิตหนึ่งบิตในรีจิสเตอร์ที่มีหลายควอนตัมบิต วงกลมในรีจิสเตอร์ทั้งหมดจะหมุนไปในสัดส่วนเท่าใด?"
+    image: null
+    options:
+      ja:
+        - "常に全ての円が回転する"
+        - "レジスタの値のちょうど半分に対応する円が回転する"
+        - "レジスタの値の4分の1に対応する円が回転する"
+        - "対象の量子ビット1個分の円しか回転しない"
+      en:
+        - "All circles are always rotated"
+        - "Circles corresponding to exactly half of the register's values are rotated"
+        - "Circles corresponding to a quarter of the register's values are rotated"
+        - "Only one circle, corresponding to the target qubit, is rotated"
+      th:
+        - "วงกลมทั้งหมดหมุนเสมอ"
+        - "วงกลมที่สอดคล้องกับครึ่งหนึ่งของค่ารีจิสเตอร์พอดีจะหมุน"
+        - "วงกลมที่สอดคล้องกับหนึ่งในสี่ของค่ารีจิสเตอร์จะหมุน"
+        - "หมุนเพียงวงกลมเดียวที่สอดคล้องกับควอนตัมบิตเป้าหมายเท่านั้น"
+    answer_index: 1
+    explanation:
+      ja: "単一量子ビットPHASE操作は、対象ビットが1であるレジスタの値、すなわちレジスタの値のちょうど半分に対応する円を回転させる。"
+      en: "A single-qubit PHASE operation rotates the circles corresponding to register values where the target bit is 1, which is exactly half of the register's values."
+      th: "การดำเนินการ PHASE ของควอนตัมบิตเดี่ยวจะหมุนวงกลมที่สอดคล้องกับค่ารีจิสเตอร์ซึ่งบิตเป้าหมายเป็น 1 นั่นคือครึ่งหนึ่งของค่ารีจิสเตอร์ทั้งหมดพอดี"
+
+  - id: ch3_q09
+    question:
+      ja: "下図(Figure 3-7)は3量子ビットレジスタの一部の状態を示している(|0〉33%, |1〉33%, |2〉0%, |3〉33%)。量子ビット0x1をREADしたとき、結果が1になる確率はいくらか？"
+      en: "The figure below (Figure 3-7) shows part of the state of a 3-qubit register (|0〉 33%, |1〉 33%, |2〉 0%, |3〉 33%). What is the probability of getting a result of 1 when READing qubit 0x1?"
+      th: "ภาพด้านล่าง (Figure 3-7) แสดงสถานะบางส่วนของรีจิสเตอร์ 3 ควอนตัมบิต (|0〉 33%, |1〉 33%, |2〉 0%, |3〉 33%) เมื่อทำการ READ ควอนตัมบิต 0x1 ความน่าจะเป็นที่ผลลัพธ์จะเป็น 1 คือเท่าใด?"
+    image: "images/ch3/img-009.png"
+    options:
+      ja:
+        - "33%"
+        - "50%"
+        - "66%"
+        - "100%"
+      en:
+        - "33%"
+        - "50%"
+        - "66%"
+        - "100%"
+      th:
+        - "33%"
+        - "50%"
+        - "66%"
+        - "100%"
+    answer_index: 2
+    explanation:
+      ja: "0x1ビットが1である値は|1〉と|3〉であり、それぞれの確率(33%+33%)を合計すると66%となる。図の右側でも66%で結果1が得られることが示されている。"
+      en: "The values for which bit 0x1 is 1 are |1〉 and |3〉, and adding their probabilities (33% + 33%) gives 66%. The right side of the figure also shows that a result of 1 is obtained with probability 66%."
+      th: "ค่าที่บิต 0x1 เป็น 1 คือ |1〉 และ |3〉 เมื่อรวมความน่าจะเป็นของทั้งสอง (33% + 33%) จะได้ 66% ด้านขวาของภาพก็แสดงให้เห็นเช่นกันว่าผลลัพธ์ 1 ได้ด้วยความน่าจะเป็น 66%"
+
+  - id: ch3_q10
+    question:
+      ja: "複数量子ビットレジスタの一部の量子ビットをREADした後に起こることとして、本文の説明に合致するものはどれか？"
+      en: "After READing some of the qubits of a multi-qubit register, which of the following matches what the text describes as happening?"
+      th: "หลังจากทำการ READ ควอนตัมบิตบางส่วนของรีจิสเตอร์ที่มีหลายควอนตัมบิต สิ่งที่เกิดขึ้นตามคำอธิบายในเนื้อหาคือข้อใด?"
+    image: null
+    options:
+      ja:
+        - "結果と矛盾する円がすべて消去され、残った円の面積(確率)の合計が100%になるよう再正規化される"
+        - "レジスタ全体が完全に消去され、以後どの量子ビットも操作できなくなる"
+        - "読み出されなかった量子ビットの位相情報だけが消去される"
+        - "読み出し結果に関わらずレジスタの状態は変化しない"
+      en:
+        - "All circles inconsistent with the result are erased, and the remaining circles' areas (probabilities) are renormalized to sum to 100%"
+        - "The entire register is completely erased, and no qubit can be operated on afterward"
+        - "Only the phase information of the qubits that were not read is erased"
+        - "The state of the register does not change regardless of the read-out result"
+      th:
+        - "วงกลมทั้งหมดที่ขัดแย้งกับผลลัพธ์จะถูกลบทิ้ง และพื้นที่ (ความน่าจะเป็น) ของวงกลมที่เหลือจะถูกปรับให้รวมกันเป็น 100% ใหม่"
+        - "รีจิสเตอร์ทั้งหมดจะถูกลบทิ้งอย่างสมบูรณ์ และไม่สามารถดำเนินการกับควอนตัมบิตใดๆ ได้อีกต่อไป"
+        - "เฉพาะข้อมูลเฟสของควอนตัมบิตที่ไม่ได้ถูกอ่านเท่านั้นที่จะถูกลบ"
+        - "สถานะของรีจิสเตอร์จะไม่เปลี่ยนแปลงไม่ว่าผลการอ่านจะเป็นอย่างไร"
+    answer_index: 0
+    explanation:
+      ja: "READ操作を行うと、得られた結果と両立しない値の円はすべて消去され、残った円の確率の合計が100%になるよう再正規化される。"
+      en: "When a READ operation is performed, all circles for values inconsistent with the obtained result are erased, and the remaining circles' probabilities are renormalized to sum to 100%."
+      th: "เมื่อทำการ READ วงกลมทั้งหมดที่มีค่าไม่สอดคล้องกับผลลัพธ์ที่ได้จะถูกลบทิ้ง และความน่าจะเป็นของวงกลมที่เหลือจะถูกปรับให้รวมกันเป็น 100% ใหม่"
+
+  - id: ch3_q11
+    question:
+      ja: "本文によれば、32量子ビットのシステムを完全な円表記で可視化しようとした場合、必要な円の数はおよそいくつになるか？"
+      en: "According to the text, roughly how many circles would be needed to fully visualize a 32-qubit system in circle notation?"
+      th: "ตามเนื้อหา หากต้องการแสดงระบบ 32 ควอนตัมบิตด้วยสัญกรณ์วงกลมอย่างสมบูรณ์ จะต้องใช้วงกลมประมาณกี่วง?"
+    image: null
+    options:
+      ja:
+        - "約32個"
+        - "約1,024個"
+        - "約100万個"
+        - "約4,294,967,296個(約43億個)"
+      en:
+        - "About 32"
+        - "About 1,024"
+        - "About 1 million"
+        - "About 4,294,967,296 (about 4.3 billion)"
+      th:
+        - "ประมาณ 32 วง"
+        - "ประมาณ 1,024 วง"
+        - "ประมาณ 1 ล้านวง"
+        - "ประมาณ 4,294,967,296 วง (ประมาณ 4.3 พันล้านวง)"
+    answer_index: 3
+    explanation:
+      ja: "本文には「32量子ビットのシステムには4,294,967,296個の円がある」と明記されており、これは2^32に等しい。"
+      en: "The text explicitly states that a 32-qubit system has 4,294,967,296 circles, which is equal to 2^32."
+      th: "เนื้อหาระบุไว้ชัดเจนว่าระบบ 32 ควอนตัมบิตมีวงกลม 4,294,967,296 วง ซึ่งเท่ากับ 2^32"
+
+  - id: ch3_q12
+    question:
+      ja: "本文で説明されている「qubyte(8量子ビットのまとまり)」の各量子ビットのラベリング規則として正しいものはどれか？"
+      en: "What is the correct labeling convention, as explained in the text, for each qubit in a 'qubyte' (a group of 8 qubits)?"
+      th: "กฎการติดป้ายกำกับควอนตัมบิตแต่ละบิตของ \"qubyte\" (กลุ่มของ 8 ควอนตัมบิต) ตามที่อธิบายในเนื้อหาคือข้อใด?"
+    image: null
+    options:
+      ja:
+        - "各量子ビットが表す2進のビット値を16進数表記(0x1, 0x2, 0x4, 0x8, ...)でラベル付けする"
+        - "各量子ビットを常にqubit 1, qubit 2, ...という連番でラベル付けする"
+        - "各量子ビットに対応する確率をパーセントでラベル付けする"
+        - "各量子ビットの位相角度でラベル付けする"
+      en:
+        - "Label each qubit with the hexadecimal representation (0x1, 0x2, 0x4, 0x8, ...) of the binary bit value it represents"
+        - "Always label each qubit with sequential numbers, qubit 1, qubit 2, ..."
+        - "Label each qubit with the probability it corresponds to, as a percentage"
+        - "Label each qubit with its phase angle"
+      th:
+        - "ติดป้ายกำกับควอนตัมบิตแต่ละบิตด้วยเลขฐานสิบหก (0x1, 0x2, 0x4, 0x8, ...) ที่สอดคล้องกับค่าบิตฐานสองที่บิตนั้นแทน"
+        - "ติดป้ายกำกับควอนตัมบิตแต่ละบิตด้วยหมายเลขต่อเนื่องเสมอ เช่น qubit 1, qubit 2, ..."
+        - "ติดป้ายกำกับควอนตัมบิตแต่ละบิตด้วยความน่าจะเป็นที่สอดคล้องกันเป็นเปอร์เซ็นต์"
+        - "ติดป้ายกำกับควอนตัมบิตแต่ละบิตด้วยมุมเฟสของบิตนั้น"
+    answer_index: 0
+    explanation:
+      ja: "本文では複数量子ビット回路を描く際、各量子ビットをその表す2進のビット値に対応する16進数表記(0x1, 0x2, 0x4など)でラベル付けする慣習が紹介されている。"
+      en: "The text introduces the convention, used when drawing multi-qubit circuits, of labeling each qubit with the hexadecimal notation (such as 0x1, 0x2, 0x4) corresponding to the binary bit value it represents."
+      th: "เนื้อหาแนะนำธรรมเนียมปฏิบัติในการวาดวงจรที่มีหลายควอนตัมบิต โดยติดป้ายกำกับควอนตัมบิตแต่ละบิตด้วยเลขฐานสิบหก (เช่น 0x1, 0x2, 0x4) ที่สอดคล้องกับค่าบิตฐานสองที่บิตนั้นแทน"
+
+  - id: ch3_q13
+    question:
+      ja: "CNOT操作の説明として最も適切なものはどれか？"
+      en: "Which of the following best describes the CNOT operation?"
+      th: "ข้อใดอธิบายการดำเนินการ CNOT ได้ถูกต้องที่สุด?"
+    image: null
+    options:
+      ja:
+        - "2つの量子ビットを常に無条件で交換する"
+        - "条件量子ビットの値が1のときのみ、対象量子ビットにNOT操作を適用する"
+        - "条件量子ビットの値が0のときのみ、対象量子ビットにNOT操作を適用する"
+        - "3つの量子ビットを必要とする操作である"
+      en:
+        - "It always swaps two qubits unconditionally"
+        - "It applies a NOT operation to the target qubit only when the control qubit's value is 1"
+        - "It applies a NOT operation to the target qubit only when the control qubit's value is 0"
+        - "It is an operation that requires three qubits"
+      th:
+        - "สลับควอนตัมบิตสองบิตโดยไม่มีเงื่อนไขเสมอ"
+        - "ใช้การดำเนินการ NOT กับควอนตัมบิตเป้าหมาย เฉพาะเมื่อค่าของควอนตัมบิตควบคุมเป็น 1 เท่านั้น"
+        - "ใช้การดำเนินการ NOT กับควอนตัมบิตเป้าหมาย เฉพาะเมื่อค่าของควอนตัมบิตควบคุมเป็น 0 เท่านั้น"
+        - "เป็นการดำเนินการที่ต้องใช้ควอนตัมบิตสามบิต"
+    answer_index: 1
+    explanation:
+      ja: "CNOTは「条件量子ビットの値が1である場合に限り、対象量子ビットにNOTを適用する」というif文的な条件付き操作として説明されている。"
+      en: "CNOT is described as an if-statement-like conditional operation: 'apply NOT to the target qubit only if the control qubit's value is 1.'"
+      th: "CNOT ถูกอธิบายว่าเป็นการดำเนินการแบบมีเงื่อนไขคล้ายประโยค if กล่าวคือ \"ใช้ NOT กับควอนตัมบิตเป้าหมายก็ต่อเมื่อค่าของควอนตัมบิตควบคุมเป็น 1 เท่านั้น\""
+
+  - id: ch3_q14
+    question:
+      ja: "CNOTの回路記号について、本文の説明として正しいものはどれか？"
+      en: "Regarding the circuit symbol for CNOT, which statement matches the text's explanation?"
+      th: "สัญลักษณ์วงจรของ CNOT ตามคำอธิบายในเนื้อหาคือข้อใด?"
+    image: null
+    options:
+      ja:
+        - "2本の平行線を交差させることで表す"
+        - "2つの量子ビットを線で結び、塗りつぶした点で制御量子ビットを、NOT記号で対象量子ビットを示す"
+        - "2つのH(HAD)記号を線で結んで表す"
+        - "φの記号を2つ線で結んで表す"
+      en:
+        - "It is shown by crossing two parallel lines"
+        - "The two qubits are connected by a line, with a filled dot marking the control qubit and a NOT symbol marking the target qubit"
+        - "It is shown by connecting two H (HAD) symbols with a line"
+        - "It is shown by connecting two φ symbols with a line"
+      th:
+        - "แสดงด้วยเส้นขนานสองเส้นที่ตัดกัน"
+        - "เชื่อมควอนตัมบิตสองบิตด้วยเส้น โดยใช้จุดทึบแสดงควอนตัมบิตควบคุม และสัญลักษณ์ NOT แสดงควอนตัมบิตเป้าหมาย"
+        - "แสดงด้วยสัญลักษณ์ H (HAD) สองตัวเชื่อมกันด้วยเส้น"
+        - "แสดงด้วยสัญลักษณ์ φ สองตัวเชื่อมกันด้วยเส้น"
+    answer_index: 1
+    explanation:
+      ja: "CNOTの回路記号は、2つの量子ビットを線で接続し、塗りつぶした点(制御量子ビット)とNOT記号(⊕、対象量子ビット)で条件付き操作を表す。"
+      en: "The circuit symbol for CNOT connects the two qubits with a line and represents the conditional operation with a filled dot (control qubit) and a NOT symbol (⊕, target qubit)."
+      th: "สัญลักษณ์วงจรของ CNOT เชื่อมควอนตัมบิตสองบิตด้วยเส้น และแสดงการดำเนินการแบบมีเงื่อนไขด้วยจุดทึบ (ควอนตัมบิตควบคุม) และสัญลักษณ์ NOT (⊕ ควอนตัมบิตเป้าหมาย)"
+
+  - id: ch3_q15
+    question:
+      ja: "下図(Figure 3-14)は、量子ビットaにHADを適用した後、aを制御としてbにCNOTを適用した結果を示している。初期状態が|0〉|0〉(=|0〉)のとき、この操作後のレジスタの状態はどうなるか？"
+      en: "The figure below (Figure 3-14) shows the result of applying HAD to qubit a, then applying CNOT to b with a as the control. If the initial state is |0〉|0〉 (= |0〉), what is the state of the register after this operation?"
+      th: "ภาพด้านล่าง (Figure 3-14) แสดงผลลัพธ์ของการใช้ HAD กับควอนตัมบิต a แล้วใช้ CNOT กับ b โดยมี a เป็นตัวควบคุม หากสถานะเริ่มต้นคือ |0〉|0〉 (= |0〉) สถานะของรีจิสเตอร์หลังการดำเนินการนี้คืออะไร?"
+    image: "images/ch3/img-018.png"
+    options:
+      ja:
+        - "|0〉と|1〉の等しい重ね合わせ"
+        - "|0〉と|3〉の等しい重ね合わせ(ベルペア)"
+        - "|1〉と|2〉の等しい重ね合わせ"
+        - "確定した状態|3〉"
+      en:
+        - "An equal superposition of |0〉 and |1〉"
+        - "An equal superposition of |0〉 and |3〉 (a Bell pair)"
+        - "An equal superposition of |1〉 and |2〉"
+        - "The definite state |3〉"
+      th:
+        - "การซ้อนทับเท่าๆ กันของ |0〉 และ |1〉"
+        - "การซ้อนทับเท่าๆ กันของ |0〉 และ |3〉 (คู่เบลล์/Bell pair)"
+        - "การซ้อนทับเท่าๆ กันของ |1〉 และ |2〉"
+        - "สถานะที่แน่นอน |3〉"
+    answer_index: 1
+    explanation:
+      ja: "aにHADをかけると|0〉と|1〉の重ね合わせになり、続いてaを制御としたCNOTでbをフリップすると、|0〉(=00)と|3〉(=11)の等しい重ね合わせであるベルペアが得られる。"
+      en: "Applying HAD to a produces a superposition of |0〉 and |1〉; then flipping b with a CNOT controlled by a produces an equal superposition of |0〉 (=00) and |3〉 (=11), which is a Bell pair."
+      th: "การใช้ HAD กับ a ทำให้เกิดการซ้อนทับของ |0〉 และ |1〉 จากนั้นการพลิก b ด้วย CNOT ที่ควบคุมโดย a จะได้การซ้อนทับเท่าๆ กันของ |0〉 (=00) และ |3〉 (=11) ซึ่งคือคู่เบลล์ (Bell pair)"
+
+  - id: ch3_q16
+    question:
+      ja: "ベルペア(Bell pair)の2つの量子ビットを読み出したとき、その結果について正しい記述はどれか？"
+      en: "When the two qubits of a Bell pair are read out, which statement about the result is correct?"
+      th: "เมื่ออ่านค่าควอนตัมบิตทั้งสองบิตของคู่เบลล์ (Bell pair) ข้อความใดเกี่ยวกับผลลัพธ์ถูกต้อง?"
+    image: null
+    options:
+      ja:
+        - "常に00が得られる"
+        - "常に11が得られる"
+        - "00か11のどちらかがそれぞれ50%の確率で得られ、2つの結果は必ず一致する"
+        - "00, 01, 10, 11がそれぞれ25%の確率で得られる"
+      en:
+        - "00 is always obtained"
+        - "11 is always obtained"
+        - "Either 00 or 11 is obtained, each with 50% probability, and the two results always agree"
+        - "00, 01, 10, and 11 are each obtained with 25% probability"
+      th:
+        - "ได้ 00 เสมอ"
+        - "ได้ 11 เสมอ"
+        - "ได้ 00 หรือ 11 อย่างใดอย่างหนึ่งด้วยความน่าจะเป็น 50% เท่ากัน และผลลัพธ์ทั้งสองบิตจะตรงกันเสมอ"
+        - "ได้ 00, 01, 10, 11 แต่ละแบบด้วยความน่าจะเป็น 25%"
+    answer_index: 2
+    explanation:
+      ja: "ベルペアを読み出すと結果はランダムだが、常に一致する(00または11)。それぞれの確率は50%である。"
+      en: "Reading out a Bell pair gives a random result, but the two bits always agree (00 or 11), each with 50% probability."
+      th: "การอ่านค่าคู่เบลล์ให้ผลลัพธ์แบบสุ่ม แต่บิตทั้งสองจะตรงกันเสมอ (00 หรือ 11) แต่ละกรณีมีความน่าจะเป็น 50%"
+
+  - id: ch3_q17
+    question:
+      ja: "CNOT操作の可逆性(reversibility)について、本文の説明として正しいものはどれか？"
+      en: "Regarding the reversibility of the CNOT operation, which statement matches the text's explanation?"
+      th: "เกี่ยวกับความสามารถในการย้อนกลับ (reversibility) ของการดำเนินการ CNOT ข้อความใดตรงกับคำอธิบายในเนื้อหา?"
+    image: null
+    options:
+      ja:
+        - "CNOTを2回続けて適用すると、レジスタは元の状態に戻る"
+        - "CNOTは不可逆な操作であり、決して元に戻せない"
+        - "CNOTを3回適用すると元の状態に戻る"
+        - "可逆性は条件量子ビットの値によって変化する"
+      en:
+        - "Applying CNOT twice in succession returns the register to its original state"
+        - "CNOT is an irreversible operation and can never be undone"
+        - "Applying CNOT three times returns the register to its original state"
+        - "Its reversibility depends on the value of the control qubit"
+      th:
+        - "การใช้ CNOT สองครั้งติดต่อกันจะทำให้รีจิสเตอร์กลับสู่สถานะเดิม"
+        - "CNOT เป็นการดำเนินการที่ย้อนกลับไม่ได้และไม่สามารถกลับสู่สถานะเดิมได้เลย"
+        - "การใช้ CNOT สามครั้งจะทำให้รีจิสเตอร์กลับสู่สถานะเดิม"
+        - "ความสามารถในการย้อนกลับขึ้นอยู่กับค่าของควอนตัมบิตควบคุม"
+    answer_index: 0
+    explanation:
+      ja: "NOTと同様、CNOTは自分自身の逆演算である。同じCNOT操作を2回適用すると、複数量子ビットレジスタは初期状態に戻る。"
+      en: "Like NOT, CNOT is its own inverse operation. Applying the same CNOT operation twice returns the multi-qubit register to its initial state."
+      th: "เช่นเดียวกับ NOT, CNOT เป็นตัวดำเนินการผกผันของตัวมันเอง การใช้การดำเนินการ CNOT เดียวกันสองครั้งจะทำให้รีจิสเตอร์ที่มีหลายควอนตัมบิตกลับสู่สถานะเริ่มต้น"
+
+  - id: ch3_q18
+    question:
+      ja: "CPHASE(θ)操作がCNOTと比べて持つ特徴的な性質として、本文が挙げているものはどれか？"
+      en: "What characteristic property does the text attribute to the CPHASE(θ) operation compared to CNOT?"
+      th: "คุณสมบัติเฉพาะของการดำเนินการ CPHASE(θ) เมื่อเทียบกับ CNOT ที่เนื้อหากล่าวถึงคือข้อใด?"
+    image: null
+    options:
+      ja:
+        - "どちらの量子ビットを制御・対象と見なしても操作の結果が同じになる対称性を持つ"
+        - "常に180度だけ回転させる"
+        - "条件量子ビットの値が0のときのみ作用する"
+        - "3つ以上の量子ビットが無いと定義できない"
+      en:
+        - "It has a symmetry such that the result is the same regardless of which qubit is considered the control and which is the target"
+        - "It always rotates by exactly 180 degrees"
+        - "It acts only when the control qubit's value is 0"
+        - "It cannot be defined without three or more qubits"
+      th:
+        - "มีความสมมาตรที่ทำให้ผลลัพธ์เหมือนกันไม่ว่าจะถือว่าควอนตัมบิตใดเป็นตัวควบคุมและควอนตัมบิตใดเป็นเป้าหมาย"
+        - "หมุนเป็นมุม 180 องศาเสมอ"
+        - "ทำงานเฉพาะเมื่อค่าของควอนตัมบิตควบคุมเป็น 0 เท่านั้น"
+        - "ไม่สามารถนิยามได้หากไม่มีควอนตัมบิตตั้งแต่สามบิตขึ้นไป"
+    answer_index: 0
+    explanation:
+      ja: "CPHASEは他の多くの条件付き操作とは異なり、入力に関して対称性を持ち、どちらの量子ビットを制御・対象と考えても操作結果は同じになる。"
+      en: "Unlike many other conditional operations, CPHASE is symmetric with respect to its inputs — the result is the same regardless of which qubit is considered the control and which is considered the target."
+      th: "ต่างจากการดำเนินการแบบมีเงื่อนไขอื่นๆ ส่วนใหญ่ CPHASE มีความสมมาตรต่ออินพุต กล่าวคือผลลัพธ์จะเหมือนกันไม่ว่าจะถือว่าควอนตัมบิตใดเป็นตัวควบคุมและควอนตัมบิตใดเป็นเป้าหมาย"
+
+  - id: ch3_q19
+    question:
+      ja: "θ=180°としたCPHASE(180)には専用の名前と簡略化された記号が与えられている。その名前は何か？"
+      en: "CPHASE(180), i.e., CPHASE with θ=180°, is given a dedicated name and a simplified symbol. What is that name?"
+      th: "CPHASE(180) หรือ CPHASE ที่ θ=180° ได้รับชื่อเฉพาะและสัญลักษณ์แบบย่อ ชื่อนั้นคืออะไร?"
+    image: null
+    options:
+      ja:
+        - "CX"
+        - "CZ"
+        - "CY"
+        - "CNOT2"
+      en:
+        - "CX"
+        - "CZ"
+        - "CY"
+        - "CNOT2"
+      th:
+        - "CX"
+        - "CZ"
+        - "CY"
+        - "CNOT2"
+    answer_index: 1
+    explanation:
+      ja: "QPUプログラムでよく使われるθ=180°のCPHASEには専用の名前CZと、両方の量子ビットに黒丸をつけて線で結ぶ簡略化された記号が与えられている。"
+      en: "The CPHASE with θ=180°, which is commonly used in QPU programs, is given the dedicated name CZ, along with a simplified symbol consisting of a filled dot on both qubits connected by a line."
+      th: "CPHASE ที่ θ=180° ซึ่งมักใช้ในโปรแกรม QPU ได้รับชื่อเฉพาะว่า CZ พร้อมสัญลักษณ์แบบย่อที่ใช้จุดทึบบนควอนตัมบิตทั้งสองบิตเชื่อมกันด้วยเส้น"
+
+  - id: ch3_q20
+    question:
+      ja: "CZ操作は、HAD操作とCNOT操作を使ってどのように構成できるか？"
+      en: "How can the CZ operation be constructed using HAD and CNOT operations?"
+      th: "การดำเนินการ CZ สามารถสร้างขึ้นได้อย่างไรโดยใช้การดำเนินการ HAD และ CNOT?"
+    image: null
+    options:
+      ja:
+        - "対象量子ビットの前後をHADで挟み、間にCNOTを配置することで構成できる"
+        - "CNOTだけを3回繰り返すことで構成できる"
+        - "HADを対象量子ビットに3回適用するだけで構成できる"
+        - "PHASE操作のみから構成される"
+      en:
+        - "By sandwiching the target qubit with HAD before and after, with CNOT in between"
+        - "By repeating CNOT alone three times"
+        - "By applying HAD to the target qubit three times only"
+        - "It is constructed from PHASE operations alone"
+      th:
+        - "โดยใช้ HAD ประกบควอนตัมบิตเป้าหมายทั้งก่อนและหลัง โดยมี CNOT อยู่ตรงกลาง"
+        - "โดยใช้ CNOT ซ้ำสามครั้งเท่านั้น"
+        - "โดยใช้ HAD กับควอนตัมบิตเป้าหมายสามครั้งเท่านั้น"
+        - "สร้างขึ้นจากการดำเนินการ PHASE เท่านั้น"
+    answer_index: 0
+    explanation:
+      ja: "図3-17に示されるように、CZは対象量子ビットにHAD、CNOT、HADの順で操作を適用することで構成できる(単一量子ビットのZがHAD-NOT-HADで作れるのと同様の考え方)。"
+      en: "As shown in Figure 3-17, CZ can be constructed by applying HAD, CNOT, and HAD in that order to the target qubit (the same idea as how a single-qubit Z can be built from HAD-NOT-HAD)."
+      th: "ดังที่แสดงใน Figure 3-17 สามารถสร้าง CZ ได้โดยใช้ HAD, CNOT และ HAD ตามลำดับกับควอนตัมบิตเป้าหมาย (แนวคิดเดียวกับการสร้าง Z ของควอนตัมบิตเดี่ยวจาก HAD-NOT-HAD)"
+
+  - id: ch3_q21
+    question:
+      ja: "下図(Figure 3-19)は位相キックバックの回路実行後のRegister 1(2量子ビット)とRegister 2(1量子ビット)の状態を示している。この回路が示す「意外な」現象とは何か？"
+      en: "The figure below (Figure 3-19) shows the state of Register 1 (2 qubits) and Register 2 (1 qubit) after executing the phase kickback circuit. What is the 'surprising' phenomenon this circuit demonstrates?"
+      th: "ภาพด้านล่าง (Figure 3-19) แสดงสถานะของ Register 1 (2 ควอนตัมบิต) และ Register 2 (1 ควอนตัมบิต) หลังจากดำเนินการวงจรการสะท้อนกลับของเฟส (phase kickback) ปรากฏการณ์ที่ \"น่าประหลาดใจ\" ที่วงจรนี้แสดงให้เห็นคืออะไร?"
+    image: "images/ch3/img-026.png"
+    options:
+      ja:
+        - "Register 2に適用しようとした位相回転が、条件として使ったRegister 1側の値にも反映されてしまう"
+        - "Register 2が完全に消去されてしまう"
+        - "Register 1とRegister 2がもつれてしまう"
+        - "Register 1の確率分布が均一でなくなる"
+      en:
+        - "The phase rotation intended for Register 2 also ends up being reflected in the corresponding values on the Register 1 side, which was used as the control"
+        - "Register 2 is completely erased"
+        - "Register 1 and Register 2 become entangled"
+        - "Register 1's probability distribution becomes non-uniform"
+      th:
+        - "การหมุนเฟสที่ตั้งใจใช้กับ Register 2 กลับไปปรากฏในค่าที่สอดคล้องกันของ Register 1 ซึ่งถูกใช้เป็นตัวควบคุมด้วย"
+        - "Register 2 ถูกลบทิ้งไปโดยสมบูรณ์"
+        - "Register 1 และ Register 2 เกิดการพัวพันกัน"
+        - "การกระจายความน่าจะเป็นของ Register 1 ไม่สม่ำเสมออีกต่อไป"
+    answer_index: 0
+    explanation:
+      ja: "Register 1を制御としてRegister 2に位相回転を適用したはずが、その回転がRegister 1側の対応する値にも「キックバック」され、Register 1の位相が変化するという現象が起きる。これが位相キックバックである。"
+      en: "Although the phase rotation was meant to be applied to Register 2 with Register 1 as the control, that rotation gets 'kicked back' onto the corresponding values on the Register 1 side, changing Register 1's phase. This is phase kickback."
+      th: "แม้ว่าการหมุนเฟสจะตั้งใจใช้กับ Register 2 โดยมี Register 1 เป็นตัวควบคุม แต่การหมุนนั้นกลับ \"สะท้อนกลับ (kicked back)\" ไปยังค่าที่สอดคล้องกันใน Register 1 ทำให้เฟสของ Register 1 เปลี่ยนแปลงไป นี่คือปรากฏการณ์การสะท้อนกลับของเฟส (phase kickback)"
+
+  - id: ch3_q22
+    question:
+      ja: "位相キックバックのトリックを機能させるために、対象とする側(操作をかける側)のレジスタをあらかじめどの値に初期化しておく必要があるか？"
+      en: "For the phase kickback trick to work, what value must the target register (the one the operation is applied to) be initialized to beforehand?"
+      th: "เพื่อให้กลวิธีการสะท้อนกลับของเฟสทำงานได้ รีจิสเตอร์เป้าหมาย (ฝั่งที่ถูกดำเนินการ) จะต้องถูกกำหนดค่าเริ่มต้นเป็นค่าใดล่วงหน้า?"
+    image: null
+    options:
+      ja:
+        - "|0〉の値"
+        - "|1〉の値"
+        - "|0〉と|1〉の等しい重ね合わせ"
+        - "初期化は不要でどんな値でもよい"
+      en:
+        - "The value |0〉"
+        - "The value |1〉"
+        - "An equal superposition of |0〉 and |1〉"
+        - "No initialization is needed; any value works"
+      th:
+        - "ค่า |0〉"
+        - "ค่า |1〉"
+        - "การซ้อนทับเท่าๆ กันของ |0〉 และ |1〉"
+        - "ไม่จำเป็นต้องกำหนดค่าเริ่มต้น ใช้ค่าใดก็ได้"
+    answer_index: 1
+    explanation:
+      ja: "本文には「位相キックバックが機能するためには、常に第2レジスタを|1〉の値に初期化しておく必要がある」と明記されている。"
+      en: "The text explicitly states that for phase kickback to work, the second register must always be initialized to the value |1〉."
+      th: "เนื้อหาระบุไว้ชัดเจนว่าเพื่อให้การสะท้อนกลับของเฟสทำงานได้ จะต้องกำหนดค่าเริ่มต้นของรีจิสเตอร์ที่สองเป็นค่า |1〉 เสมอ"
+
+  - id: ch3_q23
+    question:
+      ja: "位相キックバックの例では2つのレジスタ間で2量子ビット操作が行われているにもかかわらず、もつれは生成されないと説明されている。その理由として本文が挙げているものはどれか？"
+      en: "In the phase kickback example, even though a 2-qubit operation is performed between the two registers, it is explained that no entanglement is created. What reason does the text give for this?"
+      th: "ในตัวอย่างการสะท้อนกลับของเฟส แม้ว่าจะมีการดำเนินการ 2 ควอนตัมบิตระหว่างรีจิสเตอร์ทั้งสอง แต่มีการอธิบายว่าไม่เกิดการพัวพันขึ้น เหตุผลที่เนื้อหากล่าวถึงคือข้อใด?"
+    image: null
+    options:
+      ja:
+        - "操作対象のレジスタ(第2レジスタ)が重ね合わせ状態になっていないため、その(全体)位相は変化せず、両レジスタを分離した状態として表現できるから"
+        - "使用した操作がCNOTではなくCPHASEだったから"
+        - "回転角度が90度未満だったから"
+        - "第1レジスタが1量子ビットしかないから"
+      en:
+        - "Because the target register (Register 2) is not in a superposition, its overall phase does not change, so both registers can still be expressed as separate states"
+        - "Because the operation used was CPHASE rather than CNOT"
+        - "Because the rotation angle was less than 90 degrees"
+        - "Because Register 1 has only a single qubit"
+      th:
+        - "เนื่องจากรีจิสเตอร์เป้าหมาย (Register 2) ไม่อยู่ในสถานะซ้อนทับ เฟสโดยรวมของมันจึงไม่เปลี่ยนแปลง ทำให้ยังสามารถแสดงรีจิสเตอร์ทั้งสองเป็นสถานะแยกจากกันได้"
+        - "เพราะการดำเนินการที่ใช้คือ CPHASE ไม่ใช่ CNOT"
+        - "เพราะมุมการหมุนน้อยกว่า 90 องศา"
+        - "เพราะ Register 1 มีเพียงควอนตัมบิตเดียว"
+    answer_index: 0
+    explanation:
+      ja: "第2レジスタは重ね合わせ状態にないため、その全体位相は不変であり、結果として2つのレジスタは分離した状態のまま表現でき、もつれは生成されない。"
+      en: "Since Register 2 is not in a superposition, its overall phase remains unchanged; as a result, the two registers can still be expressed as separate states, and no entanglement is created."
+      th: "เนื่องจาก Register 2 ไม่อยู่ในสถานะซ้อนทับ เฟสโดยรวมของมันจึงไม่เปลี่ยนแปลง ผลก็คือรีจิสเตอร์ทั้งสองยังคงสามารถแสดงเป็นสถานะแยกจากกันได้ และไม่เกิดการพัวพันขึ้น"
+
+  - id: ch3_q24
+    question:
+      ja: "CCNOT(トフォリゲート)操作を、条件文のような形で解釈するとどのようになるか？"
+      en: "How can the CCNOT (Toffoli gate) operation be interpreted in the form of a conditional statement?"
+      th: "การดำเนินการ CCNOT (ประตูโทโฟลี/Toffoli gate) เมื่อตีความในรูปแบบประโยคเงื่อนไขจะเป็นอย่างไร?"
+    image: null
+    options:
+      ja:
+        - "AがBならばCにNOTを適用する"
+        - "AとBの両方が1ならばCをフリップする"
+        - "AまたはBのどちらか一方が1ならばCをフリップする"
+        - "Aが0でBが1のときのみCをフリップする"
+      en:
+        - "If A equals B, apply NOT to C"
+        - "If both A and B are 1, flip C"
+        - "If either A or B is 1, flip C"
+        - "Flip C only when A is 0 and B is 1"
+      th:
+        - "ถ้า A เท่ากับ B ให้ใช้ NOT กับ C"
+        - "ถ้าทั้ง A และ B เป็น 1 ให้พลิก C"
+        - "ถ้า A หรือ B ตัวใดตัวหนึ่งเป็น 1 ให้พลิก C"
+        - "พลิก C เฉพาะเมื่อ A เป็น 0 และ B เป็น 1 เท่านั้น"
+    answer_index: 1
+    explanation:
+      ja: "CCNOTは「AかつBならばCをフリップする」というAND論理を実装する操作として解釈できると本文で説明されている。"
+      en: "The text explains that CCNOT can be interpreted as implementing AND logic: 'if A and B, flip C.'"
+      th: "เนื้อหาอธิบายว่า CCNOT สามารถตีความได้ว่าเป็นการทำตรรกะ AND กล่าวคือ \"ถ้า A และ B ให้พลิก C\""
+
+  - id: ch3_q25
+    question:
+      ja: "本文によれば、NOT操作に条件量子ビットを1つずつ追加してCNOT、CCNOTとしていくと、円表記において影響を受ける演算子ペアの数はどのように変化していくか？"
+      en: "According to the text, as control qubits are added one by one to a NOT operation to form CNOT, then CCNOT, and so on, how does the number of affected operator pairs in circle notation change?"
+      th: "ตามเนื้อหา เมื่อเพิ่มควอนตัมบิตควบคุมให้กับการดำเนินการ NOT ทีละบิตจนกลายเป็น CNOT แล้วเป็น CCNOT จำนวนคู่ตัวดำเนินการที่ได้รับผลกระทบในสัญกรณ์วงกลมจะเปลี่ยนแปลงอย่างไร?"
+    image: null
+    options:
+      ja:
+        - "条件を追加するたびに変化しない"
+        - "条件を1つ追加するごとに半分になる"
+        - "条件を1つ追加するごとに2倍になる"
+        - "条件を1つ追加するごとにゼロになる"
+      en:
+        - "It does not change no matter how many conditions are added"
+        - "It is halved with each additional condition"
+        - "It doubles with each additional condition"
+        - "It becomes zero with each additional condition"
+      th:
+        - "ไม่เปลี่ยนแปลงไม่ว่าจะเพิ่มเงื่อนไขกี่ครั้งก็ตาม"
+        - "ลดลงครึ่งหนึ่งทุกครั้งที่เพิ่มเงื่อนไขหนึ่งข้อ"
+        - "เพิ่มขึ้นเป็นสองเท่าทุกครั้งที่เพิ่มเงื่อนไขหนึ่งข้อ"
+        - "กลายเป็นศูนย์ทุกครั้งที่เพิ่มเงื่อนไขหนึ่งข้อ"
+    answer_index: 1
+    explanation:
+      ja: "NOT操作の内容自体は変わらないが、条件を1つ追加するごとにレジスタの円表記において影響を受ける演算子ペアの数は半分に減っていく。"
+      en: "The content of the NOT operation itself does not change, but with each additional condition, the number of operator pairs affected in the register's circle notation is cut in half."
+      th: "เนื้อหาของการดำเนินการ NOT เองไม่เปลี่ยนแปลง แต่ทุกครั้งที่เพิ่มเงื่อนไขหนึ่งข้อ จำนวนคู่ตัวดำเนินการที่ได้รับผลกระทบในสัญกรณ์วงกลมของรีจิสเตอร์จะลดลงครึ่งหนึ่ง"
+
+  - id: ch3_q26
+    question:
+      ja: "下図(Figure 3-21)はSWAP操作をCNOTのみで構成する方法を示している。2つの量子ビットが持つ情報を、CNOT操作だけを使って交換するには何個のCNOTが必要か？"
+      en: "The figure below (Figure 3-21) shows how to construct a SWAP operation using only CNOT. How many CNOTs are needed to exchange the information held by two qubits using only CNOT operations?"
+      th: "ภาพด้านล่าง (Figure 3-21) แสดงวิธีสร้างการดำเนินการ SWAP โดยใช้ CNOT เพียงอย่างเดียว การแลกเปลี่ยนข้อมูลที่ควอนตัมบิตสองบิตถืออยู่โดยใช้การดำเนินการ CNOT เท่านั้น ต้องใช้ CNOT กี่ตัว?"
+    image: "images/ch3/img-030.png"
+    options:
+      ja:
+        - "1個"
+        - "2個"
+        - "3個"
+        - "4個"
+      en:
+        - "1"
+        - "2"
+        - "3"
+        - "4"
+      th:
+        - "1 ตัว"
+        - "2 ตัว"
+        - "3 ตัว"
+        - "4 ตัว"
+    answer_index: 2
+    explanation:
+      ja: "図3-21に示されている通り、SWAPは量子ビットそのものではなく含まれる情報を交換する形で、3つのCNOT操作を組み合わせることで実現できる。"
+      en: "As shown in Figure 3-21, SWAP can be achieved by combining three CNOT operations, exchanging the information contained rather than the qubits themselves."
+      th: "ดังที่แสดงใน Figure 3-21 สามารถทำ SWAP ได้โดยการรวมการดำเนินการ CNOT สามตัวเข้าด้วยกัน ซึ่งเป็นการแลกเปลี่ยนข้อมูลที่บรรจุอยู่มากกว่าตัวควอนตัมบิตเอง"
+
+  - id: ch3_q27
+    question:
+      ja: "CSWAP(条件付き交換)操作は、CCNOTゲートを何個組み合わせることで構成できるか？"
+      en: "How many CCNOT gates are combined to construct the CSWAP (controlled swap) operation?"
+      th: "การดำเนินการ CSWAP (การสลับแบบมีเงื่อนไข) สร้างขึ้นได้จากการรวมประตู CCNOT กี่ตัว?"
+    image: null
+    options:
+      ja:
+        - "2個"
+        - "3個"
+        - "4個"
+        - "5個"
+      en:
+        - "2"
+        - "3"
+        - "4"
+        - "5"
+      th:
+        - "2 ตัว"
+        - "3 ตัว"
+        - "4 ตัว"
+        - "5 ตัว"
+    answer_index: 1
+    explanation:
+      ja: "本文と図3-22に示される通り、CSWAPは3つのCCNOTゲートを組み合わせることで構成できる。"
+      en: "As shown in the text and Figure 3-22, CSWAP can be constructed by combining three CCNOT gates."
+      th: "ดังที่แสดงในเนื้อหาและ Figure 3-22 สามารถสร้าง CSWAP ได้โดยการรวมประตู CCNOT สามตัวเข้าด้วยกัน"
+
+  - id: ch3_q28
+    question:
+      ja: "CSWAPの条件量子ビットが|0〉と|1〉の重ね合わせ状態にある場合、対象となる2つの量子ビットはどのような状態になるか？"
+      en: "If the control qubit of a CSWAP is in a superposition of |0〉 and |1〉, what state do the two target qubits end up in?"
+      th: "หากควอนตัมบิตควบคุมของ CSWAP อยู่ในสถานะซ้อนทับของ |0〉 และ |1〉 ควอนตัมบิตเป้าหมายทั้งสองบิตจะอยู่ในสถานะใด?"
+    image: null
+    options:
+      ja:
+        - "常に交換された状態になる"
+        - "常に交換されない状態になる"
+        - "交換された状態と交換されていない状態の重ね合わせになる"
+        - "操作自体が定義されずエラーになる"
+      en:
+        - "Always in the swapped state"
+        - "Always in the unswapped state"
+        - "A superposition of the swapped state and the unswapped state"
+        - "The operation is undefined and results in an error"
+      th:
+        - "ถูกสลับเสมอ"
+        - "ไม่ถูกสลับเสมอ"
+        - "อยู่ในสถานะซ้อนทับระหว่างสถานะที่ถูกสลับและสถานะที่ไม่ถูกสลับ"
+        - "การดำเนินการไม่ถูกนิยามและเกิดข้อผิดพลาด"
+    answer_index: 2
+    explanation:
+      ja: "条件量子ビットが重ね合わせにある場合、2つの量子ビットが交換された状態と交換されていない状態の重ね合わせが得られる。この性質は後の章で量子的な2倍算などに応用される。"
+      en: "When the control qubit is in a superposition, the result is a superposition of the state where the two qubits are swapped and the state where they are not. This property is applied later, for example to quantum doubling."
+      th: "เมื่อควอนตัมบิตควบคุมอยู่ในสถานะซ้อนทับ ผลลัพธ์คือการซ้อนทับระหว่างสถานะที่ควอนตัมบิตทั้งสองถูกสลับกันและสถานะที่ไม่ถูกสลับ คุณสมบัตินี้จะถูกนำไปใช้ในบทถัดไป เช่น การคูณสองเชิงควอนตัม"
+
+  - id: ch3_q29
+    question:
+      ja: "下図(Figure 3-23)はスワップテストの回路を示している。スワップテストが解決する問題として本文が説明しているものはどれか？"
+      en: "The figure below (Figure 3-23) shows the swap test circuit. What problem does the text explain the swap test as solving?"
+      th: "ภาพด้านล่าง (Figure 3-23) แสดงวงจรของการทดสอบสวอป (swap test) ปัญหาที่การทดสอบสวอปแก้ไขตามที่เนื้อหาอธิบายคือข้อใด?"
+    image: "images/ch3/img-033.png"
+    options:
+      ja:
+        - "2つの量子ビットレジスタの値を完全に読み出して比較すること"
+        - "2つのレジスタを破壊的に完全読み出しすることなく、それらが同じ状態かどうかを判定すること"
+        - "量子ビットレジスタの絶対的な位相を測定すること"
+        - "レジスタに含まれる量子ビットの個数を数えること"
+      en:
+        - "Fully reading out and comparing the values of two qubit registers"
+        - "Determining whether two registers are in the same state without fully and destructively reading them out"
+        - "Measuring the absolute phase of a qubit register"
+        - "Counting the number of qubits contained in a register"
+      th:
+        - "การอ่านค่าและเปรียบเทียบค่าของรีจิสเตอร์ควอนตัมบิตสองตัวอย่างสมบูรณ์"
+        - "การพิจารณาว่ารีจิสเตอร์สองตัวอยู่ในสถานะเดียวกันหรือไม่ โดยไม่ต้องอ่านค่าอย่างสมบูรณ์แบบทำลายล้าง"
+        - "การวัดเฟสสัมบูรณ์ของรีจิสเตอร์ควอนตัมบิต"
+        - "การนับจำนวนควอนตัมบิตที่บรรจุอยู่ในรีจิสเตอร์"
+    answer_index: 1
+    explanation:
+      ja: "重ね合わせ状態にあるレジスタは破壊的なREADで完全には調べられないが、スワップテストはその状態の詳細を明かすことなく、2つのレジスタが等しいかどうかを判定できる。"
+      en: "A register in a superposition cannot be fully examined with a destructive READ, but the swap test can determine whether two registers are equal without revealing the details of their states."
+      th: "รีจิสเตอร์ที่อยู่ในสถานะซ้อนทับไม่สามารถตรวจสอบได้อย่างสมบูรณ์ด้วยการ READ แบบทำลายล้าง แต่การทดสอบสวอปสามารถพิจารณาได้ว่ารีจิสเตอร์สองตัวเท่ากันหรือไม่ โดยไม่เปิดเผยรายละเอียดของสถานะ"
+
+  - id: ch3_q30
+    question:
+      ja: "スワップテストにおいて、2つの入力状態が完全に等しい場合、出力量子ビットをREADした結果はどうなるか？"
+      en: "In the swap test, if the two input states are exactly equal, what is the result of READing the output qubit?"
+      th: "ในการทดสอบสวอป หากสถานะอินพุตทั้งสองเท่ากันทุกประการ ผลลัพธ์ของการ READ ควอนตัมบิตเอาต์พุตจะเป็นอย่างไร?"
+    image: null
+    options:
+      ja:
+        - "常に0が得られる"
+        - "常に1が得られる"
+        - "50%の確率で0または1が得られる"
+        - "入力の位相によって結果が変わり予測できない"
+      en:
+        - "0 is always obtained"
+        - "1 is always obtained"
+        - "0 or 1 is obtained, each with 50% probability"
+        - "The result varies unpredictably depending on the input phase"
+      th:
+        - "ได้ 0 เสมอ"
+        - "ได้ 1 เสมอ"
+        - "ได้ 0 หรือ 1 ด้วยความน่าจะเป็น 50% เท่ากัน"
+        - "ผลลัพธ์เปลี่ยนแปลงตามเฟสของอินพุตอย่างคาดเดาไม่ได้"
+    answer_index: 1
+    explanation:
+      ja: "本文には「2つの入力状態が等しい場合、出力レジスタは常に|1〉の状態になり、READで必ず1が得られる」と説明されている。逆に入力が異なるほど1が得られる確率は下がり、直交する場合は50%になる。"
+      en: "The text explains that if the two input states are equal, the output register is always in the state |1〉, so READ always yields 1. Conversely, the more different the inputs are, the lower the probability of getting 1, dropping to 50% when they are orthogonal."
+      th: "เนื้อหาอธิบายว่าหากสถานะอินพุตทั้งสองเท่ากัน รีจิสเตอร์เอาต์พุตจะอยู่ในสถานะ |1〉 เสมอ ดังนั้นการ READ จะได้ 1 เสมอ ในทางกลับกัน ยิ่งอินพุตแตกต่างกันมากเท่าใด ความน่าจะเป็นที่จะได้ 1 ก็ยิ่งลดลง จนเหลือ 50% เมื่อตั้งฉากกัน (orthogonal)"

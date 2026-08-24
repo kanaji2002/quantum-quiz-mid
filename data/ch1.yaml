@@ -1,0 +1,845 @@
+chapter: "3"
+title:
+  ja: "量子テレポーテーション (Teleportation)"
+  en: "Quantum Teleportation"
+  th: "การเทเลพอร์ตควอนตัม (Quantum Teleportation)"
+questions:
+  - id: ch1_q01
+    question:
+      ja: "本章冒頭で、QPUプログラムによって実際に転送されると述べられている距離はどれか。"
+      en: "At the beginning of this chapter, what distance is stated to actually be teleported by the QPU program?"
+      th: "ในช่วงต้นของบทนี้ ระบุว่าระยะทางที่ถูกเทเลพอร์ตจริงโดยโปรแกรม QPU คือเท่าใด"
+    image: null
+    options:
+      ja:
+        - "31センチメートル"
+        - "3.1メートル"
+        - "3.1ミリメートル"
+        - "3.1キロメートル"
+      en:
+        - "31 centimeters"
+        - "3.1 meters"
+        - "3.1 millimeters"
+        - "3.1 kilometers"
+      th:
+        - "31 เซนติเมตร"
+        - "3.1 เมตร"
+        - "3.1 มิลลิเมตร"
+        - "3.1 กิโลเมตร"
+    answer_index: 2
+    explanation:
+      ja: "本文冒頭に「immediately teleport an object across a distance of 3.1 millimeters」とある。"
+      en: "The opening of the text states, 「immediately teleport an object across a distance of 3.1 millimeters」."
+      th: "ในตอนต้นของเนื้อหาระบุไว้ว่า 「immediately teleport an object across a distance of 3.1 millimeters」"
+
+  - id: ch1_q02
+    question:
+      ja: "本文における「量子テレポーテーション」の定義として最も適切なものはどれか。"
+      en: "Which of the following best matches the text's definition of “quantum teleportation”?"
+      th: "ข้อใดตรงกับนิยามของ “การเทเลพอร์ตควอนตัม (quantum teleportation)” ในเนื้อหามากที่สุด"
+    image: null
+    options:
+      ja:
+        - "ある量子ビットの物理的な粒子を光速で移動させること"
+        - "ある量子ビットの状態(振幅と相対位相)の情報を、別の量子ビットへ転送すること"
+        - "古典ビットの情報を瞬時に別の場所へ複製すること"
+        - "量子コンピュータ同士をネットワークで接続すること"
+      en:
+        - "Physically moving the particle of one qubit at the speed of light"
+        - "Transferring the information of one qubit's state (magnitudes and relative phase) to another qubit"
+        - "Instantly duplicating classical bit information to another location"
+        - "Connecting quantum computers together over a network"
+      th:
+        - "การเคลื่อนย้ายอนุภาคทางกายภาพของคิวบิตหนึ่งด้วยความเร็วแสง"
+        - "การส่งข้อมูลสถานะของคิวบิตหนึ่ง (ขนาดของแอมพลิจูดและเฟสสัมพัทธ์) ไปยังอีกคิวบิตหนึ่ง"
+        - "การทำสำเนาข้อมูลบิตแบบคลาสสิกไปยังตำแหน่งอื่นในทันที"
+        - "การเชื่อมต่อคอมพิวเตอร์ควอนตัมเข้าด้วยกันผ่านเครือข่าย"
+    answer_index: 1
+    explanation:
+      ja: "「By quantum teleportation we mean the ability to transport the precise state (i.e., magnitudes and relative phase) of one qubit to another.」と定義されている。"
+      en: "It is defined as, 「By quantum teleportation we mean the ability to transport the precise state (i.e., magnitudes and relative phase) of one qubit to another.」"
+      th: "นิยามไว้ว่า 「By quantum teleportation we mean the ability to transport the precise state (i.e., magnitudes and relative phase) of one qubit to another.」"
+
+  - id: ch1_q03
+    question:
+      ja: "テレポーテーションの結果、送信元の量子ビットの情報が失われてしまうのはなぜか。"
+      en: "Why is the information on the source qubit necessarily lost as a result of teleportation?"
+      th: "เหตุใดข้อมูลของคิวบิตต้นทางจึงสูญหายไปหลังจากการเทเลพอร์ต"
+    image: null
+    options:
+      ja:
+        - "量子情報は複製できないため、転送先に移すには元の情報を破壊せざるを得ないから"
+        - "古典通信路の伝送誤りにより情報が欠落するから"
+        - "ベル測定装置の精度が不十分だから"
+        - "量子ビットは一定時間しか状態を保持できないから"
+      en:
+        - "Because quantum information cannot be copied, moving it to the destination necessarily destroys the original"
+        - "Because information is lost due to transmission errors in the classical communication channel"
+        - "Because the precision of the Bell-measurement apparatus is insufficient"
+        - "Because a qubit can only hold its state for a limited amount of time"
+      th:
+        - "เพราะข้อมูลควอนตัมไม่สามารถทำสำเนาได้ การย้ายไปยังปลายทางจึงต้องทำลายข้อมูลต้นฉบับ"
+        - "เพราะข้อมูลสูญหายจากความผิดพลาดในการส่งผ่านช่องสัญญาณคลาสสิก"
+        - "เพราะความแม่นยำของอุปกรณ์วัดแบบเบลล์ (Bell measurement) ไม่เพียงพอ"
+        - "เพราะคิวบิตสามารถรักษาสถานะได้เพียงช่วงเวลาหนึ่งเท่านั้น"
+    answer_index: 0
+    explanation:
+      ja: "「quantum information cannot be replicated; hence the information on the first qubit is necessarily destroyed when we teleport it to the second one.」と説明されている。"
+      en: "It is explained that, 「quantum information cannot be replicated; hence the information on the first qubit is necessarily destroyed when we teleport it to the second one.」"
+      th: "อธิบายไว้ว่า 「quantum information cannot be replicated; hence the information on the first qubit is necessarily destroyed when we teleport it to the second one.」"
+
+  - id: ch1_q04
+    question:
+      ja: "IBM Q Experienceでプログラムを記述する際に用いられる、量子アセンブリ言語の名称は何か。"
+      en: "What is the name of the quantum assembly language used to write programs in IBM Q Experience?"
+      th: "ภาษาแอสเซมบลีควอนตัมที่ใช้เขียนโปรแกรมใน IBM Q Experience มีชื่อว่าอะไร"
+    image: null
+    options:
+      ja:
+        - "Qiskit"
+        - "QCEngine"
+        - "OpenQASM"
+        - "Cirq"
+      en:
+        - "Qiskit"
+        - "QCEngine"
+        - "OpenQASM"
+        - "Cirq"
+      th:
+        - "Qiskit"
+        - "QCEngine"
+        - "OpenQASM"
+        - "Cirq"
+    answer_index: 2
+    explanation:
+      ja: "脚注に「OpenQASM is the quantum assembly language supported by IBM Q Experience.」とある。"
+      en: "A footnote states, 「OpenQASM is the quantum assembly language supported by IBM Q Experience.」"
+      th: "เชิงอรรถระบุว่า 「OpenQASM is the quantum assembly language supported by IBM Q Experience.」"
+
+  - id: ch1_q05
+    question:
+      ja: "本文でQiskitはどのようなものと説明されているか。"
+      en: "How is Qiskit described in the text?"
+      th: "เนื้อหาอธิบายว่า Qiskit คืออะไร"
+    image: null
+    options:
+      ja:
+        - "IBM Qの量子プロセッサを扱うためのオープンソースのソフトウェア開発キット(SDK)"
+        - "IBMが開発した量子アセンブリ言語そのもの"
+        - "本書のサンプルコードを実行するブラウザ内シミュレータ(QCEngine)の別名"
+        - "量子回路を描画するための画像フォーマット"
+      en:
+        - "An open-source software development kit (SDK) for working with IBM Q quantum processors"
+        - "The quantum assembly language itself, developed by IBM"
+        - "Another name for the in-browser simulator (QCEngine) that runs the sample code in this book"
+        - "An image format for drawing quantum circuits"
+      th:
+        - "ชุดพัฒนาซอฟต์แวร์โอเพนซอร์ส (SDK) สำหรับทำงานกับโปรเซสเซอร์ควอนตัมของ IBM Q"
+        - "ภาษาแอสเซมบลีควอนตัมที่ IBM พัฒนาขึ้นเอง"
+        - "ชื่อเรียกอีกอย่างของโปรแกรมจำลองในเบราว์เซอร์ (QCEngine) ที่ใช้รันโค้ดตัวอย่างในหนังสือเล่มนี้"
+        - "รูปแบบไฟล์ภาพสำหรับวาดวงจรควอนตัม"
+    answer_index: 0
+    explanation:
+      ja: "「Qiskit is an open-source software development kit for working with the IBM Q quantum processors.」と説明されている。"
+      en: "It is explained that, 「Qiskit is an open-source software development kit for working with the IBM Q quantum processors.」"
+      th: "อธิบายไว้ว่า 「Qiskit is an open-source software development kit for working with the IBM Q quantum processors.」"
+
+  - id: ch1_q06
+    question:
+      ja: "テレポーテーションのプロトコル全体で登場する量子ビットは何個か。"
+      en: "How many qubits appear in total throughout the teleportation protocol?"
+      th: "โปรโตคอลการเทเลพอร์ตทั้งหมดเกี่ยวข้องกับคิวบิตกี่ตัว"
+    image: null
+    options:
+      ja:
+        - "2個(ペイロードとBobの量子ビットのみ)"
+        - "3個(ペイロード、Aliceのエンタングル半分、Bobのエンタングル半分)"
+        - "4個(ペイロード、エンタングルペア2つ、検証用の追加ビット)"
+        - "1個(すべての情報を1つの量子ビットに集約する)"
+      en:
+        - "2 (only the payload qubit and Bob's qubit)"
+        - "3 (the payload, Alice's half of the entangled pair, and Bob's half of the entangled pair)"
+        - "4 (the payload, two entangled pairs, and an extra qubit for verification)"
+        - "1 (all information is consolidated into a single qubit)"
+      th:
+        - "2 ตัว (มีเพียงคิวบิตเพย์โหลดและคิวบิตของ Bob เท่านั้น)"
+        - "3 ตัว (เพย์โหลด, ครึ่งหนึ่งของคู่พัวพันฝั่ง Alice, และครึ่งหนึ่งของคู่พัวพันฝั่ง Bob)"
+        - "4 ตัว (เพย์โหลด, คู่พัวพันสองคู่, และคิวบิตเสริมสำหรับตรวจสอบ)"
+        - "1 ตัว (รวมข้อมูลทั้งหมดไว้ในคิวบิตเดียว)"
+    answer_index: 1
+    explanation:
+      ja: "「teleportation involves three qubits: the payload qubit that Alice wants to teleport, and an entangled pair of qubits that she shares with Bob.」とある。"
+      en: "It states, 「teleportation involves three qubits: the payload qubit that Alice wants to teleport, and an entangled pair of qubits that she shares with Bob.」"
+      th: "ระบุว่า 「teleportation involves three qubits: the payload qubit that Alice wants to teleport, and an entangled pair of qubits that she shares with Bob.」"
+
+  - id: ch1_q07
+    question:
+      ja: "AliceとBobが共有するエンタングルした量子ビット対は、本文中でどのようなものに例えられているか。"
+      en: "What is the entangled pair of qubits shared by Alice and Bob compared to in the text?"
+      th: "คู่คิวบิตที่พัวพันกัน (entangled) ซึ่ง Alice และ Bob ใช้ร่วมกัน ถูกเปรียบเทียบกับสิ่งใดในเนื้อหา"
+    image: null
+    options:
+      ja:
+        - "量子的なワームホール"
+        - "量子イーサネットケーブル"
+        - "量子郵便受け"
+        - "量子テレポーター装置"
+      en:
+        - "A quantum wormhole"
+        - "A quantum Ethernet cable"
+        - "A quantum mailbox"
+        - "A quantum teleporter device"
+      th:
+        - "รูหนอนควอนตัม (quantum wormhole)"
+        - "สายเคเบิลอีเทอร์เน็ตควอนตัม (quantum Ethernet cable)"
+        - "ตู้ไปรษณีย์ควอนตัม (quantum mailbox)"
+        - "อุปกรณ์เทเลพอร์ตควอนตัม (quantum teleporter device)"
+    answer_index: 1
+    explanation:
+      ja: "「an entangled pair of qubits that she shares with Bob (and that acts a bit like a quantum Ethernet cable)」と説明されている。"
+      en: "It is described as, 「an entangled pair of qubits that she shares with Bob (and that acts a bit like a quantum Ethernet cable)」"
+      th: "อธิบายไว้ว่า 「an entangled pair of qubits that she shares with Bob (and that acts a bit like a quantum Ethernet cable)」"
+
+  - id: ch1_q08
+    question:
+      ja: "Aliceが自身の量子ビットをREADした後、Bobへ実際に送るのはどのような情報か。"
+      en: "After Alice performs READ on her qubits, what information does she actually send to Bob?"
+      th: "หลังจาก Alice ทำการ READ คิวบิตของเธอแล้ว เธอส่งข้อมูลอะไรให้ Bob จริง ๆ"
+    image: null
+    options:
+      ja:
+        - "ペイロード量子ビットの複製"
+        - "READ結果から得られる2ビットの古典的な情報"
+        - "エンタングルペアの片割れそのもの"
+        - "ペイロードの振幅と位相を表す実数の測定値"
+      en:
+        - "A copy of the payload qubit"
+        - "Two bits of classical information obtained from the READ results"
+        - "One half of the entangled pair itself"
+        - "Real-number measurements representing the payload's amplitude and phase"
+      th:
+        - "สำเนาของคิวบิตเพย์โหลด"
+        - "ข้อมูลคลาสสิก 2 บิตที่ได้จากผล READ"
+        - "ครึ่งหนึ่งของคู่พัวพันโดยตรง"
+        - "ค่าที่วัดได้ในรูปจำนวนจริงซึ่งแทนแอมพลิจูดและเฟสของเพย์โหลด"
+    answer_index: 1
+    explanation:
+      ja: "「The results from these READ operations yield two conventional bits of information that she sends to Bob...she can use a conventional Ethernet cable for this part.」とある。"
+      en: "It states, 「The results from these READ operations yield two conventional bits of information that she sends to Bob...she can use a conventional Ethernet cable for this part.」"
+      th: "ระบุว่า 「The results from these READ operations yield two conventional bits of information that she sends to Bob...she can use a conventional Ethernet cable for this part.」"
+
+  - id: ch1_q09
+    question:
+      ja: "テレポーテーションのプロトコルにおいて特に重要とされる性質はどれか。"
+      en: "Which property is emphasized as especially important in the teleportation protocol?"
+      th: "คุณสมบัติใดที่ถูกเน้นว่ามีความสำคัญเป็นพิเศษในโปรโตคอลการเทเลพอร์ต"
+    image: null
+    options:
+      ja:
+        - "Aliceがペイロードの状態を正確に知っている必要がある"
+        - "Aliceがペイロードの状態を知らなくても、正確に転送できる"
+        - "BobとAliceは常に同じ場所にいなければならない"
+        - "ペイロードの状態は必ず|0⟩か|1⟩のどちらかでなければならない"
+      en:
+        - "Alice must know the exact state of the payload"
+        - "The state can be teleported accurately even if Alice does not know the payload's state"
+        - "Bob and Alice must always be in the same location"
+        - "The payload state must always be either |0⟩ or |1⟩"
+      th:
+        - "Alice ต้องรู้สถานะที่แท้จริงของเพย์โหลด"
+        - "สามารถเทเลพอร์ตสถานะได้อย่างแม่นยำแม้ Alice จะไม่รู้สถานะของเพย์โหลด"
+        - "Bob และ Alice ต้องอยู่ในสถานที่เดียวกันเสมอ"
+        - "สถานะของเพย์โหลดต้องเป็น |0⟩ หรือ |1⟩ เท่านั้น"
+    answer_index: 1
+    explanation:
+      ja: "「the teleportation protocol works even in the case when Alice does not know the state of her qubit.」と強調されている。"
+      en: "It is emphasized that, 「the teleportation protocol works even in the case when Alice does not know the state of her qubit.」"
+      th: "เน้นย้ำว่า 「the teleportation protocol works even in the case when Alice does not know the state of her qubit.」"
+
+  - id: ch1_q10
+    question:
+      ja: "Step 1でエンタングルした量子ビット対(ベル対)を作るために用いられるゲートの順番はどれか。"
+      en: "In Step 1, what is the order of gates used to create the entangled qubit pair (Bell pair)?"
+      th: "ในขั้นตอนที่ 1 ลำดับของเกตที่ใช้สร้างคู่คิวบิตที่พัวพันกัน (Bell pair) คือลำดับใด"
+    image: null
+    options:
+      ja:
+        - "CNOTの後にHAD"
+        - "HADの後にCNOT"
+        - "PHASEの後にHAD"
+        - "HADのみ(CNOTは不要)"
+      en:
+        - "CNOT followed by HAD"
+        - "HAD followed by CNOT"
+        - "PHASE followed by HAD"
+        - "HAD only (CNOT is not needed)"
+      th:
+        - "CNOT ตามด้วย HAD"
+        - "HAD ตามด้วย CNOT"
+        - "PHASE ตามด้วย HAD"
+        - "HAD เท่านั้น (ไม่จำเป็นต้องใช้ CNOT)"
+    answer_index: 1
+    explanation:
+      ja: "「The HAD and CNOT combination achieving this is the same process we used in Chapter 3 to create the specially named Bell pair entangled state」とある。"
+      en: "It states, 「The HAD and CNOT combination achieving this is the same process we used in Chapter 3 to create the specially named Bell pair entangled state」"
+      th: "ระบุว่า 「The HAD and CNOT combination achieving this is the same process we used in Chapter 3 to create the specially named Bell pair entangled state」"
+
+  - id: ch1_q11
+    question:
+      ja: "Figure 4-1として示されているIBMチップの写真と模式図(下図)が表しているものはどれか。"
+      en: "What is shown in the photo and schematic of the IBM chip presented as Figure 4-1 (below)?"
+      th: "ภาพถ่ายและแผนผังของชิป IBM ที่แสดงเป็น Figure 4-1 (ภาพด้านล่าง) แสดงถึงสิ่งใด"
+    image: "images/ch1/img-000.png"
+    options:
+      ja:
+        - "5量子ビットQPU上で、テレポーテーション元とテレポーテーション先となる量子ビット領域の物理的な位置関係"
+        - "量子ビットを冷却するための希釈冷凍機の内部構造"
+        - "IBM Q Experienceのユーザー登録画面"
+        - "量子誤り訂正符号の実装例"
+      en:
+        - "The physical layout on a 5-qubit QPU of the qubit regions used as the teleportation source and destination"
+        - "The internal structure of the dilution refrigerator used to cool the qubits"
+        - "The IBM Q Experience user registration screen"
+        - "An example implementation of a quantum error-correcting code"
+      th:
+        - "ตำแหน่งทางกายภาพบน QPU 5 คิวบิต ของบริเวณคิวบิตต้นทางและปลายทางที่ใช้เทเลพอร์ต"
+        - "โครงสร้างภายในของตู้เย็นแบบ dilution refrigerator ที่ใช้ทำความเย็นคิวบิต"
+        - "หน้าจอลงทะเบียนผู้ใช้ของ IBM Q Experience"
+        - "ตัวอย่างการทำงานของรหัสแก้ไขข้อผิดพลาดควอนตัม (quantum error-correcting code)"
+    answer_index: 0
+    explanation:
+      ja: "キャプションに「the image and schematics show the regions on the QPU we will teleport between」とあり、チップ上のごく短い距離を移動することを示している。"
+      en: "The caption states, 「the image and schematics show the regions on the QPU we will teleport between」, indicating that the teleportation happens across a very short distance on the chip."
+      th: "คำบรรยายภาพระบุว่า 「the image and schematics show the regions on the QPU we will teleport between」 ซึ่งแสดงให้เห็นว่าเป็นการเคลื่อนย้ายในระยะทางที่สั้นมากบนชิป"
+
+  - id: ch1_q12
+    question:
+      ja: "下図(Step1完了後の円表記, Figure 4-7)で振幅がゼロでない状態はどれか。"
+      en: "In the figure below (circle notation after Step 1 is complete, Figure 4-7), which states have nonzero amplitude?"
+      th: "ในภาพด้านล่าง (สัญกรณ์วงกลมหลังจบขั้นตอนที่ 1, Figure 4-7) สถานะใดมีแอมพลิจูดไม่เท่ากับศูนย์"
+    image: "images/ch1/img-008.png"
+    options:
+      ja:
+        - "alice=0,ep=0,bob=0 と alice=1,ep=1,bob=1"
+        - "alice=0,ep=0,bob=0 と alice=0,ep=1,bob=1"
+        - "すべての8状態"
+        - "alice=0,ep=0,bob=0 のみ"
+      en:
+        - "alice=0,ep=0,bob=0 and alice=1,ep=1,bob=1"
+        - "alice=0,ep=0,bob=0 and alice=0,ep=1,bob=1"
+        - "All 8 states"
+        - "alice=0,ep=0,bob=0 only"
+      th:
+        - "alice=0,ep=0,bob=0 และ alice=1,ep=1,bob=1"
+        - "alice=0,ep=0,bob=0 และ alice=0,ep=1,bob=1"
+        - "ทั้ง 8 สถานะ"
+        - "alice=0,ep=0,bob=0 เท่านั้น"
+    answer_index: 1
+    explanation:
+      ja: "この段階ではaliceは常に0で、epとbobだけがHADとCNOTでエンタングルし、両者が一致する2状態(ep=0,bob=0とep=1,bob=1)のみ50%ずつの確率で残る。"
+      en: "At this stage, alice is always 0, and only ep and bob are entangled via HAD and CNOT, so only the two matching states (ep=0,bob=0 and ep=1,bob=1) remain, each with 50% probability."
+      th: "ในขั้นตอนนี้ alice มีค่าเป็น 0 เสมอ ส่วน ep และ bob ถูกทำให้พัวพันกันด้วย HAD และ CNOT จึงเหลือเพียง 2 สถานะที่ค่าตรงกัน (ep=0,bob=0 และ ep=1,bob=1) โดยแต่ละสถานะมีความน่าจะเป็น 50%"
+
+  - id: ch1_q13
+    question:
+      ja: "Step 2でAliceが用意したペイロード量子ビットの状態として本文に明記されている数値はどれか。"
+      en: "What numerical values does the text specify for the state of the payload qubit that Alice prepares in Step 2?"
+      th: "ในขั้นตอนที่ 2 ตัวเลขใดที่เนื้อหาระบุไว้อย่างชัดเจนสำหรับสถานะของคิวบิตเพย์โหลดที่ Alice เตรียมไว้"
+    image: null
+    options:
+      ja:
+        - "|0⟩が50%、|1⟩が50%、相対位相0°"
+        - "|0⟩が85.4%、|1⟩が14.6%、相対位相-90°"
+        - "|0⟩が14.6%、|1⟩が85.4%、相対位相+90°"
+        - "|0⟩が70.7%、|1⟩が29.3%、相対位相+45°"
+      en:
+        - "|0⟩ at 50%, |1⟩ at 50%, relative phase 0°"
+        - "|0⟩ at 85.4%, |1⟩ at 14.6%, relative phase –90°"
+        - "|0⟩ at 14.6%, |1⟩ at 85.4%, relative phase +90°"
+        - "|0⟩ at 70.7%, |1⟩ at 29.3%, relative phase +45°"
+      th:
+        - "|0⟩ 50%, |1⟩ 50%, เฟสสัมพัทธ์ 0°"
+        - "|0⟩ 85.4%, |1⟩ 14.6%, เฟสสัมพัทธ์ -90°"
+        - "|0⟩ 14.6%, |1⟩ 85.4%, เฟสสัมพัทธ์ +90°"
+        - "|0⟩ 70.7%, |1⟩ 29.3%, เฟสสัมพัทธ์ +45°"
+    answer_index: 1
+    explanation:
+      ja: "「a qubit that is 85.4% ∣0⟩ and 14.6% ∣1⟩, with a relative phase of –90°」と本文にある。"
+      en: "The text states, 「a qubit that is 85.4% ∣0⟩ and 14.6% ∣1⟩, with a relative phase of –90°」"
+      th: "เนื้อหาระบุว่า 「a qubit that is 85.4% ∣0⟩ and 14.6% ∣1⟩, with a relative phase of –90°」"
+
+  - id: ch1_q14
+    question:
+      ja: "下図(Step2完了後の円表記, Figure 4-8)から読み取れる説明として正しいものはどれか。"
+      en: "Which explanation is correctly inferred from the figure below (circle notation after Step 2 is complete, Figure 4-8)?"
+      th: "ข้อใดคือคำอธิบายที่ถูกต้องจากภาพด้านล่าง (สัญกรณ์วงกลมหลังจบขั้นตอนที่ 2, Figure 4-8)"
+    image: "images/ch1/img-009.png"
+    options:
+      ja:
+        - "aliceの値はep,bobの値から完全に独立しているが、bobとepは依然として互いに依存(エンタングル)している"
+        - "aliceとep,bobはこの時点で完全にエンタングルしている"
+        - "bobとepのエンタングルメントはこの操作で解消されている"
+        - "alice=1の確率がalice=0より高くなっている"
+      en:
+        - "The value of alice is completely independent of ep and bob, but bob and ep are still dependent on (entangled with) each other"
+        - "At this point, alice is completely entangled with ep and bob"
+        - "The entanglement between bob and ep has been undone by this operation"
+        - "The probability of alice=1 has become higher than that of alice=0"
+      th:
+        - "ค่าของ alice เป็นอิสระอย่างสมบูรณ์จาก ep และ bob แต่ bob กับ ep ยังคงพัวพัน (entangled) กันอยู่"
+        - "ณ จุดนี้ alice พัวพันอย่างสมบูรณ์กับ ep และ bob"
+        - "การพัวพันระหว่าง bob กับ ep ถูกยกเลิกไปแล้วจากการดำเนินการนี้"
+        - "ความน่าจะเป็นของ alice=1 สูงกว่า alice=0"
+    answer_index: 0
+    explanation:
+      ja: "「the value of alice is not dependent on either of the other two qubits」であり、bobとepの相関(entangle)は保持されたままである。"
+      en: "「the value of alice is not dependent on either of the other two qubits」, while the correlation (entanglement) between bob and ep remains intact."
+      th: "「the value of alice is not dependent on either of the other two qubits」 ในขณะที่ความสัมพันธ์ (การพัวพัน) ระหว่าง bob และ ep ยังคงอยู่"
+
+  - id: ch1_q15
+    question:
+      ja: "Figure 4-4(IBM QXでの回路表示、下図)には5本の量子ビットのラインが描かれているが、実際にテレポーテーションに使われているのは何本で、残りはなぜ空のまま描かれているのか。"
+      en: "Figure 4-4 (the circuit display in IBM QX, shown below) has 5 qubit lines drawn, but how many are actually used for teleportation, and why are the rest left empty?"
+      th: "Figure 4-4 (การแสดงวงจรใน IBM QX ภาพด้านล่าง) วาดเส้นคิวบิตไว้ 5 เส้น แต่มีกี่เส้นที่ใช้จริงในการเทเลพอร์ต และเหตุใดเส้นที่เหลือจึงถูกวาดเป็นเส้นว่าง"
+    image: "images/ch1/img-003.png"
+    options:
+      ja:
+        - "実際に使うのは3本(q[0],q[2],q[4])で、当時のIBM QXは使用の有無にかかわらずQPUが持つ5量子ビット全てを表示していたから"
+        - "実際に使うのは5本すべてで、空のラインは表示上のバグである"
+        - "実際に使うのは4本で、1本は予備の誤り訂正用量子ビットとして確保されている"
+        - "実際に使うのは3本だが、残りの2本は将来のバージョンアップに備えて予約されている"
+      en:
+        - "Only 3 lines (q[0], q[2], q[4]) are actually used, because IBM QX at the time displayed all 5 qubits available on the QPU regardless of whether they were used"
+        - "All 5 lines are actually used, and the empty lines are a display bug"
+        - "4 lines are actually used, with 1 reserved as a spare qubit for error correction"
+        - "3 lines are actually used, but the remaining 2 are reserved for future version upgrades"
+      th:
+        - "ใช้จริงเพียง 3 เส้น (q[0], q[2], q[4]) เพราะ IBM QX ในขณะนั้นแสดงคิวบิตทั้ง 5 ตัวที่ QPU มี ไม่ว่าจะใช้งานหรือไม่ก็ตาม"
+        - "ใช้จริงทั้ง 5 เส้น และเส้นว่างเป็นข้อผิดพลาดในการแสดงผล"
+        - "ใช้จริง 4 เส้น โดยอีก 1 เส้นถูกสำรองไว้เป็นคิวบิตสำหรับแก้ไขข้อผิดพลาด"
+        - "ใช้จริง 3 เส้น แต่อีก 2 เส้นที่เหลือถูกสำรองไว้สำหรับการอัปเกรดเวอร์ชันในอนาคต"
+    answer_index: 0
+    explanation:
+      ja: "「At the time of writing, the circuits and results displayed by IBM QX show what's happening with all five qubits available in the QPU, even if we're not using them all.」と説明されている。"
+      en: "It is explained that, 「At the time of writing, the circuits and results displayed by IBM QX show what's happening with all five qubits available in the QPU, even if we're not using them all.」"
+      th: "อธิบายไว้ว่า 「At the time of writing, the circuits and results displayed by IBM QX show what's happening with all five qubits available in the QPU, even if we're not using them all.」"
+
+  - id: ch1_q16
+    question:
+      ja: "Step 3.1でAliceがペイロードをエンタングルペアにリンクする操作は、QCEngineの擬似コードでどのように表現されているか。"
+      en: "In Step 3.1, how is Alice's operation of linking the payload to the entangled pair expressed in QCEngine pseudocode?"
+      th: "ในขั้นตอนที่ 3.1 การดำเนินการที่ Alice เชื่อมโยงเพย์โหลดเข้ากับคู่พัวพัน ถูกเขียนแทนด้วยรหัสเทียมของ QCEngine อย่างไร"
+    image: null
+    options:
+      ja:
+        - "alice.cnot(ep);"
+        - "bob.cnot(alice);"
+        - "ep.cnot(alice);"
+        - "alice.had();"
+      en:
+        - "alice.cnot(ep);"
+        - "bob.cnot(alice);"
+        - "ep.cnot(alice);"
+        - "alice.had();"
+      th:
+        - "alice.cnot(ep);"
+        - "bob.cnot(alice);"
+        - "ep.cnot(alice);"
+        - "alice.had();"
+    answer_index: 2
+    explanation:
+      ja: "図中の注釈コードに「ep.cnot(alice);」とあり、epを制御ビット、ペイロード(alice)をターゲットとするCNOTが適用される。"
+      en: "The annotated code in the figure shows 「ep.cnot(alice);」, applying a CNOT with ep as the control bit and the payload (alice) as the target."
+      th: "โค้ดคำอธิบายในภาพระบุว่า 「ep.cnot(alice);」 ซึ่งเป็นการใช้ CNOT โดยมี ep เป็นบิตควบคุมและเพย์โหลด (alice) เป็นเป้าหมาย"
+
+  - id: ch1_q17
+    question:
+      ja: "「テレポーテーションは実際にどう使われるか」という節で述べられている内容として正しいものはどれか。"
+      en: "Which of the following correctly reflects what is stated in the section on how teleportation is actually used?"
+      th: "ข้อใดสอดคล้องกับเนื้อหาที่กล่าวไว้ในหัวข้อ “การเทเลพอร์ตถูกใช้งานจริงอย่างไร”"
+    image: null
+    options:
+      ja:
+        - "テレポーテーションはもっぱら遠距離の量子通信網の構築にのみ使われる"
+        - "QPU内部の非常に短い距離間で、量子演算の一部として\"no-copying\"制約を回避する手段として日常的に使われている"
+        - "テレポーテーションは実用化されておらず、理論上の概念に留まっている"
+        - "テレポーテーションを使うと量子情報を複製できるようになる"
+      en:
+        - "Teleportation is used exclusively for building long-distance quantum communication networks"
+        - "It is routinely used over very short distances within a QPU, as part of quantum operations, to work around the “no-copying” constraint"
+        - "Teleportation has not been put to practical use and remains purely a theoretical concept"
+        - "Using teleportation makes it possible to copy quantum information"
+      th:
+        - "การเทเลพอร์ตถูกใช้เฉพาะสำหรับสร้างเครือข่ายสื่อสารควอนตัมระยะไกลเท่านั้น"
+        - "ถูกใช้เป็นประจำในระยะทางที่สั้นมากภายใน QPU โดยเป็นส่วนหนึ่งของการดำเนินการควอนตัม เพื่อหลีกเลี่ยงข้อจำกัด “no-copying”"
+        - "การเทเลพอร์ตยังไม่ถูกนำไปใช้จริง และยังคงเป็นแนวคิดเชิงทฤษฎีเท่านั้น"
+        - "การใช้การเทเลพอร์ตทำให้สามารถทำสำเนาข้อมูลควอนตัมได้"
+    answer_index: 1
+    explanation:
+      ja: "「most practical uses of teleportation are over very short distances within a QPU...It allows us to shuttle information between qubits while working around the 'no-copying' constraint.」とある。"
+      en: "It states, 「most practical uses of teleportation are over very short distances within a QPU...It allows us to shuttle information between qubits while working around the 'no-copying' constraint.」"
+      th: "ระบุว่า 「most practical uses of teleportation are over very short distances within a QPU...It allows us to shuttle information between qubits while working around the 'no-copying' constraint.」"
+
+  - id: ch1_q18
+    question:
+      ja: "Step 3.2でAliceがHAD操作を行う目的は何か。"
+      en: "What is the purpose of Alice performing the HAD operation in Step 3.2?"
+      th: "จุดประสงค์ของการที่ Alice ทำการดำเนินการ HAD ในขั้นตอนที่ 3.2 คืออะไร"
+    image: null
+    options:
+      ja:
+        - "Bobの量子ビットの状態を、Aliceのペイロードに関連した4通りの状態のいずれかへ近づけるため"
+        - "エンタングルメントを完全に解消するため"
+        - "量子ビットのノイズを打ち消すため"
+        - "測定結果を古典ビットに変換するため"
+      en:
+        - "To move the state of Bob's qubit closer to one of the four states related to Alice's payload"
+        - "To completely undo the entanglement"
+        - "To cancel out noise on the qubit"
+        - "To convert the measurement result into a classical bit"
+      th:
+        - "เพื่อขยับสถานะของคิวบิตของ Bob ให้เข้าใกล้หนึ่งใน 4 สถานะที่เกี่ยวข้องกับเพย์โหลดของ Alice"
+        - "เพื่อยกเลิกการพัวพันโดยสมบูรณ์"
+        - "เพื่อหักล้างสัญญาณรบกวนของคิวบิต"
+        - "เพื่อแปลงผลการวัดให้เป็นบิตแบบคลาสสิก"
+    answer_index: 0
+    explanation:
+      ja: "「By applying the HAD operation, Alice was able to maneuver the state of Bob's qubit closer to that of her payload.」とある。"
+      en: "It states, 「By applying the HAD operation, Alice was able to maneuver the state of Bob's qubit closer to that of her payload.」"
+      th: "ระบุว่า 「By applying the HAD operation, Alice was able to maneuver the state of Bob's qubit closer to that of her payload.」"
+
+  - id: ch1_q19
+    question:
+      ja: "Step 3.2の後、Bobが受け取りうる4通りの状態のうち、「alice=1, ep=0」の列に対応するのはどの変換か。"
+      en: "After Step 3.2, among the four possible states Bob might receive, which transformation corresponds to the “alice=1, ep=0” column?"
+      th: "หลังจากขั้นตอนที่ 3.2 ในบรรดา 4 สถานะที่เป็นไปได้ที่ Bob อาจได้รับ การแปลงใดตรงกับคอลัมน์ “alice=1, ep=0”"
+    image: null
+    options:
+      ja:
+        - "Aliceの元のペイロードのまま(変換なし)"
+        - "PHASE(180)のみが適用されたもの"
+        - "NOT(ビット反転)のみが適用されたもの"
+        - "PHASE(180)とNOTの両方が適用されたもの"
+      en:
+        - "Alice's original payload unchanged (no transformation)"
+        - "Only PHASE(180) applied"
+        - "Only NOT (bit flip) applied"
+        - "Both PHASE(180) and NOT applied"
+      th:
+        - "เป็นเพย์โหลดเดิมของ Alice โดยไม่มีการแปลง"
+        - "มีการใช้ PHASE(180) เท่านั้น"
+        - "มีการใช้ NOT (การพลิกบิต) เท่านั้น"
+        - "มีการใช้ทั้ง PHASE(180) และ NOT"
+    answer_index: 1
+    explanation:
+      ja: "「In the second column, we have the same thing, except with a PHASE(180) applied.」(第2列=alice=1,ep=0に対応)。"
+      en: "「In the second column, we have the same thing, except with a PHASE(180) applied.」(the second column corresponds to alice=1, ep=0)."
+      th: "「In the second column, we have the same thing, except with a PHASE(180) applied.」(คอลัมน์ที่สองตรงกับ alice=1, ep=0)"
+
+  - id: ch1_q20
+    question:
+      ja: "下図(Step3.3、AliceがREADを行った直後の円表記, Figure 4-11)についての説明として正しいものはどれか。"
+      en: "Which explanation is correct regarding the figure below (Step 3.3, circle notation immediately after Alice performs READ, Figure 4-11)?"
+      th: "ข้อใดคือคำอธิบายที่ถูกต้องเกี่ยวกับภาพด้านล่าง (ขั้นตอนที่ 3.3 สัญกรณ์วงกลมทันทีหลังจาก Alice ทำการ READ, Figure 4-11)"
+    image: "images/ch1/img-012.png"
+    options:
+      ja:
+        - "AliceのREAD結果に応じて1つの列だけが選ばれ、それ以外の列の振幅はすべてゼロになる"
+        - "READによってすべての列が均等な確率になる"
+        - "この時点でBobはすでに正しいペイロードの状態を得ている"
+        - "READはBobの量子ビットの状態には一切影響を与えない"
+      en:
+        - "Depending on Alice's READ result, only one column is selected, and the amplitudes of all other columns become zero"
+        - "READ makes all columns equally probable"
+        - "At this point, Bob has already obtained the correct payload state"
+        - "READ has no effect whatsoever on the state of Bob's qubit"
+      th:
+        - "ตามผลการ READ ของ Alice จะมีเพียงคอลัมน์เดียวที่ถูกเลือก ส่วนแอมพลิจูดของคอลัมน์อื่นทั้งหมดจะกลายเป็นศูนย์"
+        - "การ READ ทำให้ทุกคอลัมน์มีความน่าจะเป็นเท่ากัน"
+        - "ณ จุดนี้ Bob ได้รับสถานะเพย์โหลดที่ถูกต้องแล้ว"
+        - "การ READ ไม่มีผลใด ๆ ต่อสถานะของคิวบิตของ Bob เลย"
+    answer_index: 0
+    explanation:
+      ja: "「by reading the values of her qubits Alice has selected one column of circles...resulting in the circles outside this column having zero magnitude.」とある。"
+      en: "It states, 「by reading the values of her qubits Alice has selected one column of circles...resulting in the circles outside this column having zero magnitude.」"
+      th: "ระบุว่า 「by reading the values of her qubits Alice has selected one column of circles...resulting in the circles outside this column having zero magnitude.」"
+
+  - id: ch1_q21
+    question:
+      ja: "Figure 4-3のキャプションによれば、\"alice\"と\"ep\"の2つの量子ビットは誰が保持し、\"bob\"の量子ビットは誰が保持しているか。"
+      en: "According to the caption of Figure 4-3, who holds the “alice” and “ep” qubits, and who holds the “bob” qubit?"
+      th: "ตามคำบรรยายของ Figure 4-3 ใครเป็นผู้ถือคิวบิต “alice” และ “ep” และใครเป็นผู้ถือคิวบิต “bob”"
+    image: null
+    options:
+      ja:
+        - "aliceとepはBobが、bobはAliceが保持する"
+        - "aliceとepはAliceが、bobはBobが保持する"
+        - "3つとも全てAliceが保持する"
+        - "3つとも全てBobが保持する"
+      en:
+        - "Bob holds alice and ep, while Alice holds bob"
+        - "Alice holds alice and ep, while Bob holds bob"
+        - "Alice holds all three"
+        - "Bob holds all three"
+      th:
+        - "Bob ถือคิวบิต alice และ ep ส่วน Alice ถือคิวบิต bob"
+        - "Alice ถือคิวบิต alice และ ep ส่วน Bob ถือคิวบิต bob"
+        - "Alice ถือทั้งสามตัว"
+        - "Bob ถือทั้งสามตัว"
+    answer_index: 1
+    explanation:
+      ja: "「Alice holds the alice and ep qubits, while Bob holds bob」とキャプションに明記されている。"
+      en: "The caption explicitly states, 「Alice holds the alice and ep qubits, while Bob holds bob」"
+      th: "คำบรรยายระบุไว้ชัดเจนว่า 「Alice holds the alice and ep qubits, while Bob holds bob」"
+
+  - id: ch1_q22
+    question:
+      ja: "Step 4でBobが行う操作の条件として正しいものはどれか。"
+      en: "Which of the following correctly describes the condition for the operation Bob performs in Step 4?"
+      th: "ข้อใดถูกต้องเกี่ยวกับเงื่อนไขของการดำเนินการที่ Bob ทำในขั้นตอนที่ 4"
+    image: null
+    options:
+      ja:
+        - "受け取った1つ目のビットが1ならNOT操作、2つ目のビットも1ならさらにPHASE(180)を適用する"
+        - "受け取った2つのビットの値に関わらず常にHADのみを適用する"
+        - "1つ目のビットが0の場合のみ操作を行う"
+        - "受け取ったビットの値をそのままBobの量子ビットに上書きする"
+      en:
+        - "If the first bit received is 1, apply a NOT operation; if the second bit is also 1, additionally apply PHASE(180)"
+        - "Always apply only HAD, regardless of the values of the two bits received"
+        - "Only perform an operation if the first bit is 0"
+        - "Directly overwrite Bob's qubit with the values of the received bits"
+      th:
+        - "ถ้าบิตแรกที่ได้รับเป็น 1 ให้ทำ NOT และถ้าบิตที่สองก็เป็น 1 ด้วย ให้ทำ PHASE(180) เพิ่มเติม"
+        - "ใช้ HAD เพียงอย่างเดียวเสมอ ไม่ว่าค่าของบิตทั้งสองจะเป็นอย่างไร"
+        - "ดำเนินการเฉพาะเมื่อบิตแรกเป็น 0 เท่านั้น"
+        - "เขียนทับคิวบิตของ Bob ด้วยค่าบิตที่ได้รับโดยตรง"
+    answer_index: 0
+    explanation:
+      ja: "「If the first bit he receives from Alice is 1, he performs a NOT operation on the qubit. Then, if the second bit is 1 he also performs a PHASE(180)」とある。"
+      en: "It states, 「If the first bit he receives from Alice is 1, he performs a NOT operation on the qubit. Then, if the second bit is 1 he also performs a PHASE(180)」"
+      th: "ระบุว่า 「If the first bit he receives from Alice is 1, he performs a NOT operation on the qubit. Then, if the second bit is 1 he also performs a PHASE(180)」"
+
+  - id: ch1_q23
+    question:
+      ja: "IBM QXの実機を使ったテレポーテーション実験で「ポスト・セレクション(事後選択)」が必要になる理由は何か。"
+      en: "Why is “post-selection” necessary in the teleportation experiment performed on real IBM QX hardware?"
+      th: "เหตุใดจึงจำเป็นต้องใช้ “post-selection” (การเลือกภายหลัง) ในการทดลองเทเลพอร์ตด้วยฮาร์ดแวร์ IBM QX จริง"
+    image: null
+    options:
+      ja:
+        - "当時のIBM QXハードウェアが、Aliceの測定結果に応じてBobの操作を制御する「フィードフォワード」に対応していなかったから"
+        - "IBM QXが測定操作そのものをサポートしていなかったから"
+        - "ポスト・セレクションを行わないとエンタングルメントが生成できないから"
+        - "Bobが常に間違った操作をしてしまう設計上の欠陥があるから"
+      en:
+        - "Because the IBM QX hardware of the time did not support the “feed-forward” needed to control Bob's operations based on Alice's measurement results"
+        - "Because IBM QX did not support measurement operations at all"
+        - "Because entanglement cannot be generated without post-selection"
+        - "Because of a design flaw that always makes Bob perform the wrong operation"
+      th:
+        - "เพราะฮาร์ดแวร์ IBM QX ในขณะนั้นไม่รองรับ “feed-forward” ที่จำเป็นสำหรับควบคุมการดำเนินการของ Bob ตามผลการวัดของ Alice"
+        - "เพราะ IBM QX ไม่รองรับการดำเนินการวัดเลย"
+        - "เพราะไม่สามารถสร้างการพัวพันได้หากไม่ทำ post-selection"
+        - "เพราะมีข้อบกพร่องในการออกแบบที่ทำให้ Bob ดำเนินการผิดเสมอ"
+    answer_index: 0
+    explanation:
+      ja: "「The current IBM QX hardware does not support the kind of feed-forward operation we need to allow the (completely random) bits from Alice's READ to control Bob's actions.」とある。"
+      en: "It states, 「The current IBM QX hardware does not support the kind of feed-forward operation we need to allow the (completely random) bits from Alice's READ to control Bob's actions.」"
+      th: "ระบุว่า 「The current IBM QX hardware does not support the kind of feed-forward operation we need to allow the (completely random) bits from Alice's READ to control Bob's actions.」"
+
+  - id: ch1_q24
+    question:
+      ja: "上記の制約(フィードフォワード非対応)を回避するために採られた具体的な方法はどれか。"
+      en: "What specific method was used to work around the constraint described above (lack of feed-forward support)?"
+      th: "วิธีการเฉพาะที่ใช้เพื่อหลีกเลี่ยงข้อจำกัดข้างต้น (การไม่รองรับ feed-forward) คือวิธีใด"
+    image: null
+    options:
+      ja:
+        - "Bobは常に同じ操作(HADとPHASE(180))を行い、後からAliceの結果と一致する試行だけを残して集計する"
+        - "Aliceの測定を複数回繰り返して多数決を取る"
+        - "追加の量子ビットを使ってフィードフォワード回路を模倣する"
+        - "Bobの操作を完全にランダムにし、結果を平均化する"
+      en:
+        - "Bob always performs the same operation (HAD and PHASE(180)), and afterward only the trials matching Alice's results are kept and tallied"
+        - "Alice's measurement is repeated multiple times and a majority vote is taken"
+        - "An extra qubit is used to simulate a feed-forward circuit"
+        - "Bob's operation is made completely random, and the results are averaged"
+      th:
+        - "Bob ทำการดำเนินการแบบเดิมเสมอ (HAD และ PHASE(180)) แล้วภายหลังคัดเลือกเฉพาะรอบที่ตรงกับผลของ Alice มานับรวม"
+        - "ทำการวัดของ Alice ซ้ำหลายครั้งแล้วใช้เสียงข้างมาก"
+        - "ใช้คิวบิตเพิ่มเติมเพื่อจำลองวงจร feed-forward"
+        - "ทำให้การดำเนินการของ Bob เป็นแบบสุ่มทั้งหมด แล้วนำผลมาหาค่าเฉลี่ย"
+    answer_index: 0
+    explanation:
+      ja: "「we have Bob perform the same operation no matter what Alice sends...Then we look at all of the outputs, and discard all but the results where Bob did what he would have with the benefit of information from Alice.」とある。"
+      en: "It states, 「we have Bob perform the same operation no matter what Alice sends...Then we look at all of the outputs, and discard all but the results where Bob did what he would have with the benefit of information from Alice.」"
+      th: "ระบุว่า 「we have Bob perform the same operation no matter what Alice sends...Then we look at all of the outputs, and discard all but the results where Bob did what he would have with the benefit of information from Alice.」"
+
+  - id: ch1_q25
+    question:
+      ja: "Step 5(検証)でBobがテレポーテーションの成否を確認する方法の考え方として正しいものはどれか。"
+      en: "In Step 5 (verification), which of the following correctly describes the approach Bob uses to check whether teleportation succeeded?"
+      th: "ในขั้นตอนที่ 5 (การตรวจสอบ) แนวคิดที่ถูกต้องของวิธีที่ Bob ใช้ตรวจสอบความสำเร็จของการเทเลพอร์ตคือข้อใด"
+    image: null
+    options:
+      ja:
+        - "Aliceのペイロード準備操作の逆操作をBobの量子ビットに適用し、|0⟩に戻るかどうかを確認する"
+        - "Bobの量子ビットとAliceの元の量子ビットを量子コンピュータ上で直接比較(等価性判定)する"
+        - "Bobの量子ビットを複製してから2つを比較する"
+        - "Bobの量子ビットをそのままREADし、得られたビットの値を直接ペイロードの値とみなす"
+      en:
+        - "Apply the inverse of Alice's payload-preparation operations to Bob's qubit and check whether it returns to |0⟩"
+        - "Directly compare (test for equivalence) Bob's qubit and Alice's original qubit on the quantum computer"
+        - "Copy Bob's qubit and compare the two copies"
+        - "Simply READ Bob's qubit and treat the resulting bit value directly as the payload's value"
+      th:
+        - "ใช้การดำเนินการผกผันของขั้นตอนเตรียมเพย์โหลดของ Alice กับคิวบิตของ Bob แล้วตรวจสอบว่ากลับไปเป็น |0⟩ หรือไม่"
+        - "เปรียบเทียบคิวบิตของ Bob กับคิวบิตเดิมของ Alice โดยตรง (ทดสอบความเท่ากัน) บนคอมพิวเตอร์ควอนตัม"
+        - "ทำสำเนาคิวบิตของ Bob แล้วนำสองชุดมาเปรียบเทียบกัน"
+        - "ทำการ READ คิวบิตของ Bob โดยตรง แล้วถือว่าค่าบิตที่ได้คือค่าของเพย์โหลดโดยตรง"
+    answer_index: 0
+    explanation:
+      ja: "「Bob to run the 'prep the payload' steps that Alice performs...on his final qubit, only in reverse. If the qubit Bob has truly matches the one Alice sent, this should leave Bob with a ∣0⟩ state」とある。"
+      en: "It states, 「Bob to run the 'prep the payload' steps that Alice performs...on his final qubit, only in reverse. If the qubit Bob has truly matches the one Alice sent, this should leave Bob with a ∣0⟩ state」"
+      th: "ระบุว่า 「Bob to run the 'prep the payload' steps that Alice performs...on his final qubit, only in reverse. If the qubit Bob has truly matches the one Alice sent, this should leave Bob with a ∣0⟩ state」"
+
+  - id: ch1_q26
+    question:
+      ja: "下図(Figure 4-5, IBM QX実機での8通りの測定結果の棒グラフ)に示された全ての試行回数の合計は何回か。"
+      en: "In the figure below (Figure 4-5, a bar chart of the 8 possible measurement outcomes on real IBM QX hardware), what is the total number of trials shown?"
+      th: "ในภาพด้านล่าง (Figure 4-5 กราฟแท่งของผลการวัด 8 แบบบนฮาร์ดแวร์ IBM QX จริง) จำนวนการทดลองทั้งหมดที่แสดงคือเท่าใด"
+    image: "images/ch1/img-004.png"
+    options:
+      ja:
+        - "512回"
+        - "1,024回"
+        - "2,048回"
+        - "100回"
+      en:
+        - "512 times"
+        - "1,024 times"
+        - "2,048 times"
+        - "100 times"
+      th:
+        - "512 ครั้ง"
+        - "1,024 ครั้ง"
+        - "2,048 ครั้ง"
+        - "100 ครั้ง"
+    answer_index: 1
+    explanation:
+      ja: "「When you click Run, IBM will run your program 1,024 times」とある。図中の8本の棒の値(172+110+87+226+98+110+194+27)を合計するとちょうど1,024になる。"
+      en: "It states, 「When you click Run, IBM will run your program 1,024 times」. Summing the values of the 8 bars in the figure (172+110+87+226+98+110+194+27) comes to exactly 1,024."
+      th: "ระบุว่า 「When you click Run, IBM will run your program 1,024 times」 เมื่อรวมค่าของแท่งทั้ง 8 ในภาพ (172+110+87+226+98+110+194+27) จะได้ 1,024 พอดี"
+
+  - id: ch1_q27
+    question:
+      ja: "下図(Figure 4-15, ポスト・セレクション後の結果)によれば、Bobが正しい操作を行った試行のうち、テレポーテーションが成功した回数と失敗した回数はそれぞれ何回か。"
+      en: "According to the figure below (Figure 4-15, results after post-selection), among the trials where Bob performed the correct operation, how many succeeded and how many failed at teleportation?"
+      th: "ตามภาพด้านล่าง (Figure 4-15 ผลลัพธ์หลังทำ post-selection) ในบรรดารอบที่ Bob ดำเนินการถูกต้อง การเทเลพอร์ตสำเร็จกี่ครั้งและล้มเหลวกี่ครั้ง"
+    image: "images/ch1/img-018.png"
+    options:
+      ja:
+        - "成功226回、失敗98回"
+        - "成功172回、失敗110回"
+        - "成功194回、失敗27回"
+        - "成功221回、失敗0回"
+      en:
+        - "226 successes, 98 failures"
+        - "172 successes, 110 failures"
+        - "194 successes, 27 failures"
+        - "221 successes, 0 failures"
+      th:
+        - "สำเร็จ 226 ครั้ง ล้มเหลว 98 ครั้ง"
+        - "สำเร็จ 172 ครั้ง ล้มเหลว 110 ครั้ง"
+        - "สำเร็จ 194 ครั้ง ล้มเหลว 27 ครั้ง"
+        - "สำเร็จ 221 ครั้ง ล้มเหลว 0 ครั้ง"
+    answer_index: 2
+    explanation:
+      ja: "「the teleportation succeeded 194 times, and failed 27 times」と本文にある。"
+      en: "The text states, 「the teleportation succeeded 194 times, and failed 27 times」"
+      th: "เนื้อหาระบุว่า 「the teleportation succeeded 194 times, and failed 27 times」"
+
+  - id: ch1_q28
+    question:
+      ja: "実験ではBobが正しい操作を行った試行のうち、テレポーテーションが成功したのは194回、失敗したのは27回だった。このときの成功率はおよそ何%か。"
+      en: "In the experiment, among the trials where Bob performed the correct operation, teleportation succeeded 194 times and failed 27 times. What is the approximate success rate?"
+      th: "ในการทดลอง ในบรรดารอบที่ Bob ดำเนินการถูกต้อง การเทเลพอร์ตสำเร็จ 194 ครั้ง และล้มเหลว 27 ครั้ง อัตราความสำเร็จในกรณีนี้มีค่าประมาณเท่าใด"
+    image: null
+    options:
+      ja:
+        - "99.1%"
+        - "76.3%"
+        - "95.2%"
+        - "87.8%"
+      en:
+        - "99.1%"
+        - "76.3%"
+        - "95.2%"
+        - "87.8%"
+      th:
+        - "99.1%"
+        - "76.3%"
+        - "95.2%"
+        - "87.8%"
+    answer_index: 3
+    explanation:
+      ja: "194÷(194+27)=194÷221≈0.878、すなわち約87.8%。本文にも「A success rate of 87.8%」と記載されている。"
+      en: "194 ÷ (194+27) = 194 ÷ 221 ≈ 0.878, i.e., approximately 87.8%. The text also states, 「A success rate of 87.8%」."
+      th: "194 ÷ (194+27) = 194 ÷ 221 ≈ 0.878 หรือประมาณ 87.8% เนื้อหาก็ระบุไว้เช่นกันว่า 「A success rate of 87.8%」"
+
+  - id: ch1_q29
+    question:
+      ja: "Bobが受け取った量子ビットが本当に正しくテレポートされたかどうかを、1回のREADだけでは確定的に検証できないのはなぜか。"
+      en: "Why can't a single READ definitively verify whether the qubit Bob received was truly teleported correctly?"
+      th: "เหตุใดจึงไม่สามารถยืนยันได้อย่างแน่ชัดด้วยการ READ เพียงครั้งเดียวว่าคิวบิตที่ Bob ได้รับถูกเทเลพอร์ตอย่างถูกต้องจริงหรือไม่"
+    image: null
+    options:
+      ja:
+        - "単一の量子ビットに対する1回のREADからは、その量子状態(振幅・相対位相)を一意に特定できないから"
+        - "READ操作自体が量子ビットを破壊しないため、情報が不足することはあり得ないから"
+        - "IBMのQPUはREAD命令を一度に1つの量子ビットにしか適用できないから"
+        - "Bobは常に正しい結果しか受け取れないため検証の必要がないから"
+      en:
+        - "Because a single READ on one qubit cannot uniquely determine its quantum state (amplitudes and relative phase)"
+        - "Because the READ operation itself does not destroy the qubit, so information can never be lacking"
+        - "Because IBM's QPU can only apply a READ instruction to one qubit at a time"
+        - "Because Bob always receives the correct result, so no verification is needed"
+      th:
+        - "เพราะการ READ เพียงครั้งเดียวกับคิวบิตหนึ่งตัวไม่สามารถระบุสถานะควอนตัม (แอมพลิจูดและเฟสสัมพัทธ์) ได้อย่างเจาะจง"
+        - "เพราะการดำเนินการ READ เองไม่ทำลายคิวบิต ข้อมูลจึงไม่มีทางขาดหายไปได้"
+        - "เพราะ QPU ของ IBM สามารถใช้คำสั่ง READ กับคิวบิตได้ครั้งละหนึ่งตัวเท่านั้น"
+        - "เพราะ Bob จะได้รับผลลัพธ์ที่ถูกต้องเสมอ จึงไม่จำเป็นต้องตรวจสอบ"
+    answer_index: 0
+    explanation:
+      ja: "「we can never expect to learn (and therefore verify) the state of his qubit from a single READ, but by repeating the whole teleportation process and doing multiple READs we can start to build up a picture of Bob's state.」とある。"
+      en: "It states, 「we can never expect to learn (and therefore verify) the state of his qubit from a single READ, but by repeating the whole teleportation process and doing multiple READs we can start to build up a picture of Bob's state.」"
+      th: "ระบุว่า 「we can never expect to learn (and therefore verify) the state of his qubit from a single READ, but by repeating the whole teleportation process and doing multiple READs we can start to build up a picture of Bob's state.」"
+
+  - id: ch1_q30
+    question:
+      ja: "章末の「有名なテレポーター事故で遊ぶ」節と、それに付随するサンプルコード(下図, Figure 4-16)についての説明として正しいものはどれか。"
+      en: "Which explanation is correct regarding the chapter's closing section “Playing with a Famous Teleporter Accident” and its accompanying sample code (figure below, Figure 4-16)?"
+      th: "ข้อใดคือคำอธิบายที่ถูกต้องเกี่ยวกับหัวข้อท้ายบท “Playing with a Famous Teleporter Accident” และโค้ดตัวอย่างที่มาพร้อมกัน (ภาพด้านล่าง, Figure 4-16)"
+    image: "images/ch1/img-019.png"
+    options:
+      ja:
+        - "映画「ザ・フライ」にちなみ、ハエの量子画像をテレポートするコードで、映画のプロットに合わせて意図的に少量の誤りを含めている"
+        - "映画「スタートレック」のトランスポーターを完全に再現するための完全無欠なコードである"
+        - "テレポーテーションの誤りを自動的に検出・訂正する量子誤り訂正コードのサンプルである"
+        - "IBMの実機専用のコードであり、QCEngineシミュレータでは実行できない"
+      en:
+        - "Inspired by the movie The Fly, it is code that teleports a quantum image of a fly, deliberately including a small amount of error to match the movie's plot"
+        - "It is flawless code meant to perfectly recreate the transporter from the movie Star Trek"
+        - "It is a sample of quantum error-correcting code that automatically detects and corrects teleportation errors"
+        - "It is code exclusively for real IBM hardware and cannot be run on the QCEngine simulator"
+      th:
+        - "ได้แรงบันดาลใจจากภาพยนตร์เรื่อง The Fly เป็นโค้ดที่เทเลพอร์ตภาพควอนตัมของแมลงวัน โดยจงใจใส่ข้อผิดพลาดจำนวนเล็กน้อยให้สอดคล้องกับโครงเรื่องของภาพยนตร์"
+        - "เป็นโค้ดที่สมบูรณ์แบบไร้ที่ติสำหรับจำลองเครื่องทรานสปอร์เตอร์ในภาพยนตร์ Star Trek อย่างสมบูรณ์"
+        - "เป็นตัวอย่างของรหัสแก้ไขข้อผิดพลาดควอนตัมที่ตรวจจับและแก้ไขข้อผิดพลาดของการเทเลพอร์ตโดยอัตโนมัติ"
+        - "เป็นโค้ดที่ใช้ได้เฉพาะกับฮาร์ดแวร์จริงของ IBM เท่านั้น และไม่สามารถรันบนโปรแกรมจำลอง QCEngine ได้"
+    answer_index: 0
+    explanation:
+      ja: "「our personal favorite use of teleportation is the classic film The Fly...we've put together some sample code to teleport a quantum image of a fly—even including the small amount of error called for in the movie's plot.」とある。"
+      en: "It states, 「our personal favorite use of teleportation is the classic film The Fly...we've put together some sample code to teleport a quantum image of a fly—even including the small amount of error called for in the movie's plot.」"
+      th: "ระบุว่า 「our personal favorite use of teleportation is the classic film The Fly...we've put together some sample code to teleport a quantum image of a fly—even including the small amount of error called for in the movie's plot.」"

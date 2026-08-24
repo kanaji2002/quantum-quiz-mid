@@ -1,0 +1,946 @@
+                                                                            CHAPTER 3
+                                                          Multiple Qubits
+
+
+
+
+As useful as single qubits can be, they’re much more powerful (and intriguing) in
+groups. We’ve already seen in Chapter 2 how the distinctly quantum phenomenon of
+superposition introduces the new parameters of magnitude and relative phase for
+computation. When our QPU has access to more than one qubit, we can make use of
+a second powerful quantum phenomenon known as entanglement. Quantum entan‐
+glement is a very particular kind of interaction between qubits, and we’ll see it in
+action within this chapter, utilizing it in complex and sophisticated ways.
+But to explore the abilities of multiple qubits, we first need a way to visualize them.
+
+Circle Notation for Multi-Qubit Registers
+Can we extend our circle notation to multiple qubits? If our qubits didn’t interact with
+one another, we could simply employ multiple versions of the representation we used
+for a single qubit. In other words, we could use a pair of circles for the ∣0⟩ and ∣1⟩
+states of each qubit. Although this naive representation allows us to describe a super‐
+position of any one individual qubit, there are superpositions of groups of qubits that
+it cannot represent.
+How else might circle notation represent the state of a register of multiple qubits? Just
+as is the case with conventional bits, a register of N qubits can be used to represent
+one of 2N different values. For example, a register of three qubits in the states ∣0⟩∣1⟩∣1⟩
+can represent a decimal value of 3. When talking about multi-qubit registers we’ll
+often describe the decimal value that the register represents in the same quantum
+notation that we used for a single qubit, so whereas a single qubit can encode the
+states ∣0⟩ and ∣1⟩, a two-qubit register can encode the states ∣0⟩, ∣1⟩, ∣2⟩, and ∣3⟩. Mak‐
+ing use of the quantum nature of our qubits, we can also create superpositions of
+these different values. To represent these kinds of superpositions of N qubits, we’ll use
+
+
+                                                                                          37
+a separate circle for each of the 2N different values that an N-bit number can assume,
+as shown in Figure 3-1.
+
+
+
+
+Figure 3-1. Circle notation for various numbers of qubits
+
+In Figure 3-1, we see the familiar two-circle ∣0⟩, ∣1⟩ representation for a single qubit.
+For two qubits we have circles for ∣0⟩, ∣1⟩, ∣2⟩, ∣3⟩. This is not “one pair of circles per
+qubit”; instead, it is one circle for each possible two-bit number you may get by read‐
+ing these qubits. For three qubits, the values of the QPU register are ∣0⟩, ∣1⟩, ∣2⟩, ∣3⟩,
+∣4⟩, ∣5⟩, ∣6⟩, ∣7⟩, since upon readout we can get any three-bit value. In Figure 3-1, this
+means that we can now associate a magnitude and relative phase with each of these 2N
+values. In the case of the three-qubit example, the magnitude of each of the circles
+determines the probability that a specific three-bit value will be observed when all
+three qubits are read.
+You may be wondering what such a superposition of a multi-qubit register’s value
+looks like in terms of the states of the individual qubits making it up. In some cases
+we can easily deduce the individual qubit states. For example, the three-qubit register
+superposition of the states ∣0⟩, ∣2⟩, ∣4⟩, ∣6⟩ shown in Figure 3-2 can easily be expressed
+in terms of each individual qubit’s state.
+
+
+
+
+38   |   Chapter 3: Multiple Qubits
+Figure 3-2. Some multi-qubit quantum states can be understood in terms of single-qubit
+states
+
+To convince yourself that these single-qubit and multi-qubit representations are
+equivalent, write down each decimal value in the multi-qubit state in terms of the
+three-bit binary values. In fact, this multi-qubit state can be generated simply using
+two single-qubit HAD operations, as shown by Example 3-1.
+
+
+                                     Sample Code
+ Run this sample online at http://oreilly-qc.github.io?p=3-1.
+ Example 3-1. Creating a multi-qubit state that can be expressed in terms of its qubits
+
+ qc.reset(3);
+ qc.write(0);
+ var qubit1 = qint.new(1, 'qubit 1');
+ var qubit2 = qint.new(1, 'qubit 2');
+ var qubit3 = qint.new(1, 'qubit 3');
+ qubit2.had();
+ qubit3.had();
+
+
+
+               Example 3-1 introduces some new QCEngine notation for keeping
+               track of larger numbers of qubits. The qint object allows us to label
+               our qubits and treat them more like a standard programming vari‐
+               able. Once we’ve used qc.reset() to set up our register with some
+               qubits, qint.new() allows us to assign them to qint objects. The
+               first argument to qint.new() specifies how many qubits to assign
+               to this qint from the stack created by qc.reset(). The second
+               argument takes a label that is used in the circuit visualizer. qint
+               objects have many methods allowing us to apply QPU operations
+               directly to qubit groupings. In Example 3-1, we use qint.had().
+
+
+
+
+                                                      Circle Notation for Multi-Qubit Registers   |   39
+Although the state in Figure 3-2 can be understood in terms of its constituent qubits,
+take a look at the three-qubit register state shown in Figure 3-3.
+
+
+
+
+Figure 3-3. Quantum relationships between multiple qubits
+
+This represents a state of three qubits in equal superposition of ∣0⟩ and ∣7⟩. Can we
+visualize this in terms of what each individual qubit is doing like we could in
+Figure 3-2? Since 0 and 7 are 000 and 111 in binary, we have a superposition of the
+three qubits being in the states ∣0⟩∣0⟩∣0⟩ and ∣1⟩∣1⟩∣1⟩. Surprisingly, in this case, there
+is no way to write down circle representations for the individual qubits! Notice that
+reading out the three qubits always results in us finding them to have the same values
+(with 50% probability that the value will be 0 and 50% probability it will be 1). So
+clearly there must be some kind of link between the three qubits, ensuring that their
+outcomes are the same.
+This link is the new and powerful entanglement phenomenon. Entangled multi-qubit
+states cannot be described in terms of individual descriptions of what the constituent
+qubits are doing, although you’re welcome to try! This entanglement link is only
+describable in the configuration of the whole multi-qubit register. It also turns out to
+be impossible to produce entangled states from only single-qubit operations. To
+explore entanglement in more detail, we’ll need to introduce multi-qubit operations.
+
+Drawing a Multi-Qubit Register
+We now know how to describe the configuration of N qubits in circle notation using
+2N circles, but how do we draw multi-qubit quantum circuits? Our multi-qubit circle
+notation considers each qubit to take a position in a length N bitstring, so it’s conve‐
+nient to label each qubit according to its binary value.
+For example, let’s take another look at the random eight-qubyte circuit we introduced
+in Chapter 2. We can collectively refer to a register of eight qubits as a qubyte in anal‐
+ogy with a conventional eight-bit byte. In our previous encounter with a qubyte, we
+simply labeled the eight qubits as qubit 1, qubit 2, etc. Figure 3-4 shows how that
+circuit looks if we properly label each qubit with the binary value it represents.
+
+
+
+
+40   |   Chapter 3: Multiple Qubits
+Figure 3-4. Labeling qubits in a qubyte
+
+                Naming Qubits
+                In Figure 3-4 we write our qubit values in hexadecimal, using nota‐
+                tion such as 0x1 and 0x2. This is standard programmer notation
+                for hexadecimal values, and we’ll use this throughout the book as a
+                convenient notation to clarify when we’re talking about a specific
+                qubit—even in cases when we have large numbers of them.
+
+
+Single-Qubit Operations in Multi-Qubit Registers
+Now that we’re able to draw multi-qubit circuits and represent them in circle nota‐
+tion, let’s start making use of them. What happens (in circle notation) when we apply
+single-qubit operations such as NOT, HAD, and PHASE to a multi-qubit register? The
+only difference from the single-qubit case is that the circles are operated on in certain
+operator pairs specific to the qubit that the operation acts on.
+To identify a qubit’s operator pairs, match each circle with the one whose value differs
+by the qubit’s bit-value, as shown in Figure 3-5. For example, if we are operating on
+qubit 0x4, then each pair will include circles whose values differ by exactly 4.
+
+
+
+
+                                                Single-Qubit Operations in Multi-Qubit Registers   |   41
+Figure 3-5. The NOT operation swaps values in each of the qubit’s operator pairs; here,
+its action is shown on an example multi-qubit superposition
+
+Once these operator pairs have been identified, the operation is performed on each
+pair, just as if the members of a pair were the ∣0⟩ and ∣1⟩ values of a single-qubit regis‐
+ter. For a NOT operation, the circles in each pair are simply swapped, as in Figure 3-5.
+For a single-qubit PHASE operation, the righthand circle of each pair is rotated by the
+phase angle, as in Figure 3-6.
+
+
+
+
+Figure 3-6. Single-qubit phase in a multi-qubit register
+
+
+
+
+42   |   Chapter 3: Multiple Qubits
+Thinking in terms of operator pairs is a good way to quickly visualize the action of
+single-qubit operations on a register. For a deeper understanding of why this works,
+we need to think about the effect that an operation on a given qubit has on the binary
+representation of the whole register. For example, the circle-swapping action of a NOT
+on the second qubit in Figure 3-5 corresponds to simply flipping the second bit in
+each value’s binary representation. Similarly, a single-qubit PHASE operation acting on
+(for example) the third qubit rotates each circle for which the third bit is 1. A single-
+qubit PHASE will always cause exactly half of the values of the register to be rotated,
+and which half just depends on which qubit is the target of the operation.
+The same kind of reasoning helps us think about the action of any other single-qubit
+operation on qubits from larger registers.
+
+                Occasionally we’ll colorfully highlight certain circles in circle nota‐
+                tion, such as in Figures 3-5 and 3-6. This is only to highlight which
+                states have been involved in operations.
+
+
+
+Reading a Qubit in a Multi-Qubit Register
+What happens when we perform a READ operation on a single qubit from a multi-
+qubit register? READ operations also function using operator pairs. If we have a multi-
+qubit circle representation, we can determine the probability of obtaining a 0
+outcome for one single qubit by adding the squared magnitudes of all of the circles
+on the ∣0⟩ (lefthand) side of that qubit’s operator pairs. Similarly, we can determine
+the probability of 1 by adding the squared magnitudes of all of the circles on the ∣1⟩
+(righthand) side of the qubit’s operator pairs.
+Following a READ, the state of our multi-qubit register will change to reflect which
+outcome occurred. All circles that do not agree with the result will be eliminated, as
+shown in Figure 3-7.
+
+
+
+
+Figure 3-7. Reading one qubit in a multi-qubit register
+
+
+
+
+                                                  Single-Qubit Operations in Multi-Qubit Registers   |   43
+Note that both states ∣1⟩ and ∣3⟩ are compatible with reading an outcome of 1 in the
+first (0x1) qubit. This is because the binary representations of 1 and 3 both contain a
+1 in the first bit. Note also that following this elimination, the state has the remaining
+values renormalized so that their areas (and hence the associated probabilities) add up
+to 100%. To read more than one qubit, each single-qubit READ operation can be per‐
+formed individually according to the operator pair prescription.
+
+Visualizing Larger Numbers of Qubits
+N qubits require 2N circles in circle notation, and therefore each additional qubit we
+might add to our QPU doubles the number of circles we must keep track of. As
+Figure 3-8 shows, this number quite quickly increases to the point where our circle-
+notation circles become vanishingly small.
+
+
+
+
+Figure 3-8. Circle notation for larger qubit counts
+
+With so many tiny circles, the circle-notation visualization becomes useful for seeing
+patterns instead of individual values, and we can zoom in to any areas for which we
+want a more quantitative view. Nevertheless, we can improve clarity in these situa‐
+tions by exaggerating the relative phases, making the line showing a circle’s rotation
+bold, and using differences in color or shading to emphasize differences in phase, as
+shown in Figure 3-9.
+
+
+
+
+44   | Chapter 3: Multiple Qubits
+Figure 3-9. Sometimes exaggeration is warranted
+
+In coming chapters, we’ll make use of these techniques. But even these “eyeball hacks”
+are only useful to a point; for a 32-qubit system there are 4,294,967,296 circles—too
+much information for most displays and eyes alike.
+
+               In your own QCEngine programs you can add the line
+               qc_options.color_by_phase = true; at the very beginning to
+               enable the phase coloring shown in Figure 3-9. The bold phase lines
+               can also be toggled using qc_options.book_render = true;.
+
+
+QPU Instruction: CNOT
+                 It’s finally time to introduce some definitively multi-qubit QPU
+                 operations. By multi-qubit operations we mean ones that require
+                 more than one qubit to operate. The first we’ll consider is the pow‐
+                 erful CNOT operation. CNOT operates on two qubits and can be
+                 thought of as an “if ” programming construct with the following
+                 condition: “Apply the NOT operation to a target qubit, but only if a
+condition qubit has the value 1.” The circuit symbol used for CNOT shows this logic by
+
+
+
+
+                                                                   QPU Instruction: CNOT   |   45
+connecting two qubits with a line. A filled dot represents the control qubit, while a
+NOT symbol shows the target qubit to be conditionally operated on.1
+The idea of using condition qubits to selectively apply actions is used in many other
+QPU operations, but CNOT is perhaps the prototypical example. Figure 3-10 illustrates
+the difference between applying a NOT operation to a qubit within a register versus
+applying CNOT (conditioned on some other control qubit).
+
+
+
+
+Figure 3-10. NOT versus CNOT in operation
+
+The arrows in Figure 3-10 show which operator pairs have their circles swapped in
+circle notation. We can see that the essential operation of CNOT is the same as that of
+NOT, only more selective—applying the NOT operation only to values whose binary
+representations (in this example) have a 1 in the second bit (010=2, 011=3, 110=6,
+and 111=7).
+Reversibility: Like the NOT operation, CNOT is its own inverse—applying the CNOT
+operation twice will return a multi-qubit register to its initial state.
+On its own there’s nothing particularly quantum about CNOT; conditional logic is, of
+course, a fundamental feature of conventional CPUs. But armed with CNOT we can
+now ask an interesting and distinctly quantum question. What would happen if the
+control qubit of a CNOT operation is in a superposition, as exemplified in Figure 3-11?
+
+
+
+
+Figure 3-11. CNOT with a control qubit in superposition
+
+
+1 Operations can also be controlled upon the value 0. To achieve this, we simply use a pair of NOT gates on the
+     control register, one before and one after the operation.
+
+
+
+46     |   Chapter 3: Multiple Qubits
+For ease of reference, we’ve temporarily labeled our two qubits as a and b (rather than
+using hexadecimal). Starting with our register in the ∣0⟩ state, let’s walk through the
+circuit and see what happens. Figure 3-12 shows the circuit and the state at the begin‐
+ning of the program, before instructions have been executed.
+
+
+
+
+Figure 3-12. Bell pair step 1
+
+First we apply HAD to qubit a. Since a is the lowest-weight qubit in the register, this
+creates a superposition of the values ∣0⟩ and ∣1⟩, visualized in Figure 3-13 in circle
+notation.
+
+
+
+
+Figure 3-13. Bell pair step 2
+
+Next we apply the CNOT operation such that qubit b is conditionally flipped, dependent
+on the state of qubit a, as shown in Figure 3-14.
+
+
+
+
+Figure 3-14. Bell pair step 3
+
+The result is a superposition of ∣0⟩ and ∣3⟩. This makes sense, since if qubit a had
+taken value ∣0⟩, then no action would occur on b, and it would remain in the state ∣0⟩
+—leaving the register in a total state of ∣0⟩∣0⟩=∣0⟩. However, if a had been in state ∣1⟩,
+then a NOT would be applied to b and the register would have a value of ∣1⟩∣1⟩=∣3⟩.
+Another way to understand the operation of CNOT in Figure 3-14 is that it simply fol‐
+lows the CNOT circle-notation rule, which implies swapping the states ∣1⟩ and ∣3⟩ (as is
+shown by the red arrow in Figure 3-14). In this case, one of these circles just so hap‐
+pens to be in superposition.
+
+
+
+                                                                  QPU Instruction: CNOT   |   47
+The result in Figure 3-14 turns out to be a very powerful resource. In fact, it’s the two-
+qubit equivalent of the entangled state we first saw in Figure 3-3. We’ve already noted
+that these entangled states demonstrate a kind of interdependence between qubits—if
+we read out the two qubits shown in Figure 3-14, although the outcomes will be ran‐
+dom, they will always agree (i.e., be either 00 or 11, with 50% chance for each).
+The one exception we’ve made so far to our mantra of “avoid physics at all costs” was
+to give a slightly deeper insight into superposition. The phenomenon of entangle‐
+ment is equally important, so—for one final time—we’ll indulge ourselves in a few
+sentences of physics to give you a better feel for why entanglement is so powerful.2
+
+                     If you prefer code samples over physics insight, you can happily
+                     skip the next couple of paragraphs without any adverse side effects.
+
+
+
+
+Entanglement might not necessarily strike you as strange. Agreement between the
+values of conventional bits certainly isn’t cause for concern, even if they randomly
+assume correlated values. In conventional computing, if two otherwise random bits
+are always found to agree on readout, then there are two entirely unremarkable possi‐
+bilities:
+
+ 1. Some mechanism in the past has coerced their values to be equal, giving them a
+    common cause. If this is the case, their randomness is actually illusory.
+ 2. The two bits truly assume random values at the very moment of readout, but
+    they are able to communicate to ensure their values correlate.
+
+In fact, with a bit of thought it is possible to see that these are the only two ways we
+could explain random agreement between two conventional bits.
+Yet through a clever experiment initially proposed by the great Irish physicist John
+Bell, it’s possible to conclusively demonstrate that entanglement allows such agree‐
+ment without either of these two reasonable explanations being responsible! This is
+the sense in which you may hear it said that entanglement is a kind of distinctly
+quantum link between qubits that is stronger than could ever be conventionally possi‐
+ble. As we start programming more complex QPU applications, entanglement will
+begin popping up everywhere. You won’t need these kinds of philosophical insights to
+make practical use of entanglement, but it never hurts to have a little insight into
+what’s going on under the hood.
+
+
+
+
+2 Honestly, this is for reals the absolute, 100%, last mention of physics. Pinky promise.
+
+
+
+48   |   Chapter 3: Multiple Qubits
+Hands-on: Using Bell Pairs for Shared Randomness
+The entangled state we created in Figure 3-14 is commonly referred to as a Bell pair.3
+Let’s see a quick and easy way to put the powerful link within these states to use.
+In the previous chapter we noted that measuring a single qubit’s superposition pro‐
+vides us with a Quantum Random Number Generator. Similarly, the reading out of a
+Bell pair acts like a QRNG, only now we will obtain agreeing random values on two
+qubits.
+A surprising fact about entanglement is that the qubits involved remain entangled no
+matter how far apart we may move them. Thus, we can easily use Bell pairs to gener‐
+ate correlated random bits at different locations. Such bits can be the basis for estab‐
+lishing secure shared randomness—something that critically underlies the modern
+internet.
+The code snippet in Example 3-2 implements this idea, generating shared random‐
+ness by creating a Bell pair and then reading out a value from each qubit, as shown in
+Figure 3-15.
+
+
+
+
+Figure 3-15. Bell pair circuit
+
+
+                                                Sample Code
+  Run this sample online at http://oreilly-qc.github.io?p=3-2.
+  Example 3-2. Make a Bell pair
+
+  qc.reset(2);
+  var a = qint.new(1, 'a');
+  var b = qint.new(1, 'b');
+  qc.write(0);
+  a.had();           // Place into superposition
+  b.cnot(a);         // Entangle
+  var a_result = a.read();
+  var b_result = b.read();
+
+
+
+
+3 This and several other states carry that name because they were the states used by John Bell in his demonstra‐
+  tion of the inexplicable correlations of entangled states.
+
+
+
+                                                               Hands-on: Using Bell Pairs for Shared Randomness   |   49
+     qc.print(a_result);
+     qc.print(b_result);
+
+
+
+
+QPU Instructions: CPHASE and CZ
+                           Another very common two-qubit operation is CPHASE(θ).
+                           Like the CNOT operation, CPHASE employs a kind of
+                           entanglement-generating conditional logic. Recall from
+                           Figure 3-6 that the single-qubit PHASE(θ) operation acts on a
+                           register to rotate (by angle θ) the ∣1⟩ values in that qubit’s
+                           operator pairs. As CNOT did for NOT, CPHASE restricts this
+action on some target qubit to occur only when another control qubit assumes the
+value ∣1⟩. Note that CPHASE only acts when its control qubit is ∣1⟩, and when it does
+act, it only affects target qubit states having value ∣1⟩. This means that a CPHASE(θ)
+applied to, say, qubits 0x1 and 0x4 results in the rotation (by θ) of all circles for which
+both these two qubits have a value of ∣1⟩. Because of this particular property, CPHASE
+has a symmetry between its inputs not shared by CNOT. Unlike with most other con‐
+trolled operations, it’s irrelevant which qubit we consider to be the target and which
+we consider to be the control for CPHASE.
+In Figure 3-16 we compare the operation of a CPHASE between the 0x1 and 0x4 qubits
+with individual PHASE operations on these qubits.
+
+
+
+
+Figure 3-16. Applying CPHASE in circle notation
+
+On their own, single-qubit PHASE operations will rotate the relative phases of half of
+the circles associated with a QPU register. Adding a condition further cuts the
+
+
+
+50    |   Chapter 3: Multiple Qubits
+number of rotated circles in half. We can continue to add conditional qubits to our
+CPHASE, each time halving the number of values we act on. In general, the more we
+condition QPU operations, the more selective we can be with which values in a QPU
+register we manipulate.
+QPU programs frequently employ the CPHASE(θ) operation with a phase of θ = 180°,
+and consequently this particular implementation of CPHASE is given its own name, CZ,
+along with its own simplified symbol, shown in Figure 3-17. Interestingly, CZ can be
+constructed from HAD and CNOT very easily. Recall from Figure 2-14 that the
+phase(180) (Z) operation can be made from two HAD operations and a NOT. Similarly,
+CZ can be made from two HAD operations and a CNOT, as shown in Figure 3-17.
+
+
+
+
+Figure 3-17. Three representations of CPHASE(180)
+
+QPU Trick: Phase Kickback
+Once we start thinking about altering the phase of one QPU register conditioned on
+the values of qubits in some other register, we can produce a surprising and useful
+effect known as phase kickback. Take a look at the circuit in Figure 3-18.
+
+
+
+
+Figure 3-18. Circuit for demonstrating phase-kickback trick
+
+One way to think of this circuit is that, after placing register 1 in a superposition of all
+of its 22 = 4 possible values, we’ve rotated the phase of register 2, conditional on the
+values taken by the qubits of register 1. However, looking at the resulting individual
+states of both registers in circle notation, we see that something interesting has also
+happened to the state of Register 1, as shown in Figure 3-19.
+
+
+                                                            QPU Instructions: CPHASE and CZ   |   51
+Figure 3-19. States of both registers involved in phase kickback
+
+The phase rotations we tried to apply to the second register (conditioned on qubits
+from the first) have also affected different values from the first register! More specifi‐
+cally, here’s what we’re seeing happen in the preceding circle-notation representations:
+
+     • The 45° rotation we performed on register 2 conditioned on the lowest-weight
+       qubit from register 1 has also rotated every value in register 1 for which this
+       lowest-weight qubit is activated (the ∣1⟩ and ∣3⟩ values).
+     • The 90° rotation we performed on register 2 conditioned on the highest-weight
+       qubit from register 1 has also been kicked back onto all values in register 1 having
+       this highest-weight qubit activated (the ∣2⟩ and ∣3⟩ values).
+
+The net result that we see on register 1 is the combination of these phase rotations
+that have been kicked back onto it from our intended target of register 2. Note that
+since register 2 is not in superposition, its (global) phase remains unchanged.
+Phase kickback is a very useful idea, as we can use it to apply phase rotations to spe‐
+cific values in a register (register 1 in the preceding example). We can do this by per‐
+forming a phase rotation on some other register conditioned on qubits from the
+register we really care about. We can choose these qubits to specifically pick out the
+values we want to rotate.
+
+                      For phase kickback to work, we always need to initialize the second
+                      register in the ∣1⟩ value. Notice that although we are applying two-
+                      qubit operations between the two registers, we are not creating any
+                      entanglement; hence, we can fully represent the state as separate
+                      registers. Two-qubit gates do not always generate entanglement
+                      between registers; we will see why in Chapter 14.
+
+If this phase-kickback trick initially strikes you as a little mind-bending, you’re in
+good company—it can take a while to get used to. The easiest way to get a feel for it is
+to play around with some examples to build intuition. To get you started,
+
+
+
+
+52    |   Chapter 3: Multiple Qubits
+Example 3-3 contains QCEngine code for reproducing the two-register example
+described previously.
+
+
+                                      Sample Code
+  Run this sample online at http://oreilly-qc.github.io?p=3-3.
+  Example 3-3. Phase kickback
+
+  qc.reset(3);
+  // Create two registers
+  var reg1 = qint.new(2, 'Register 1');
+  var reg2 = qint.new(1, 'Register 2');
+  reg1.write(0);
+  reg2.write(1);
+  // Place the first register in superposition
+  reg1.had();
+  // Perform phase rotations on second register,
+  // conditioned on qubits from the first
+  qc.phase(45, 0x4, 0x1);
+  qc.phase(90, 0x4, 0x2);
+
+
+
+Phase kickback will be of great use in Chapter 8 to understand the inner workings of
+the quantum phase estimation QPU primitive, and again in Chapter 13 to explain how
+a QPU can help us solve systems of linear equations. The wide utility of phase kick‐
+back stems from the fact that it doesn’t only work for CPHASE operations, but any con‐
+ditional operation that generates a change in a register’s phase. This is as good a
+reason as any to understand how we might construct more general conditional
+operations.
+
+QPU Instruction: CCNOT (Toffoli)
+            We’ve previously noted that multi-qubit conditional operations can be
+            made more selective by performing operations conditioned on more than
+            one qubit. Let’s see this in action and generalize the CNOT operation by
+            adding multiple conditions. A CNOT with two condition qubits is com‐
+            monly referred to as a CCNOT operation. The CCNOT is also sometimes
+            called a Toffoli gate, after the identically titled equivalent gate from con‐
+ventional computing.
+With each condition added, the NOT operation stays the same, but the number of
+operator pairs affected in the register’s circle notation is reduced by half. We show
+this in Figure 3-20 by comparing a NOT operation on the first qubit in a three-qubit
+register with the associated CNOT and CCNOT operations.
+
+
+
+                                                                 QPU Instruction: CCNOT (Toffoli)   |   53
+Figure 3-20. Adding conditions makes NOT operations more selective
+
+In a sense, CCNOT can be interpreted as an operation implementing “if A AND B then
+flip C.” For performing basic logic, the CCNOT gate is arguably the single most useful
+QPU operation. Multiple CCNOT gates can be combined and cascaded to produce a
+wide variety of logic functions, as we will explore in Chapter 5.
+
+QPU Instructions: SWAP and CSWAP
+                                     Another very common operation in quantum
+                                     computation is SWAP (also called exchange),
+                                     which simply exchanges two qubits. If the archi‐
+                                     tecture of a QPU allows it, SWAP may be a truly
+                                     fundamental operation in which the physical
+                                     objects representing qubits are actually moved
+to swap their positions. Alternatively, a SWAP can be performed by exchanging the
+information contained in two qubits (rather than the qubits themselves) using three
+CNOT operations, as shown in Figure 3-21.
+
+
+
+
+Figure 3-21. SWAP can be made from CNOT operations
+
+
+
+54   |   Chapter 3: Multiple Qubits
+               In this book, we have two ways to indicate SWAP operations. In the
+               general case we use a pair of connected Xs. When the swapped
+               qubits are adjacent to one another, it is often simpler and more
+               intuitive to cross the qubit lines. The operation is identical in both
+               cases.
+
+You may be wondering why SWAP is a useful operation. Why not simply rename our
+qubits instead? On a QPU, SWAP comes into its own when we consider generalizing it
+to a conditional operation called CSWAP, or conditional exchange. CSWAP can be imple‐
+mented using three CCNOT gates, as shown in Figure 3-22.
+
+
+
+
+Figure 3-22. CSWAP constructed from CCNOT gates
+
+If the condition qubit for a CSWAP operation is in superposition, we end up with a
+superposition of our two qubits being exchanged, and also being not exchanged. In
+Chapters 5 and 12, we’ll see how this feature of CSWAP allows us to perform
+multiplication-by-2 in quantum superposition.
+
+The Swap Test
+SWAP operations allow us to build a very useful circuit known as a swap test. A swap
+test circuit solves the following problem: if you’re given two qubit registers, how do
+you tell if they are in the same state? By now we know only too well that in general (if
+either register is in superposition), we can’t use the destructive READ operation to
+completely learn the state of each register in order to make the comparison. The SWAP
+operation does something a little sneakier. Without telling us what either state is, it
+simply lets us determine whether or not they’re equal.
+In a world where we can’t necessarily learn precisely what’s in an output register, the
+swap test can be an invaluable tool. Figure 3-23 shows a circuit for implementing a
+swap test, as demonstrated in Example 3-4.
+
+
+
+
+                                                           QPU Instructions: SWAP and CSWAP   |   55
+Figure 3-23. Using the swap test to determine whether two registers are in the same state
+
+
+                                         Sample Code
+     Run this sample online at http://oreilly-qc.github.io?p=3-4.
+     Example 3-4. The swap test
+
+     // In this example the swap test should reveal
+     // the equality of the two input states
+     qc.reset(3);
+     var input1 = qint.new(1, 'input1');
+     var input2 = qint.new(1, 'input2');
+     var output = qint.new(1, 'output');
+
+     // Initialize to any states we want to test
+     input1.write(0);
+     input2.write(0);
+
+     // The swap test itself
+     output.write(0);
+     output.had();
+     // Now exchange the two inputs conditional on the output qubits
+     input1.exchange(input2, 0x1, output.bits());
+     output.had();
+     output.not();
+     var result = output.read();
+     // result is 1 if inputs are equal
+
+
+
+Example 3-4 uses the swap test to compare the states of two single-qubit registers, but
+the same circuit can easily be extended to compare multi-qubit registers. The result of
+the swap test is found when we READ the extra single-qubit output register that we
+introduced (no matter how large the input registers are, the output remains a single
+qubit). By changing the lines input1.write(0) and input2.write(0), you can
+experiment with inputs that differ to varying extents. You should find that if the two
+input states are equal, the output register always results in a state of ∣1⟩, so we
+
+
+56     |   Chapter 3: Multiple Qubits
+definitely obtain a 1 outcome when applying a READ to this register. However, as the
+two inputs become increasingly more different, the probability of READing a 1 out‐
+come in the output register decreases, eventually becoming 50% in the case where
+input1 is ∣0⟩ and input2 is ∣1⟩. Figure 3-24 shows precisely how the outcome proba‐
+bility in the output register changes as the similarity between the two input registers
+is increased.
+
+
+
+
+Figure 3-24. How output of swap test varies as input states are made increasingly similar
+
+The x-axis on this plot uses a numerical measure of the difference between two regis‐
+ter states known as the fidelity. We won’t go into the mathematical detail of how the
+fidelity is calculated between QPU register states, but it mathematically encapsulates a
+way of comparing two superpositions.
+By running the swap test circuit multiple times we can keep track of the outcomes we
+obtain. The more runs for which we observe a 1 outcome, the more convinced we can
+be that the two input states were identical. Precisely how many times we would need
+to repeat the swap test depends on how confident we want to be that the two inputs
+are identical, and how close we would allow them to be in order to be called identical.
+Figure 3-25 shows a lower bound for the number of swap tests where we would need
+to observe 1 outcomes to be 99% confident that our inputs are identical. The plot’s y-
+axis shows how this number changes as we relax the requirement for inputs being
+
+
+
+
+                                                        QPU Instructions: SWAP and CSWAP   |   57
+identical (varied along the x-axis). Note that the moment we obtain a 0 outcome in a
+swap test, we know for sure that the two input states are not identical.4
+
+
+
+
+Figure 3-25. Number of swap tests that would need to return an outcome of 1 for us to
+be 99% confident inputs are identical
+
+Rather than looking at the swap test as a yes/no way of ascertaining whether two
+states are equal, another useful interpretation is to note that Figure 3-25 shows us that
+the probability that we get a 1 outcome is a measure of just how identical the two
+inputs are (their fidelity). If we repeat the swap test enough times, we can estimate
+this probability and therefore the fidelity—a more quantitative measure of how close
+the two states are. Estimating precisely how close two quantum states are in this way
+is something we’ll find useful in quantum machine-learning applications.
+
+Constructing Any Conditional Operation
+We’ve introduced CNOT and CPHASE operations, but is there such thing as a CHAD (con‐
+ditional HAD), or a CRNOT (conditional RNOT)? Indeed there is! Even if a conditional
+version of some single-qubit operation is missing from the instruction set of a partic‐
+ular QPU, there’s a process by which we can “convert” single-qubit operations into
+multi-qubit conditional ones.
+
+
+4 In reality we would want to allow for some 0 occurrences if we were genuinely content with close but not
+     identical states—and also perhaps to allow for the possibility of errors in the computation. For this simple
+     analysis we have ignored such considerations.
+
+
+
+58     |   Chapter 3: Multiple Qubits
+The general prescription for conditioning a single-qubit operation involves a little
+more mathematics than we want to cover here, but seeing an example will help you
+feel more comfortable with it. The key idea is that we break our single-qubit opera‐
+tion into smaller steps. It turns out that it’s always possible to break a single-qubit
+operation into a set of steps such that we can use CNOTs to conditionally undo the
+operation. The net result is that we can conditionally choose whether or not to effect
+its action.
+This is much easier to see with a simple example. Suppose we are writing software for
+a QPU that can perform CNOT, CZ, and PHASE operations, but has no instruction to
+perform CPHASE. This is actually a very common case with current QPUs, but fortu‐
+nately we can easily create our own CPHASE from these ingredients.
+Recall that the desired effect for a two-qubit CPHASE is to rotate the phase for any
+value of the register for which both qubits take the value ∣1⟩. This is shown in
+Figure 3-26 for the case of PHASE(90).
+
+
+
+
+Figure 3-26. Desired operation of a CPHASE(90) operation
+
+We can easily break down a PHASE(90) operation into smaller pieces by rotating
+through smaller angles. For example, PHASE(90)=PHASE(45)PHASE(45). We can also
+“undo” a rotation by rotating in the opposite direction; for example, the operation
+PHASE(45)PHASE(–45) is the same as doing nothing to our qubit. With these facts in
+mind, we can construct the CPHASE(90) operation described in Figure 3-26 using the
+operations shown in Figure 3-27 and Example 3-5.
+
+
+
+
+                                                    Constructing Any Conditional Operation   |   59
+Figure 3-27. Constructing a CPHASE operation
+
+
+                                         Sample Code
+     Run this sample online at http://oreilly-qc.github.io?p=3-5.
+     Example 3-5. Custom conditional phase
+
+     var theta = 90;
+
+     qc.reset(2);
+     qc.write(0);
+     qc.hadamard();
+
+     // Using two CNOTs and three PHASEs...
+     qc.phase( theta / 2, 0x2);
+     qc.cnot(0x2, 0x1);
+     qc.phase(-theta / 2, 0x2);
+     qc.cnot(0x2, 0x1);
+     qc.phase( theta / 2, 0x1);
+
+     // Builds the same operation as a 2-qubit CPHASE
+     qc.phase(theta, 0x1, 0x2);
+
+
+
+Following this circuit’s operation on different possible inputs we see that it works to
+apply PHASE(90) only when both qubits are ∣1⟩ (an input of ∣1⟩∣1⟩). To see this, it
+helps to recall that PHASE has no effect on a qubit in the state ∣0⟩. Alternatively, we can
+follow the action of Figure 3-27 using circle notation, as shown in Figure 3-28.
+
+
+
+
+60     |   Chapter 3: Multiple Qubits
+Figure 3-28. Walthrough of the constructed CPHASE operation
+
+              While this circuit works correctly to build a CPHASE(90) gate,
+              the general case of conditioning an arbitrary operation is slightly
+              more complicated. For a complete recipe and explanation, see
+              Chapter 14.
+
+
+Hands-on: Remote-Controlled Randomness
+Armed with multi-qubit operations, we can explore some interesting and nonobvious
+properties of entanglement using a small QPU program for remote-controlled random
+number generation. This program will generate two qubits, such that reading out one
+
+                                                  Hands-on: Remote-Controlled Randomness   |   61
+instantly affects the probabilities for obtaining a random bit READ from the other.
+Moreover, this effect occurs over any distance of space or time. This seemingly
+impossible task, enabled by a QPU, is surprisingly simple to implement.
+Here’s how the remote control works. We manipulate a pair of qubits such that read‐
+ing one qubit (either one) returns a 50/50 random bit telling us the “modified” proba‐
+bility of the other. If the result is 0, the other qubit will have 15% probability of being
+READ to be 1. Otherwise, if the qubit we READ returns 1, the other will have 85% prob‐
+ability of being READ as 1.
+The sample code in Example 3-6 shows how to implement this remote-controlled
+random number generator. As in Example 3-1, we make use of QCEngine qint
+objects to be able to easily address groups of qubits.
+
+
+                                         Sample Code
+     Run this sample online at http://oreilly-qc.github.io?p=3-6.
+     Example 3-6. Remote-controlled randomness
+
+     qc.reset(2);
+     var a = qint.new(1, 'a');
+     var b = qint.new(1, 'b');
+     qc.write(0);
+     a.had();
+     // now prob of a is 50%
+     b.had();
+     b.phase(45);
+     b.had();
+     // now prob of b is 15%
+     b.cnot(a);
+     // Now, you can read *either*
+     // qubit and get 50% prob.
+     // If the result is 0, then
+     // the prob of the *remaining*
+     // qubit is 15%, else it's 85%.
+     var a_result = a.read();
+     var b_result = b.read();
+     qc.print(a_result + ' ');
+     qc.print(b_result + '\n');
+
+
+
+We follow the effect of each operation within this program using circle notation in
+Figure 3-29.
+
+
+
+
+62     | Chapter 3: Multiple Qubits
+Figure 3-29. Step-by-step circle notation for the remote-controlled randomness program
+
+After these steps are completed we’re left with an entangled state of two qubits. Let’s
+consider what would happen if we were to READ qubit a from the state at the end of
+Figure 3-29. If qubit a were READ to have value 0 (as it will with 50% probability), then
+only the circles compatible with this state of affairs would remain. These are the val‐
+ues for ∣0⟩∣0⟩ = ∣0⟩ and ∣1⟩∣0⟩ = ∣2⟩, and so the state of the two qubits becomes the one
+shown in Figure 3-30.
+
+
+
+
+                                                  Hands-on: Remote-Controlled Randomness   |   63
+Figure 3-30. The state of one qubit in the remote control after the other is READ to be 0
+
+The two values in this state have nonzero probabilities, both for obtaining 0 and for
+obtaining 1 when reading out qubit b. In particular, qubit b has 70%/30% probabili‐
+ties of reading out 0/1.
+However, suppose that our initial measurement on qubit a had yielded 1 (which also
+occurs with 50% probability). Then only the ∣0⟩∣1⟩=∣1⟩ and ∣1⟩∣1⟩=∣3⟩ values will
+remain, as shown in Figure 3-31.
+
+
+
+
+Figure 3-31. The state of one qubit in the remote control after the other is READ to be 1
+
+Now the probabilities for reading out the 0/1 outcomes on qubit b are 30%/70%.
+Although we’re able to change the probability distribution of readout values for qubit
+b instantaneously, we’re unable to do so with any intent—we can’t choose whether to
+cause the 70%/30% or the 30%/70% distribution—since the measured outcome of
+qubit a is obtained randomly. It’s a good job, too, because if we could make this
+change deterministically we could send signals instantaneously using entanglement;
+i.e., faster than light. Although sending signals faster than light sounds like fun, were
+this possible, bad things would happen.5 In fact, one of the strangest things about
+entanglement is that it allows us to change the states of qubits instantaneously across
+arbitrary distances, but always conspires to do so in a way that precludes us from
+sending intelligible, predetermined information. It seems that the universe isn’t a big
+fan of sci-fi.
+
+
+
+
+5 Sending-information-back-in-time-causality-violating kinds of bad things. The venerated work of Dr.
+     Emmett Brown attests to the dangers of such hijinks.
+
+
+
+64     |   Chapter 3: Multiple Qubits
+Conclusion
+We’ve seen how single- and multi-qubit operations can allow us to manipulate the
+properties of superposition and entanglement within a QPU. Having these at our dis‐
+posal, we’re ready to see how they allow us to compute with a QPU in new and power‐
+ful ways. In Chapter 5 we’ll show how fundamental digital logic can be reimagined,
+but first in the next chapter we conduct a hands-on exploration of quantum telepor‐
+tation. Not only is quantum teleportation a fundamental component of many quan‐
+tum applications, but exploring it also consolidates everything we’ve covered so far
+about describing and manipulating qubits.
+
+
+
+
+                                                                      Conclusion   |   65
+

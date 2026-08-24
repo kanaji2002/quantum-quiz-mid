@@ -1,0 +1,845 @@
+chapter: "1"
+title:
+  ja: "1量子ビット (One Qubit)"
+  en: "One Qubit"
+  th: "หนึ่งควอนตัมบิต (One Qubit)"
+questions:
+  - id: ch2_q01
+    question:
+      ja: "従来のビット(bit)と量子ビット(qubit)の違いについて、本文の説明として正しいものはどれか。"
+      en: "Which of the following correctly describes, according to the text, the difference between a conventional bit and a qubit?"
+      th: "ข้อใดต่อไปนี้อธิบายความแตกต่างระหว่างบิต (bit) แบบดั้งเดิมกับควอนตัมบิต (qubit) ได้ถูกต้องตามที่อธิบายไว้ในเนื้อหา"
+    image: null
+    options:
+      ja:
+        - "量子ビットは読み出す前も読み出した後も、常に0または1のいずれかの値として記述できる"
+        - "量子ビットは読み出す前は重ね合わせ状態にあり得るが、読み出した後は常に0か1として記述される"
+        - "従来のビットも読み出す前には重ね合わせ状態になり得る"
+        - "量子ビットは読み出しても重ね合わせ状態を保持し続ける"
+      en:
+        - "A qubit can always be described as either 0 or 1, both before and after it is read"
+        - "A qubit can be in a superposition before it is read, but after it is read it can always be described as either 0 or 1"
+        - "A conventional bit can also be in a superposition before it is read"
+        - "A qubit continues to remain in a superposition even after it is read"
+      th:
+        - "ควอนตัมบิตสามารถอธิบายได้ว่าเป็นค่า 0 หรือ 1 เสมอ ทั้งก่อนและหลังการอ่านค่า"
+        - "ควอนตัมบิตสามารถอยู่ในสถานะซ้อนทับ (superposition) ได้ก่อนการอ่านค่า แต่หลังจากอ่านค่าแล้วจะสามารถอธิบายได้ว่าเป็น 0 หรือ 1 เสมอ"
+        - "บิตแบบดั้งเดิมก็สามารถอยู่ในสถานะซ้อนทับได้ก่อนการอ่านค่าเช่นกัน"
+        - "ควอนตัมบิตยังคงอยู่ในสถานะซ้อนทับต่อไปแม้หลังจากถูกอ่านค่าแล้ว"
+    answer_index: 1
+    explanation:
+      ja: "本文では、量子ビットは読み出し後は常に0か1として記述できるが、読み出し前は重ね合わせ状態にありうると説明されている。"
+      en: "The text explains that a qubit can always be described as 0 or 1 after it is read, but before being read it may be in a superposition."
+      th: "เนื้อหาอธิบายว่าควอนตัมบิตสามารถอธิบายได้ว่าเป็น 0 หรือ 1 เสมอหลังจากถูกอ่านค่าแล้ว แต่ก่อนการอ่านค่านั้นอาจอยู่ในสถานะซ้อนทับได้"
+
+  - id: ch2_q02
+    question:
+      ja: "本文における「ブラケット記法(bra-ket notation)」の説明として正しいものはどれか。"
+      en: "Which of the following correctly describes \"bra-ket notation\" as explained in the text?"
+      th: "ข้อใดต่อไปนี้อธิบาย \"สัญกรณ์บรา-เค็ต (bra-ket notation)\" ตามที่อธิบายไว้ในเนื้อหาได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "|0⟩や|1⟩のように数字を囲む記法で、量子ビットを読み出したときに得られうる値を表す"
+        - "量子ビットの物理的な実装方法(光子や電子など)を区別するための記法"
+        - "量子ゲートの行列表現を簡略化するために導入された記法"
+        - "従来のビットの0と1を区別するための記法であり、量子ビットには使わない"
+      en:
+        - "A notation that encloses a number, as in |0⟩ or |1⟩, representing a value that can be obtained when a qubit is read"
+        - "A notation used to distinguish the physical implementation of a qubit (such as a photon or an electron)"
+        - "A notation introduced to simplify the matrix representation of quantum gates"
+        - "A notation used to distinguish 0 and 1 for conventional bits, not used for qubits"
+      th:
+        - "สัญกรณ์ที่ล้อมรอบตัวเลข เช่น |0⟩ หรือ |1⟩ ซึ่งแทนค่าที่อาจได้รับเมื่ออ่านค่าควอนตัมบิต"
+        - "สัญกรณ์ที่ใช้แยกแยะวิธีการสร้างควอนตัมบิตทางกายภาพ (เช่น โฟตอนหรืออิเล็กตรอน)"
+        - "สัญกรณ์ที่ถูกนำมาใช้เพื่อลดความซับซ้อนของการแทนควอนตัมเกตด้วยเมทริกซ์"
+        - "สัญกรณ์ที่ใช้แยกแยะ 0 และ 1 ของบิตแบบดั้งเดิม ไม่ได้ใช้กับควอนตัมบิต"
+    answer_index: 0
+    explanation:
+      ja: "本文では、ブラケット記法で囲まれた数字は量子ビットを読み出したときに得られる可能性のある値を表す、という慣習的なルールが述べられている。"
+      en: "The text states the convention that a number enclosed in bra-ket notation represents a value that could potentially be obtained when a qubit is read."
+      th: "เนื้อหาอธิบายถึงข้อตกลงว่าตัวเลขที่อยู่ในสัญกรณ์บรา-เค็ตแทนค่าที่อาจได้รับเมื่ออ่านค่าควอนตัมบิต"
+
+  - id: ch2_q03
+    question:
+      ja: "半透明鏡(ビームスプリッタ)に1個の光子を入射させたときに起こることの説明として、本文の記述に最も合致するものはどれか。"
+      en: "Which of the following best matches the text's description of what happens when a single photon is sent into a half-silvered mirror (beam splitter)?"
+      th: "ข้อใดต่อไปนี้ตรงกับคำอธิบายในเนื้อหามากที่สุดเกี่ยวกับสิ่งที่เกิดขึ้นเมื่อส่งโฟตอนหนึ่งอนุภาคเข้าไปยังกระจกกึ่งโปร่งใส (beam splitter)"
+    image: null
+    options:
+      ja:
+        - "光子は50%の確率で消滅し、残りの50%で片方の経路を進む"
+        - "光子は分裂して両方の経路を同時に物理的に通過する"
+        - "光子は両方の経路に影響を与えうる重ね合わせ状態になるが、検出器は必ずどちらか一方でのみ反応する"
+        - "光子がどちらの経路を通るかは常に事前に決定されており、観測は単にそれを確認するだけである"
+      en:
+        - "The photon vanishes with 50% probability, and travels along one path the remaining 50% of the time"
+        - "The photon splits and physically travels along both paths at the same time"
+        - "The photon enters a superposition that can affect both paths, but a detector always registers a click on only one of the two"
+        - "Which path the photon takes is always predetermined, and observation merely confirms it"
+      th:
+        - "โฟตอนหายไปด้วยความน่าจะเป็น 50% และเดินทางไปตามเส้นทางใดเส้นทางหนึ่งในอีก 50% ที่เหลือ"
+        - "โฟตอนแตกตัวและเดินทางผ่านทั้งสองเส้นทางพร้อมกันในทางกายภาพจริง"
+        - "โฟตอนเข้าสู่สถานะซ้อนทับที่ส่งผลต่อทั้งสองเส้นทางได้ แต่เครื่องตรวจจับจะตอบสนองที่เส้นทางใดเส้นทางหนึ่งเพียงเส้นทางเดียวเสมอ"
+        - "เส้นทางที่โฟตอนจะเดินทางไปนั้นถูกกำหนดไว้ล่วงหน้าเสมอ การสังเกตเป็นเพียงการยืนยันเส้นทางนั้นเท่านั้น"
+    answer_index: 2
+    explanation:
+      ja: "本文は、光子が両方の経路に重ね合わせ状態になるが、実際に検出器を置くと反応するのはどちらか一方だけであると述べ、「両方のパスに同時に存在する」という誤解を明確に否定している。"
+      en: "The text states that the photon is in a superposition affecting both paths, but if detectors are actually placed there, only one of them will register a response, explicitly rejecting the misconception that the photon \"exists on both paths at once.\""
+      th: "เนื้อหาระบุว่าโฟตอนอยู่ในสถานะซ้อนทับที่ส่งผลต่อทั้งสองเส้นทาง แต่หากวางเครื่องตรวจจับไว้จริง จะมีเพียงเครื่องเดียวเท่านั้นที่ตอบสนอง โดยปฏิเสธความเข้าใจผิดที่ว่าโฟตอน \"มีอยู่ในทั้งสองเส้นทางพร้อมกัน\" อย่างชัดเจน"
+
+  - id: ch2_q04
+    question:
+      ja: "光子の重ね合わせにおいて、本文が挙げている「調整できる2つのパラメータ(つまみ)」はどれか。"
+      en: "In a photon's superposition, which two \"adjustable dials (parameters)\" does the text identify?"
+      th: "ในสถานะซ้อนทับของโฟตอน เนื้อหาระบุ \"พารามิเตอร์ที่ปรับได้สองตัว (ปุ่มปรับ)\" ใดบ้าง"
+    image: null
+    options:
+      ja:
+        - "振幅の大きさ(magnitude)と、経路間の相対位相(relative phase)"
+        - "光子のエネルギーと偏光"
+        - "検出器の感度と半透明鏡の材質"
+        - "光子の速度と波長"
+      en:
+        - "The magnitude of the amplitude and the relative phase between the paths"
+        - "The energy of the photon and its polarization"
+        - "The sensitivity of the detector and the material of the half-silvered mirror"
+        - "The speed of the photon and its wavelength"
+      th:
+        - "ขนาดของแอมพลิจูด (magnitude) และเฟสสัมพัทธ์ (relative phase) ระหว่างเส้นทาง"
+        - "พลังงานของโฟตอนและโพลาไรเซชัน"
+        - "ความไวของเครื่องตรวจจับและวัสดุของกระจกกึ่งโปร่งใส"
+        - "ความเร็วและความยาวคลื่นของโฟตอน"
+    answer_index: 0
+    explanation:
+      ja: "本文では、各経路に付随する振幅の「大きさ(magnitude)」と経路間の「相対位相(relative phase)」の2つが、重ね合わせの構成を決める調整可能な量として説明されている。"
+      en: "The text explains that the \"magnitude\" of the amplitude associated with each path and the \"relative phase\" between the paths are the two adjustable quantities that determine the makeup of the superposition."
+      th: "เนื้อหาอธิบายว่า \"ขนาด (magnitude)\" ของแอมพลิจูดที่เกี่ยวข้องกับแต่ละเส้นทาง และ \"เฟสสัมพัทธ์ (relative phase)\" ระหว่างเส้นทาง เป็นปริมาณที่ปรับได้สองตัวซึ่งกำหนดลักษณะของสถานะซ้อนทับ"
+
+  - id: ch2_q05
+    question:
+      ja: "ある経路に付随する振幅の大きさ(magnitude)と、その経路で光子が検出される確率との関係として正しいものはどれか。"
+      en: "What is the correct relationship between the magnitude of the amplitude associated with a path and the probability of the photon being detected on that path?"
+      th: "ความสัมพันธ์ที่ถูกต้องระหว่างขนาด (magnitude) ของแอมพลิจูดที่เกี่ยวข้องกับเส้นทางหนึ่ง กับความน่าจะเป็นที่จะตรวจพบโฟตอนบนเส้นทางนั้นคือข้อใด"
+    image: null
+    options:
+      ja:
+        - "大きさがそのまま検出確率に等しい"
+        - "大きさの2乗が検出確率を決める"
+        - "大きさの平方根が検出確率を決める"
+        - "大きさと検出確率には関係がない"
+      en:
+        - "The magnitude itself is equal to the detection probability"
+        - "The square of the magnitude determines the detection probability"
+        - "The square root of the magnitude determines the detection probability"
+        - "There is no relationship between the magnitude and the detection probability"
+      th:
+        - "ขนาดของแอมพลิจูดเท่ากับความน่าจะเป็นในการตรวจพบโดยตรง"
+        - "กำลังสองของขนาดเป็นตัวกำหนดความน่าจะเป็นในการตรวจพบ"
+        - "รากที่สองของขนาดเป็นตัวกำหนดความน่าจะเป็นในการตรวจพบ"
+        - "ขนาดของแอมพลิจูดไม่มีความสัมพันธ์กับความน่าจะเป็นในการตรวจพบ"
+    answer_index: 1
+    explanation:
+      ja: "本文には、大きさの2乗がその経路で光子が観測される確率を決定する、と明記されている。"
+      en: "The text explicitly states that the square of the magnitude determines the probability that the photon will be observed on that path."
+      th: "เนื้อหาระบุไว้ชัดเจนว่ากำลังสองของขนาดเป็นตัวกำหนดความน่าจะเป็นที่จะสังเกตพบโฟตอนบนเส้นทางนั้น"
+
+  - id: ch2_q06
+    question:
+      ja: "下図(Figure 2-3)は円表記による重ね合わせと、読み出しで1を得る確率の例を示している。図中で|0⟩の円が完全に塗りつぶされ|1⟩の円が空になっている(一番左の)例において、読み出したとき1が得られる確率はどれか。"
+      en: "The figure below (Figure 2-3) shows examples of superpositions in circle notation together with the probability of obtaining 1 upon reading. In the example (leftmost) where the |0⟩ circle is fully filled and the |1⟩ circle is empty, what is the probability of obtaining 1 upon reading?"
+      th: "รูปด้านล่าง (Figure 2-3) แสดงตัวอย่างสถานะซ้อนทับในสัญกรณ์วงกลม พร้อมความน่าจะเป็นที่จะได้ค่า 1 เมื่ออ่านค่า ในตัวอย่าง (ซ้ายสุด) ที่วงกลม |0⟩ ถูกเติมเต็มทั้งหมดและวงกลม |1⟩ ว่างเปล่า ความน่าจะเป็นที่จะได้ค่า 1 เมื่ออ่านค่าคือเท่าใด"
+    image: "images/ch2/img-013.png"
+    options:
+      ja:
+        - "0%"
+        - "50%"
+        - "90%"
+        - "100%"
+      en:
+        - "0%"
+        - "50%"
+        - "90%"
+        - "100%"
+      th:
+        - "0%"
+        - "50%"
+        - "90%"
+        - "100%"
+    answer_index: 0
+    explanation:
+      ja: "|0⟩の円が完全に塗りつぶされ|1⟩の円が空の場合、読み出して1を得る確率は0%であり、図の一番左の例がこれに対応する。"
+      en: "When the |0⟩ circle is fully filled and the |1⟩ circle is empty, the probability of obtaining 1 upon reading is 0%, which corresponds to the leftmost example in the figure."
+      th: "เมื่อวงกลม |0⟩ ถูกเติมเต็มทั้งหมดและวงกลม |1⟩ ว่างเปล่า ความน่าจะเป็นที่จะได้ค่า 1 เมื่ออ่านค่าคือ 0% ซึ่งตรงกับตัวอย่างซ้ายสุดในรูป"
+
+  - id: ch2_q07
+    question:
+      ja: "本文によれば、量子ビットを読み出す(READ)ことについて正しい記述はどれか。"
+      en: "According to the text, which of the following statements about reading (READ) a qubit is correct?"
+      th: "ตามเนื้อหา ข้อใดต่อไปนี้เป็นคำอธิบายที่ถูกต้องเกี่ยวกับการอ่านค่า (READ) ควอนตัมบิต"
+    image: null
+    options:
+      ja:
+        - "読み出しても量子ビットは元の重ね合わせ状態を保持する"
+        - "読み出すと量子ビットは観測された値(0か1)に対応する状態へと変化し、直後にもう一度読み出しても同じ値が得られる"
+        - "読み出しは常に決定論的であり、ランダム性はない"
+        - "読み出しは可逆な操作であり、逆操作によって元の重ね合わせを復元できる"
+      en:
+        - "The qubit retains its original superposition even after being read"
+        - "Reading changes the qubit to the state corresponding to the observed value (0 or 1), and reading it again immediately afterward yields the same value"
+        - "Reading is always deterministic, with no randomness involved"
+        - "Reading is a reversible operation, and the original superposition can be restored by an inverse operation"
+      th:
+        - "ควอนตัมบิตยังคงอยู่ในสถานะซ้อนทับเดิมแม้หลังจากถูกอ่านค่าแล้ว"
+        - "การอ่านค่าเปลี่ยนควอนตัมบิตไปเป็นสถานะที่สอดคล้องกับค่าที่สังเกตได้ (0 หรือ 1) และหากอ่านค่าซ้ำทันทีหลังจากนั้นจะได้ค่าเดิม"
+        - "การอ่านค่าเป็นการกระทำที่กำหนดแน่นอนเสมอ ไม่มีความสุ่มเข้ามาเกี่ยวข้อง"
+        - "การอ่านค่าเป็นการกระทำที่ผันกลับได้ และสามารถเรียกคืนสถานะซ้อนทับเดิมได้ด้วยการกระทำผกผัน"
+    answer_index: 1
+    explanation:
+      ja: "本文は、読み出しは量子ビットの状態を観測値に変化させ、直後に再度読み出すと同じ値が得られること、またREADは不可逆で情報を破壊することを説明している。"
+      en: "The text explains that reading changes the qubit's state to the observed value, that reading it again immediately afterward gives the same value, and that READ is irreversible and destroys information."
+      th: "เนื้อหาอธิบายว่าการอ่านค่าจะเปลี่ยนสถานะของควอนตัมบิตไปเป็นค่าที่สังเกตได้ และหากอ่านค่าซ้ำทันทีหลังจากนั้นจะได้ค่าเดิม อีกทั้ง READ ยังเป็นการกระทำที่ผันกลับไม่ได้และทำลายข้อมูล"
+
+  - id: ch2_q08
+    question:
+      ja: "下図(Figure 2-4)は円表記における相対位相の回転例を示している。本書の回転規約についての説明として正しいものはどれか。"
+      en: "The figure below (Figure 2-4) shows an example of rotating the relative phase in circle notation. Which of the following correctly describes this book's rotation convention?"
+      th: "รูปด้านล่าง (Figure 2-4) แสดงตัวอย่างการหมุนเฟสสัมพัทธ์ในสัญกรณ์วงกลม ข้อใดต่อไปนี้อธิบายข้อตกลงเรื่องทิศทางการหมุนของหนังสือเล่มนี้ได้ถูกต้อง"
+    image: "images/ch2/img-015.png"
+    options:
+      ja:
+        - "正の角度は|1⟩の円を時計回りに回転させる"
+        - "正の角度は|1⟩の円を反時計回りに回転させる"
+        - "正の角度は|0⟩と|1⟩の両方の円を同じ向きに回転させる"
+        - "回転の向きに規約はなく、著者ごとに異なる"
+      en:
+        - "A positive angle rotates the |1⟩ circle clockwise"
+        - "A positive angle rotates the |1⟩ circle counterclockwise"
+        - "A positive angle rotates both the |0⟩ and |1⟩ circles in the same direction"
+        - "There is no fixed convention for the direction of rotation; it varies by author"
+      th:
+        - "มุมที่เป็นบวกทำให้วงกลม |1⟩ หมุนตามเข็มนาฬิกา"
+        - "มุมที่เป็นบวกทำให้วงกลม |1⟩ หมุนทวนเข็มนาฬิกา"
+        - "มุมที่เป็นบวกทำให้วงกลมทั้ง |0⟩ และ |1⟩ หมุนไปในทิศทางเดียวกัน"
+        - "ไม่มีข้อตกลงที่แน่นอนสำหรับทิศทางการหมุน ขึ้นอยู่กับผู้เขียนแต่ละคน"
+    answer_index: 1
+    explanation:
+      ja: "本文には、本書の規約では正の角度は該当する円を反時計回りに回転させる、と明記されている。"
+      en: "The text explicitly states that, by this book's convention, a positive angle rotates the corresponding circle counterclockwise."
+      th: "เนื้อหาระบุไว้ชัดเจนว่า ตามข้อตกลงของหนังสือเล่มนี้ มุมที่เป็นบวกจะทำให้วงกลมที่เกี่ยวข้องหมุนทวนเข็มนาฬิกา"
+
+  - id: ch2_q09
+    question:
+      ja: "本文によれば、円表記において|0⟩の円ではなく|1⟩の円だけを回転させて相対位相を表す理由は何か。"
+      en: "According to the text, why does circle notation represent relative phase by rotating only the |1⟩ circle rather than the |0⟩ circle?"
+      th: "ตามเนื้อหา เหตุใดสัญกรณ์วงกลมจึงแสดงเฟสสัมพัทธ์โดยการหมุนเฉพาะวงกลม |1⟩ แทนที่จะหมุนวงกลม |0⟩"
+    image: null
+    options:
+      ja:
+        - "|0⟩の円は物理的に回転させることができないため"
+        - "重ね合わせにおいて意味を持つのは2つの円の間の相対的な回転(相対位相)だけであり、両方を回転させても等価な状態を表すだけだから"
+        - "|1⟩の円のほうが常に大きいため回転が見やすいから"
+        - "|0⟩の位相は物理法則により常にゼロと定義されているため"
+      en:
+        - "Because the |0⟩ circle cannot physically be rotated"
+        - "Because only the relative rotation between the two circles (the relative phase) has meaning in a superposition, so rotating both circles would just represent an equivalent state"
+        - "Because the |1⟩ circle is always larger, making the rotation easier to see"
+        - "Because the phase of |0⟩ is always defined as zero by physical law"
+      th:
+        - "เพราะวงกลม |0⟩ ไม่สามารถหมุนได้ในทางกายภาพ"
+        - "เพราะในสถานะซ้อนทับนั้น สิ่งที่มีความหมายคือการหมุนสัมพัทธ์ระหว่างวงกลมทั้งสอง (เฟสสัมพัทธ์) เท่านั้น การหมุนทั้งสองวงกลมก็เพียงแต่แทนสถานะที่เทียบเท่ากันเท่านั้น"
+        - "เพราะวงกลม |1⟩ มีขนาดใหญ่กว่าเสมอ ทำให้มองเห็นการหมุนได้ง่ายกว่า"
+        - "เพราะเฟสของ |0⟩ ถูกกำหนดให้เป็นศูนย์เสมอตามกฎทางฟิสิกส์"
+    answer_index: 1
+    explanation:
+      ja: "本文は、重要なのは相対位相だけであり、両方の円を回転させても|1⟩の円だけを回転させた場合と等価に描き直せると説明している(Figure 2-5も参照)。"
+      en: "The text explains that only the relative phase matters, and that rotating both circles can always be redrawn as equivalent to rotating only the |1⟩ circle (see also Figure 2-5)."
+      th: "เนื้อหาอธิบายว่าสิ่งที่สำคัญคือเฟสสัมพัทธ์เท่านั้น การหมุนทั้งสองวงกลมสามารถวาดใหม่ให้เทียบเท่ากับการหมุนเฉพาะวงกลม |1⟩ ได้เสมอ (ดู Figure 2-5 ประกอบ)"
+
+  - id: ch2_q10
+    question:
+      ja: "下図(Figure 2-6)は、あるQPU操作を円表記で示したものである。|0⟩が塗りつぶされ|1⟩が空の状態が、矢印の後には|0⟩が空で|1⟩が塗りつぶされた状態に入れ替わっている。この操作は何か。"
+      en: "The figure below (Figure 2-6) shows a certain QPU operation in circle notation. The state where |0⟩ is filled and |1⟩ is empty is swapped, after the arrow, into a state where |0⟩ is empty and |1⟩ is filled. What is this operation?"
+      th: "รูปด้านล่าง (Figure 2-6) แสดงการกระทำ QPU อย่างหนึ่งในสัญกรณ์วงกลม สถานะที่ |0⟩ ถูกเติมเต็มและ |1⟩ ว่างเปล่า ถูกสลับกลายเป็นสถานะที่ |0⟩ ว่างเปล่าและ |1⟩ ถูกเติมเต็มหลังลูกศร การกระทำนี้คืออะไร"
+    image: "images/ch2/img-020.png"
+    options:
+      ja:
+        - "HAD"
+        - "NOT"
+        - "PHASE(θ)"
+        - "READ"
+      en:
+        - "HAD"
+        - "NOT"
+        - "PHASE(θ)"
+        - "READ"
+      th:
+        - "HAD"
+        - "NOT"
+        - "PHASE(θ)"
+        - "READ"
+    answer_index: 1
+    explanation:
+      ja: "NOT操作は|0⟩と|1⟩の円の中身(塗りつぶし・位相)をそのまま入れ替える操作であり、図はその様子を示している。"
+      en: "The NOT operation swaps the contents of the |0⟩ and |1⟩ circles (fill and phase) directly, and the figure shows exactly this."
+      th: "การกระทำ NOT คือการสลับเนื้อหาของวงกลม |0⟩ และ |1⟩ (การเติมเต็มและเฟส) โดยตรง และรูปภาพก็แสดงลักษณะนี้"
+
+  - id: ch2_q11
+    question:
+      ja: "NOT操作の可逆性に関する本文の記述として正しいものはどれか。"
+      en: "Which of the following correctly describes the text's statement about the reversibility of the NOT operation?"
+      th: "ข้อใดต่อไปนี้อธิบายคำกล่าวในเนื้อหาเกี่ยวกับความสามารถในการผันกลับของการกระทำ NOT ได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "NOTは不可逆な操作であり、逆操作は存在しない"
+        - "NOTは自分自身の逆操作であり、2回適用すると元の状態に戻る"
+        - "NOTの逆操作はHADである"
+        - "NOTの逆操作はPHASE(180)である"
+      en:
+        - "NOT is an irreversible operation, and no inverse operation exists"
+        - "NOT is its own inverse operation, and applying it twice returns the qubit to its original state"
+        - "The inverse of NOT is HAD"
+        - "The inverse of NOT is PHASE(180)"
+      th:
+        - "NOT เป็นการกระทำที่ผันกลับไม่ได้ และไม่มีการกระทำผกผัน"
+        - "NOT เป็นการกระทำผกผันของตัวมันเอง การใช้ซ้ำสองครั้งจะทำให้กลับสู่สถานะเดิม"
+        - "การกระทำผกผันของ NOT คือ HAD"
+        - "การกระทำผกผันของ NOT คือ PHASE(180)"
+    answer_index: 1
+    explanation:
+      ja: "本文には、従来のデジタル論理と同様にNOT操作は自分自身の逆操作であり、2回適用すると量子ビットは元の値に戻る、とある。"
+      en: "The text states that, just as in conventional digital logic, the NOT operation is its own inverse, and applying it twice returns the qubit to its original value."
+      th: "เนื้อหาระบุว่า เช่นเดียวกับตรรกะดิจิทัลแบบดั้งเดิม การกระทำ NOT เป็นการกระทำผกผันของตัวมันเอง การใช้ซ้ำสองครั้งจะทำให้ควอนตัมบิตกลับสู่ค่าเดิม"
+
+  - id: ch2_q12
+    question:
+      ja: "下図(Figure 2-7)はHAD操作を|0⟩および|1⟩に適用した結果を示している。この図から読み取れる、|0⟩に適用した場合と|1⟩に適用した場合の違いは何か。"
+      en: "The figure below (Figure 2-7) shows the result of applying the HAD operation to |0⟩ and to |1⟩. What difference between applying it to |0⟩ and applying it to |1⟩ can be read from this figure?"
+      th: "รูปด้านล่าง (Figure 2-7) แสดงผลลัพธ์ของการใช้การกระทำ HAD กับ |0⟩ และ |1⟩ ความแตกต่างระหว่างการใช้กับ |0⟩ และการใช้กับ |1⟩ ที่อ่านได้จากรูปนี้คือข้อใด"
+    image: "images/ch2/img-021.png"
+    options:
+      ja:
+        - "|0⟩に適用した場合のみ、生成される重ね合わせの一方の円に非ゼロの回転(相対位相)が生じる"
+        - "|1⟩に適用した場合のみ、生成される重ね合わせの一方の円に非ゼロの回転(相対位相)が生じる"
+        - "どちらの場合も全く同じ結果になり、区別できない"
+        - "|1⟩に適用すると重ね合わせにならず|0⟩のまま変化しない"
+      en:
+        - "Only when applied to |0⟩ does one circle of the resulting superposition acquire a non-zero rotation (relative phase)"
+        - "Only when applied to |1⟩ does one circle of the resulting superposition acquire a non-zero rotation (relative phase)"
+        - "Both cases produce exactly the same result and cannot be distinguished"
+        - "Applying it to |1⟩ does not produce a superposition and the qubit remains |0⟩"
+      th:
+        - "เมื่อใช้กับ |0⟩ เท่านั้น วงกลมหนึ่งของสถานะซ้อนทับที่ได้จะเกิดการหมุน (เฟสสัมพัทธ์) ที่ไม่เป็นศูนย์"
+        - "เมื่อใช้กับ |1⟩ เท่านั้น วงกลมหนึ่งของสถานะซ้อนทับที่ได้จะเกิดการหมุน (เฟสสัมพัทธ์) ที่ไม่เป็นศูนย์"
+        - "ทั้งสองกรณีให้ผลลัพธ์เหมือนกันทุกประการ ไม่สามารถแยกความแตกต่างได้"
+        - "การใช้กับ |1⟩ จะไม่เกิดสถานะซ้อนทับ และควอนตัมบิตยังคงเป็น |0⟩ เหมือนเดิม"
+    answer_index: 1
+    explanation:
+      ja: "本文は、HADを|1⟩に作用させた出力は一方の円に非ゼロの回転(相対位相)を生じるが、|0⟩に作用させた出力にはそれがない、と述べている。"
+      en: "The text states that the output of applying HAD to |1⟩ has a non-zero rotation (relative phase) on one circle, while the output of applying it to |0⟩ does not."
+      th: "เนื้อหาระบุว่าผลลัพธ์ของการใช้ HAD กับ |1⟩ จะทำให้วงกลมหนึ่งเกิดการหมุน (เฟสสัมพัทธ์) ที่ไม่เป็นศูนย์ ในขณะที่ผลลัพธ์ของการใช้กับ |0⟩ ไม่มีลักษณะนี้"
+
+  - id: ch2_q13
+    question:
+      ja: "HAD操作の可逆性について、本文の記述として正しいものはどれか。"
+      en: "Which of the following correctly describes the text's statement about the reversibility of the HAD operation?"
+      th: "ข้อใดต่อไปนี้อธิบายคำกล่าวในเนื้อหาเกี่ยวกับความสามารถในการผันกลับของการกระทำ HAD ได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "HADは不可逆であり、一度適用すると元に戻せない"
+        - "HADはNOTと同様に自分自身の逆操作であり、2回適用すると元の状態に戻る"
+        - "HADの逆操作はREADである"
+        - "HADは3回適用して初めて元の状態に戻る"
+      en:
+        - "HAD is irreversible, and once applied it cannot be undone"
+        - "Like NOT, HAD is its own inverse operation, and applying it twice returns the qubit to its original state"
+        - "The inverse of HAD is READ"
+        - "HAD only returns to the original state after being applied three times"
+      th:
+        - "HAD เป็นการกระทำที่ผันกลับไม่ได้ เมื่อใช้แล้วไม่สามารถย้อนกลับได้"
+        - "HAD เป็นการกระทำผกผันของตัวมันเองเช่นเดียวกับ NOT การใช้ซ้ำสองครั้งจะทำให้กลับสู่สถานะเดิม"
+        - "การกระทำผกผันของ HAD คือ READ"
+        - "HAD ต้องใช้ซ้ำสามครั้งจึงจะกลับสู่สถานะเดิม"
+    answer_index: 1
+    explanation:
+      ja: "本文には、NOTと同様にHAD操作も自分自身の逆操作であり、2回適用すると量子ビットは元の値に戻る、とある。"
+      en: "The text states that, like NOT, the HAD operation is also its own inverse, and applying it twice returns the qubit to its original value."
+      th: "เนื้อหาระบุว่า เช่นเดียวกับ NOT การกระทำ HAD ก็เป็นการกระทำผกผันของตัวมันเองเช่นกัน การใช้ซ้ำสองครั้งจะทำให้ควอนตัมบิตกลับสู่ค่าเดิม"
+
+  - id: ch2_q14
+    question:
+      ja: "本文によれば、QPUの命令セットの中でREAD操作が持つ際立った特徴は何か。"
+      en: "According to the text, what is the distinctive feature of the READ operation within the QPU's instruction set?"
+      th: "ตามเนื้อหา ลักษณะเด่นของการกระทำ READ ในชุดคำสั่งของ QPU คืออะไร"
+    image: null
+    options:
+      ja:
+        - "QPU命令の中で唯一、ランダムな結果を返しうる操作である"
+        - "QPU命令の中で唯一、複数の量子ビットに同時に作用できる操作である"
+        - "QPU命令の中で唯一、負の角度を引数に取れる操作である"
+        - "QPU命令の中で唯一、古典コンピュータにも全く同じものが存在する操作である"
+      en:
+        - "It is the only operation in the QPU's instruction set that can return a random result"
+        - "It is the only operation in the QPU's instruction set that can act on multiple qubits simultaneously"
+        - "It is the only operation in the QPU's instruction set that can take a negative angle as an argument"
+        - "It is the only operation in the QPU's instruction set that has an exact counterpart on a classical computer"
+      th:
+        - "เป็นการกระทำเดียวในชุดคำสั่งของ QPU ที่สามารถให้ผลลัพธ์แบบสุ่มได้"
+        - "เป็นการกระทำเดียวในชุดคำสั่งของ QPU ที่สามารถกระทำกับควอนตัมบิตหลายตัวพร้อมกันได้"
+        - "เป็นการกระทำเดียวในชุดคำสั่งของ QPU ที่สามารถรับมุมที่เป็นลบเป็นอาร์กิวเมนต์ได้"
+        - "เป็นการกระทำเดียวในชุดคำสั่งของ QPU ที่มีสิ่งที่เหมือนกันทุกประการอยู่ในคอมพิวเตอร์แบบดั้งเดิม"
+    answer_index: 0
+    explanation:
+      ja: "本文には、READはQPUの命令セットの中で潜在的にランダムな結果を返す唯一の部分である、と明記されている。"
+      en: "The text explicitly states that READ is the only part of the QPU's instruction set that can potentially return a random result."
+      th: "เนื้อหาระบุไว้ชัดเจนว่า READ เป็นส่วนเดียวในชุดคำสั่งของ QPU ที่อาจให้ผลลัพธ์แบบสุ่มได้"
+
+  - id: ch2_q15
+    question:
+      ja: "本文で説明されているWRITE操作の実現方法として正しいものはどれか。"
+      en: "Which of the following correctly describes how the WRITE operation is implemented, as explained in the text?"
+      th: "ข้อใดต่อไปนี้อธิบายวิธีการสร้างการกระทำ WRITE ตามที่อธิบายไว้ในเนื้อหาได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "まずNOTを行い、次に必要であればREADを行うことで実現する"
+        - "まずREADを行い、得られた値が望む値と異なれば続けてNOTを行うことで実現する"
+        - "HADとPHASEの組み合わせのみで実現し、READやNOTは使わない"
+        - "WRITEは他の操作から構成することはできず、独立したハードウェアが必要である"
+      en:
+        - "It is implemented by first performing NOT, then performing READ if necessary"
+        - "It is implemented by first performing READ, and then performing NOT if the resulting value differs from the desired value"
+        - "It is implemented solely with a combination of HAD and PHASE, without using READ or NOT"
+        - "WRITE cannot be built from other operations and requires dedicated hardware"
+      th:
+        - "ทำได้โดยดำเนินการ NOT ก่อน แล้วจึงทำ READ ถ้าจำเป็น"
+        - "ทำได้โดยดำเนินการ READ ก่อน แล้วทำ NOT ต่อหากค่าที่ได้แตกต่างจากค่าที่ต้องการ"
+        - "ทำได้ด้วยการรวม HAD และ PHASE เท่านั้น โดยไม่ใช้ READ หรือ NOT"
+        - "WRITE ไม่สามารถสร้างขึ้นจากการกระทำอื่นได้ และต้องใช้ฮาร์ดแวร์เฉพาะแยกต่างหาก"
+    answer_index: 1
+    explanation:
+      ja: "本文には、READとNOTを使ってWRITE操作を構成できること、まずREADを行い得られた値が書き込みたい値と一致しなければNOTを行う、と説明されている。"
+      en: "The text explains that the WRITE operation can be built from READ and NOT: first perform READ, and if the resulting value does not match the value to be written, perform NOT."
+      th: "เนื้อหาอธิบายว่าการกระทำ WRITE สามารถสร้างขึ้นได้จาก READ และ NOT โดยทำ READ ก่อน แล้วหากค่าที่ได้ไม่ตรงกับค่าที่ต้องการเขียน ก็ทำ NOT ต่อ"
+
+  - id: ch2_q16
+    question:
+      ja: "READおよびWRITE操作の可逆性について、本文の記述として正しいものはどれか。"
+      en: "Which of the following correctly describes the text's statement about the reversibility of the READ and WRITE operations?"
+      th: "ข้อใดต่อไปนี้อธิบายคำกล่าวในเนื้อหาเกี่ยวกับความสามารถในการผันกลับของการกระทำ READ และ WRITE ได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "どちらも可逆であり、逆操作によって元の重ね合わせを復元できる"
+        - "READは可逆だがWRITEは不可逆である"
+        - "どちらも不可逆であり、重ね合わせや位相などのアナログ情報は失われる"
+        - "WRITEは可逆だがREADは不可逆である"
+      en:
+        - "Both are reversible, and the original superposition can be restored by an inverse operation"
+        - "READ is reversible but WRITE is irreversible"
+        - "Both are irreversible, and analog information such as superposition and phase is lost"
+        - "WRITE is reversible but READ is irreversible"
+      th:
+        - "ทั้งสองการกระทำผันกลับได้ และสามารถเรียกคืนสถานะซ้อนทับเดิมได้ด้วยการกระทำผกผัน"
+        - "READ ผันกลับได้ แต่ WRITE ผันกลับไม่ได้"
+        - "ทั้งสองการกระทำผันกลับไม่ได้ และข้อมูลเชิงอนาล็อก เช่น สถานะซ้อนทับและเฟส จะสูญหายไป"
+        - "WRITE ผันกลับได้ แต่ READ ผันกลับไม่ได้"
+    answer_index: 2
+    explanation:
+      ja: "本文には、READとWRITE操作は不可逆であり、重ね合わせを破壊し情報を失わせる、とある。"
+      en: "The text states that the READ and WRITE operations are irreversible; they destroy superposition and cause information to be lost."
+      th: "เนื้อหาระบุว่าการกระทำ READ และ WRITE เป็นการกระทำที่ผันกลับไม่ได้ ทำลายสถานะซ้อนทับและทำให้ข้อมูลสูญหาย"
+
+  - id: ch2_q17
+    question:
+      ja: "Example 2-1のコード(qc.reset(1); qc.write(0); qc.had(); var result = qc.read();)が行っている操作の順序として正しいものはどれか。"
+      en: "What is the correct sequence of operations performed by the Example 2-1 code (qc.reset(1); qc.write(0); qc.had(); var result = qc.read();)?"
+      th: "ลำดับการกระทำที่ถูกต้องของโค้ดใน Example 2-1 (qc.reset(1); qc.write(0); qc.had(); var result = qc.read();) คือข้อใด"
+    image: null
+    options:
+      ja:
+        - "量子ビットを1個確保し、|0⟩に初期化し、HADで重ね合わせにしてから読み出す"
+        - "量子ビットを1個確保し、読み出してから、HADをかけて初期化する"
+        - "量子ビットを1個確保し、HADをかけてから、|0⟩に初期化して読み出す"
+        - "量子ビットを8個確保し、それぞれを乱数ビットとして読み出す"
+      en:
+        - "Allocate 1 qubit, initialize it to |0⟩, put it into a superposition with HAD, and then read it"
+        - "Allocate 1 qubit, read it, and then initialize it by applying HAD"
+        - "Allocate 1 qubit, apply HAD, then initialize it to |0⟩ and read it"
+        - "Allocate 8 qubits and read each of them as a random bit"
+      th:
+        - "จองควอนตัมบิต 1 ตัว กำหนดค่าเริ่มต้นเป็น |0⟩ ทำให้เป็นสถานะซ้อนทับด้วย HAD แล้วจึงอ่านค่า"
+        - "จองควอนตัมบิต 1 ตัว อ่านค่า แล้วจึงกำหนดค่าเริ่มต้นด้วยการใช้ HAD"
+        - "จองควอนตัมบิต 1 ตัว ใช้ HAD ก่อน แล้วจึงกำหนดค่าเริ่มต้นเป็น |0⟩ และอ่านค่า"
+        - "จองควอนตัมบิต 8 ตัว แล้วอ่านค่าแต่ละตัวเป็นบิตสุ่ม"
+    answer_index: 0
+    explanation:
+      ja: "コードはqc.reset(1)で1量子ビットを確保し、qc.write(0)で|0⟩に初期化し、qc.had()で重ね合わせにしてから、qc.read()でランダムなビットとして読み出す。"
+      en: "The code allocates 1 qubit with qc.reset(1), initializes it to |0⟩ with qc.write(0), puts it into a superposition with qc.had(), and then reads it as a random bit with qc.read()."
+      th: "โค้ดนี้จองควอนตัมบิต 1 ตัวด้วย qc.reset(1) กำหนดค่าเริ่มต้นเป็น |0⟩ ด้วย qc.write(0) ทำให้เป็นสถานะซ้อนทับด้วย qc.had() แล้วจึงอ่านค่าเป็นบิตสุ่มด้วย qc.read()"
+
+  - id: ch2_q18
+    question:
+      ja: "Example 2-2(乱数バイトの生成)についての説明として正しいものはどれか。"
+      en: "Which of the following correctly describes Example 2-2 (generating a random byte)?"
+      th: "ข้อใดต่อไปนี้อธิบาย Example 2-2 (การสร้างไบต์สุ่ม) ได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "8個の量子ビットそれぞれに独立したwrite・had・readのコードを個別に8回書く必要がある"
+        - "qc.reset(8)で8量子ビットを確保すれば、以降のwriteやhadはデフォルトで初期化された全ての量子ビットに作用する"
+        - "乱数バイトを生成するには量子もつれ(entanglement)が不可欠である"
+        - "Example 2-2は実際には1量子ビットしか使っておらず、8ビットは比喩に過ぎない"
+      en:
+        - "It is necessary to write independent write, had, and read code separately eight times, once for each of the 8 qubits"
+        - "Once 8 qubits are allocated with qc.reset(8), subsequent write or had calls act by default on all the initialized qubits"
+        - "Entanglement is essential for generating a random byte"
+        - "Example 2-2 actually uses only 1 qubit, and the 8 bits are merely a figure of speech"
+      th:
+        - "จำเป็นต้องเขียนโค้ด write, had และ read แยกกันสำหรับควอนตัมบิตแต่ละตัวจากทั้งหมด 8 ตัว รวม 8 ครั้ง"
+        - "เมื่อจองควอนตัมบิต 8 ตัวด้วย qc.reset(8) แล้ว การเรียก write หรือ had ในภายหลังจะกระทำกับควอนตัมบิตที่ถูกกำหนดค่าเริ่มต้นทั้งหมดโดยปริยาย"
+        - "การพัวพันเชิงควอนตัม (entanglement) เป็นสิ่งจำเป็นในการสร้างไบต์สุ่ม"
+        - "Example 2-2 ใช้ควอนตัมบิตเพียงตัวเดียวจริง ๆ และ 8 บิตเป็นเพียงคำเปรียบเทียบเท่านั้น"
+    answer_index: 1
+    explanation:
+      ja: "本文には、QCEngineの操作(WRITEやHADなど)は特に対象を指定しない限り初期化された全ての量子ビットに作用すると説明されており、これによりExample 2-1とほぼ同じコードで8ビット分の乱数を生成できる。"
+      en: "The text explains that QCEngine operations (such as WRITE and HAD) act on all initialized qubits unless a specific target is given, which lets the same code as Example 2-1 be reused almost as is to generate 8 bits of random data."
+      th: "เนื้อหาอธิบายว่าการกระทำของ QCEngine (เช่น WRITE และ HAD) จะกระทำกับควอนตัมบิตที่ถูกกำหนดค่าเริ่มต้นทั้งหมด เว้นแต่จะระบุเป้าหมายเฉพาะ ซึ่งทำให้สามารถใช้โค้ดเกือบเหมือนกับ Example 2-1 เพื่อสร้างข้อมูลสุ่มขนาด 8 บิตได้"
+
+  - id: ch2_q19
+    question:
+      ja: "PHASE(θ)操作について、本文の説明として正しいものはどれか。"
+      en: "Which of the following correctly describes the PHASE(θ) operation, as explained in the text?"
+      th: "ข้อใดต่อไปนี้อธิบายการกระทำ PHASE(θ) ตามที่อธิบายไว้ในเนื้อหาได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "|0⟩と|1⟩の円の両方をθだけ回転させる"
+        - "|1⟩に対応する円だけをθだけ回転させ、|0⟩状態の量子ビットには何の影響も与えない"
+        - "|0⟩に対応する円だけをθだけ回転させる"
+        - "円の塗りつぶし面積(確率)をθに応じて変化させる"
+      en:
+        - "It rotates both the |0⟩ and |1⟩ circles by θ"
+        - "It rotates only the circle corresponding to |1⟩ by θ, and has no effect at all on a qubit in the |0⟩ state"
+        - "It rotates only the circle corresponding to |0⟩ by θ"
+        - "It changes the filled area (probability) of the circle according to θ"
+      th:
+        - "หมุนวงกลมทั้ง |0⟩ และ |1⟩ ไปด้วยมุม θ"
+        - "หมุนเฉพาะวงกลมที่สอดคล้องกับ |1⟩ ไปด้วยมุม θ และไม่มีผลใด ๆ ต่อควอนตัมบิตที่อยู่ในสถานะ |0⟩"
+        - "หมุนเฉพาะวงกลมที่สอดคล้องกับ |0⟩ ไปด้วยมุม θ"
+        - "เปลี่ยนพื้นที่ที่ถูกเติมเต็มของวงกลม (ความน่าจะเป็น) ตามค่า θ"
+    answer_index: 1
+    explanation:
+      ja: "本文には、PHASE(θ)は|1⟩に対応する円だけを指定した角度だけ回転させる操作であり、|0⟩状態の量子ビットには影響を与えない、とある。"
+      en: "The text states that PHASE(θ) is an operation that rotates only the circle corresponding to |1⟩ by the specified angle, and has no effect on a qubit in the |0⟩ state."
+      th: "เนื้อหาระบุว่า PHASE(θ) เป็นการกระทำที่หมุนเฉพาะวงกลมที่สอดคล้องกับ |1⟩ ไปด้วยมุมที่กำหนด และไม่มีผลต่อควอนตัมบิตที่อยู่ในสถานะ |0⟩"
+
+  - id: ch2_q20
+    question:
+      ja: "PHASE操作の可逆性について、本文の記述として正しいものはどれか。"
+      en: "Which of the following correctly describes the text's statement about the reversibility of the PHASE operation?"
+      th: "ข้อใดต่อไปนี้อธิบายคำกล่าวในเนื้อหาเกี่ยวกับความสามารถในการผันกลับของการกระทำ PHASE ได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "PHASE操作は可逆だが、自分自身の逆操作ではなく、負の角度を持つPHASE操作によって元に戻せる"
+        - "PHASE操作は不可逆であり、一度適用すると元に戻せない"
+        - "PHASE操作は自分自身の逆操作であり、同じ角度をもう一度適用すれば元に戻る"
+        - "PHASE操作は角度が90の倍数のときのみ可逆である"
+      en:
+        - "The PHASE operation is reversible, but it is not its own inverse; it can be undone by a PHASE operation with a negative angle"
+        - "The PHASE operation is irreversible; once applied, it cannot be undone"
+        - "The PHASE operation is its own inverse, and applying the same angle again restores the original state"
+        - "The PHASE operation is reversible only when the angle is a multiple of 90"
+      th:
+        - "การกระทำ PHASE ผันกลับได้ แต่ไม่ใช่การกระทำผกผันของตัวมันเอง สามารถย้อนกลับได้ด้วยการกระทำ PHASE ที่มีมุมเป็นลบ"
+        - "การกระทำ PHASE ผันกลับไม่ได้ เมื่อใช้แล้วไม่สามารถย้อนกลับได้"
+        - "การกระทำ PHASE เป็นการกระทำผกผันของตัวมันเอง การใช้มุมเดิมซ้ำอีกครั้งจะทำให้กลับสู่สถานะเดิม"
+        - "การกระทำ PHASE ผันกลับได้เฉพาะเมื่อมุมเป็นจำนวนเท่าของ 90 เท่านั้น"
+    answer_index: 0
+    explanation:
+      ja: "本文には、PHASE操作は可逆だが一般には自分自身の逆操作ではなく、負の角度を持つPHASEを適用することで元に戻せる、とある。"
+      en: "The text states that the PHASE operation is reversible but, in general, is not its own inverse; it can be undone by applying a PHASE operation with a negative angle."
+      th: "เนื้อหาระบุว่าการกระทำ PHASE ผันกลับได้ แต่โดยทั่วไปแล้วไม่ใช่การกระทำผกผันของตัวมันเอง สามารถย้อนกลับได้ด้วยการใช้ PHASE ที่มีมุมเป็นลบ"
+
+  - id: ch2_q21
+    question:
+      ja: "下図(Figure 2-12)には|+⟩, |−⟩, |+Y⟩, |−Y⟩の4つの状態が円表記で示されている。これらに共通する性質として本文が述べているものはどれか。"
+      en: "The figure below (Figure 2-12) shows the four states |+⟩, |−⟩, |+Y⟩, and |−Y⟩ in circle notation. What common property of these states does the text state?"
+      th: "รูปด้านล่าง (Figure 2-12) แสดงสถานะทั้งสี่ |+⟩, |−⟩, |+Y⟩ และ |−Y⟩ ในสัญกรณ์วงกลม เนื้อหาระบุคุณสมบัติร่วมใดของสถานะเหล่านี้"
+    image: "images/ch2/img-032.png"
+    options:
+      ja:
+        - "いずれも|0⟩と|1⟩の振幅の大きさ(magnitude)が等しい"
+        - "いずれも読み出すと必ず1が得られる"
+        - "いずれも|0⟩の円だけが回転しており|1⟩の円は回転していない"
+        - "いずれもHADやPHASEでは作ることができず、専用の命令が必要である"
+      en:
+        - "In all of them, the magnitudes of the |0⟩ and |1⟩ amplitudes are equal"
+        - "Reading any of them always yields 1"
+        - "In all of them, only the |0⟩ circle is rotated, and the |1⟩ circle is not"
+        - "None of them can be created with HAD or PHASE; a dedicated instruction is required for each"
+      th:
+        - "ทุกสถานะมีขนาด (magnitude) ของแอมพลิจูด |0⟩ และ |1⟩ เท่ากัน"
+        - "ทุกสถานะจะได้ค่า 1 เสมอเมื่ออ่านค่า"
+        - "ทุกสถานะมีเฉพาะวงกลม |0⟩ ที่หมุน ส่วนวงกลม |1⟩ ไม่หมุน"
+        - "ทุกสถานะไม่สามารถสร้างได้ด้วย HAD หรือ PHASE ต้องใช้คำสั่งเฉพาะทาง"
+    answer_index: 0
+    explanation:
+      ja: "本文のキャプションには、示されている各重ね合わせは|0⟩と|1⟩の状態が等しい大きさ(magnitude)を持つとあり、これらはHADとPHASEの組み合わせで作ることができるとも述べられている。"
+      en: "The caption in the text states that each of the superpositions shown has |0⟩ and |1⟩ states with equal magnitude, and also states that they can be created with a combination of HAD and PHASE."
+      th: "คำบรรยายในเนื้อหาระบุว่าแต่ละสถานะซ้อนทับที่แสดงนั้นมีสถานะ |0⟩ และ |1⟩ ที่มีขนาด (magnitude) เท่ากัน และยังระบุด้วยว่าสามารถสร้างสถานะเหล่านี้ได้ด้วยการรวม HAD และ PHASE เข้าด้วยกัน"
+
+  - id: ch2_q22
+    question:
+      ja: "ROTX(θ)やROTY(θ)という操作名の由来について、本文の説明として正しいものはどれか。"
+      en: "Which of the following correctly describes, according to the text, the origin of the operation names ROTX(θ) and ROTY(θ)?"
+      th: "ข้อใดต่อไปนี้อธิบายที่มาของชื่อการกระทำ ROTX(θ) และ ROTY(θ) ตามที่อธิบายไว้ในเนื้อหาได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "円表記における|0⟩円と|1⟩円のX方向・Y方向の位置に由来する"
+        - "ブロッホ球(Bloch sphere)表現において、量子ビットを表す点をそれぞれx軸・y軸まわりに回転させることに由来する"
+        - "量子ビットを表す複素数のx成分・y成分をそのまま回転させることに由来する"
+        - "XゲートとYゲートという名の物理的な回路部品の型番に由来する"
+      en:
+        - "They come from the X-direction and Y-direction positions of the |0⟩ and |1⟩ circles in circle notation"
+        - "They come from the fact that, in the Bloch sphere representation, they rotate the point representing the qubit around the x-axis and y-axis, respectively"
+        - "They come from directly rotating the x-component and y-component of the complex number representing the qubit"
+        - "They come from the part numbers of physical circuit components named the X gate and Y gate"
+      th:
+        - "มาจากตำแหน่งในทิศทาง X และ Y ของวงกลม |0⟩ และ |1⟩ ในสัญกรณ์วงกลม"
+        - "มาจากการที่ในการแสดงผลด้วยทรงกลมบล็อค (Bloch sphere) จุดที่แทนควอนตัมบิตจะถูกหมุนรอบแกน x และแกน y ตามลำดับ"
+        - "มาจากการหมุนองค์ประกอบ x และ y ของจำนวนเชิงซ้อนที่แทนควอนตัมบิตโดยตรง"
+        - "มาจากหมายเลขรุ่นของชิ้นส่วนวงจรทางกายภาพที่ชื่อว่า X gate และ Y gate"
+    answer_index: 1
+    explanation:
+      ja: "本文には、ROTYとROTX操作はブロッホ球上で量子ビットの点をそれぞれy軸・x軸まわりに回転させることに対応する、とある。"
+      en: "The text states that the ROTY and ROTX operations correspond to rotating the point representing the qubit on the Bloch sphere around the y-axis and x-axis, respectively."
+      th: "เนื้อหาระบุว่าการกระทำ ROTY และ ROTX สอดคล้องกับการหมุนจุดที่แทนควอนตัมบิตบนทรงกลมบล็อครอบแกน y และแกน x ตามลำดับ"
+
+  - id: ch2_q23
+    question:
+      ja: "ブロッホ球表現においてPHASE操作は何と呼ばれることがあるか。"
+      en: "In the Bloch sphere representation, what is the PHASE operation sometimes called?"
+      th: "ในการแสดงผลด้วยทรงกลมบล็อค การกระทำ PHASE บางครั้งถูกเรียกว่าอะไร"
+    image: null
+    options:
+      ja:
+        - "ROTX"
+        - "ROTY"
+        - "ROTZ"
+        - "ROTW"
+      en:
+        - "ROTX"
+        - "ROTY"
+        - "ROTZ"
+        - "ROTW"
+      th:
+        - "ROTX"
+        - "ROTY"
+        - "ROTZ"
+        - "ROTW"
+    answer_index: 2
+    explanation:
+      ja: "本文には、ブロッホ球で量子ビットを可視化する場合PHASE操作はz軸まわりの回転に対応するため、ROTZと呼ばれることもある、とある。"
+      en: "The text states that when a qubit is visualized on the Bloch sphere, the PHASE operation corresponds to a rotation around the z-axis, so it is sometimes called ROTZ."
+      th: "เนื้อหาระบุว่าเมื่อแสดงผลควอนตัมบิตด้วยทรงกลมบล็อค การกระทำ PHASE จะสอดคล้องกับการหมุนรอบแกน z จึงบางครั้งถูกเรียกว่า ROTZ"
+
+  - id: ch2_q24
+    question:
+      ja: "本書がブロッホ球ではなく円表記を採用している理由として、本文が挙げているものはどれか。"
+      en: "Which reason does the text give for this book adopting circle notation instead of the Bloch sphere?"
+      th: "เนื้อหาระบุเหตุผลใดที่หนังสือเล่มนี้เลือกใช้สัญกรณ์วงกลมแทนทรงกลมบล็อค"
+    image: null
+    options:
+      ja:
+        - "円表記のほうが数学的に厳密だから"
+        - "ブロッホ球は複数の量子ビットの表現にはうまく拡張できないから"
+        - "ブロッホ球は3次元図形であり、印刷コストが高いから"
+        - "円表記のほうが歴史的に古くから使われてきた標準だから"
+      en:
+        - "Because circle notation is mathematically more rigorous"
+        - "Because the Bloch sphere does not extend well to representing multiple qubits"
+        - "Because the Bloch sphere is a 3D figure and is expensive to print"
+        - "Because circle notation is a historically older, standard convention"
+      th:
+        - "เพราะสัญกรณ์วงกลมมีความเข้มงวดทางคณิตศาสตร์มากกว่า"
+        - "เพราะทรงกลมบล็อคไม่สามารถขยายไปใช้แสดงควอนตัมบิตหลายตัวได้ดี"
+        - "เพราะทรงกลมบล็อคเป็นรูปสามมิติ ทำให้มีต้นทุนการพิมพ์สูง"
+        - "เพราะสัญกรณ์วงกลมเป็นมาตรฐานที่ใช้กันมานานในทางประวัติศาสตร์"
+    answer_index: 1
+    explanation:
+      ja: "本文には、本書では円表記を使うこと、ブロッホ球表現は複数量子ビットへの拡張がうまくいかないためである、と明記されている。"
+      en: "The text explicitly states that this book uses circle notation because the Bloch sphere representation does not extend well to multiple qubits."
+      th: "เนื้อหาระบุไว้ชัดเจนว่าหนังสือเล่มนี้ใช้สัญกรณ์วงกลม เนื่องจากการแสดงผลด้วยทรงกลมบล็อคไม่สามารถขยายไปใช้กับควอนตัมบิตหลายตัวได้ดี"
+
+  - id: ch2_q25
+    question:
+      ja: "QPUで実行できない操作としてCOPYが挙げられている理由について、本文の説明として正しいものはどれか。"
+      en: "Which of the following correctly describes, according to the text, the reason COPY is cited as an operation that cannot be performed on a QPU?"
+      th: "ข้อใดต่อไปนี้อธิบายเหตุผลที่ COPY ถูกยกมาเป็นการกระทำที่ QPU ไม่สามารถทำได้ ตามที่อธิบายไว้ในเนื้อหาได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "既知の状態(|0⟩や|1⟩)であっても、量子ビットを複製することは一切できない"
+        - "量子計算の途中にある未知の状態を、それが何であるかを決定せずにコピーする方法は存在しない"
+        - "COPYは技術的には可能だが、コストが高すぎるため実用上使われていないだけである"
+        - "COPYは1量子ビットに対してのみ不可能で、2量子ビット以上では可能である"
+      en:
+        - "A qubit cannot be duplicated at all, even in a known state (such as |0⟩ or |1⟩)"
+        - "There is no way to copy an unknown state occurring midway through a quantum computation without determining what it is"
+        - "COPY is technically possible, but is simply not used in practice because it is too costly"
+        - "COPY is impossible only for a single qubit, and is possible for two or more qubits"
+      th:
+        - "ควอนตัมบิตไม่สามารถทำสำเนาได้เลย แม้ในสถานะที่ทราบแล้ว (เช่น |0⟩ หรือ |1⟩)"
+        - "ไม่มีวิธีคัดลอกสถานะที่ไม่ทราบซึ่งอยู่ระหว่างการคำนวณเชิงควอนตัม โดยไม่ต้องระบุว่าสถานะนั้นคืออะไร"
+        - "COPY เป็นไปได้ในทางเทคนิค แต่ไม่ถูกใช้ในทางปฏิบัติเพียงเพราะมีต้นทุนสูงเกินไป"
+        - "COPY เป็นไปไม่ได้เฉพาะกับควอนตัมบิตตัวเดียวเท่านั้น แต่เป็นไปได้กับสองตัวขึ้นไป"
+    answer_index: 1
+    explanation:
+      ja: "本文には、既知の状態であればWRITE操作を繰り返すことで何度も準備できるが、量子計算の途中にある状態をそれが何であるか決定せずにコピーする方法はない、とある。"
+      en: "The text states that a known state can be prepared as many times as needed by repeating the WRITE operation, but there is no way to copy a state occurring midway through a quantum computation without determining what it is."
+      th: "เนื้อหาระบุว่าสถานะที่ทราบแล้วสามารถเตรียมได้ซ้ำหลายครั้งด้วยการใช้การกระทำ WRITE ซ้ำ ๆ แต่ไม่มีวิธีคัดลอกสถานะที่อยู่ระหว่างการคำนวณเชิงควอนตัมโดยไม่ต้องระบุว่าสถานะนั้นคืออะไร"
+
+  - id: ch2_q26
+    question:
+      ja: "下図(Figure 2-14)はHADとPHASEのみからNOTを構成する方法を示している。図中で2つのHADの間に挟まれているPHASE操作の角度として正しいものはどれか。"
+      en: "The figure below (Figure 2-14) shows how to construct NOT from only HAD and PHASE. What is the correct angle of the PHASE operation sandwiched between the two HAD operations in the figure?"
+      th: "รูปด้านล่าง (Figure 2-14) แสดงวิธีสร้าง NOT จาก HAD และ PHASE เท่านั้น มุมของการกระทำ PHASE ที่อยู่ระหว่าง HAD สองครั้งในรูปคือมุมใด"
+    image: "images/ch2/img-035.png"
+    options:
+      ja:
+        - "PHASE(45)"
+        - "PHASE(90)"
+        - "PHASE(180)"
+        - "PHASE(270)"
+      en:
+        - "PHASE(45)"
+        - "PHASE(90)"
+        - "PHASE(180)"
+        - "PHASE(270)"
+      th:
+        - "PHASE(45)"
+        - "PHASE(90)"
+        - "PHASE(180)"
+        - "PHASE(270)"
+    answer_index: 2
+    explanation:
+      ja: "本文には、PHASE(180)を2つのHADと組み合わせることでNOT操作と全く同じ効果が得られる、とあり、図中でもPHASE(180)がHADの間に挟まれている。"
+      en: "The text states that combining PHASE(180) with two HAD operations produces exactly the same effect as the NOT operation, and in the figure, PHASE(180) is indeed sandwiched between the HAD operations."
+      th: "เนื้อหาระบุว่าการรวม PHASE(180) เข้ากับ HAD สองครั้งจะให้ผลลัพธ์เหมือนกับการกระทำ NOT ทุกประการ และในรูปก็แสดง PHASE(180) อยู่ระหว่าง HAD เช่นกัน"
+
+  - id: ch2_q27
+    question:
+      ja: "ROOT-of-NOT(RNOT)操作について、本文の説明として正しいものはどれか。"
+      en: "Which of the following correctly describes the ROOT-of-NOT (RNOT) operation, as explained in the text?"
+      th: "ข้อใดต่อไปนี้อธิบายการกระทำ ROOT-of-NOT (RNOT) ตามที่อธิบายไว้ในเนื้อหาได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "RNOTを1回適用すると常にNOTと全く同じ結果が得られる"
+        - "RNOTを2回続けて適用すると、1回のNOT操作と同じ結果になる"
+        - "RNOTは従来のデジタル論理にも存在する操作であり、QPU特有ではない"
+        - "RNOTはREADとWRITEのみから構成される"
+      en:
+        - "Applying RNOT once always gives exactly the same result as NOT"
+        - "Applying RNOT twice in succession gives the same result as one NOT operation"
+        - "RNOT is an operation that also exists in conventional digital logic and is not unique to the QPU"
+        - "RNOT is built solely from READ and WRITE"
+      th:
+        - "การใช้ RNOT หนึ่งครั้งจะให้ผลลัพธ์เหมือนกับ NOT ทุกประการเสมอ"
+        - "การใช้ RNOT สองครั้งติดต่อกันจะให้ผลลัพธ์เหมือนกับการกระทำ NOT หนึ่งครั้ง"
+        - "RNOT เป็นการกระทำที่มีอยู่ในตรรกะดิจิทัลแบบดั้งเดิมด้วย ไม่ใช่สิ่งเฉพาะของ QPU"
+        - "RNOT สร้างขึ้นจาก READ และ WRITE เท่านั้น"
+    answer_index: 1
+    explanation:
+      ja: "本文には、RNOTはNOTの平方根に相当する操作であり、2回適用すると1回のNOTと同じ結果になる、とある。"
+      en: "The text states that RNOT is an operation equivalent to the square root of NOT, and applying it twice gives the same result as one NOT operation."
+      th: "เนื้อหาระบุว่า RNOT เป็นการกระทำที่เทียบเท่ากับรากที่สองของ NOT และการใช้สองครั้งจะให้ผลลัพธ์เหมือนกับการกระทำ NOT หนึ่งครั้ง"
+
+  - id: ch2_q28
+    question:
+      ja: "本文で示されているRNOT操作の具体的な実装(レシピ)はどれか。"
+      en: "Which of the following is the specific implementation (recipe) of the RNOT operation given in the text?"
+      th: "ข้อใดคือวิธีการสร้าง (สูตร) ที่เจาะจงสำหรับการกระทำ RNOT ที่แสดงไว้ในเนื้อหา"
+    image: null
+    options:
+      ja:
+        - "HAD, PHASE(90), HAD の順に適用する"
+        - "NOT, PHASE(90), NOT の順に適用する"
+        - "PHASE(90)を単独で適用する"
+        - "HAD, PHASE(180), HAD の順に適用する"
+      en:
+        - "Apply HAD, PHASE(90), HAD, in that order"
+        - "Apply NOT, PHASE(90), NOT, in that order"
+        - "Apply PHASE(90) alone"
+        - "Apply HAD, PHASE(180), HAD, in that order"
+      th:
+        - "ใช้ HAD, PHASE(90), HAD ตามลำดับ"
+        - "ใช้ NOT, PHASE(90), NOT ตามลำดับ"
+        - "ใช้ PHASE(90) เพียงอย่างเดียว"
+        - "ใช้ HAD, PHASE(180), HAD ตามลำดับ"
+    answer_index: 0
+    explanation:
+      ja: "本文とExample 2-3には、HADの後にPHASE(90)、その後さらにHADを適用するという手順でRNOTを実装する例が示されている。"
+      en: "The text and Example 2-3 show an example implementing RNOT with the procedure: apply HAD, then PHASE(90), then HAD again."
+      th: "เนื้อหาและ Example 2-3 แสดงตัวอย่างการสร้าง RNOT ด้วยขั้นตอน คือ ใช้ HAD ตามด้วย PHASE(90) แล้วจึงใช้ HAD อีกครั้ง"
+
+  - id: ch2_q29
+    question:
+      ja: "RNOT操作の逆操作を構成する方法として、本文の説明に合致するものはどれか。"
+      en: "Which of the following matches the text's explanation of how to construct the inverse of the RNOT operation?"
+      th: "ข้อใดตรงกับคำอธิบายในเนื้อหาเกี่ยวกับวิธีสร้างการกระทำผกผันของ RNOT"
+    image: null
+    options:
+      ja:
+        - "RNOTは自分自身の逆操作であるため、同じ操作をもう一度適用すればよい"
+        - "RNOTのレシピにおいてPHASE(90)の代わりに負の位相角(PHASE(-90))を用いることで逆操作を構成できる"
+        - "RNOTには逆操作が存在しない"
+        - "RNOTの逆操作はREADを1回適用するだけで得られる"
+      en:
+        - "Since RNOT is its own inverse, simply applying the same operation again works"
+        - "The inverse can be constructed by using a negative phase angle (PHASE(-90)) in place of PHASE(90) in the RNOT recipe"
+        - "No inverse operation exists for RNOT"
+        - "The inverse of RNOT is obtained simply by applying READ once"
+      th:
+        - "เนื่องจาก RNOT เป็นการกระทำผกผันของตัวมันเอง จึงเพียงแค่ใช้การกระทำเดิมซ้ำอีกครั้งก็เพียงพอ"
+        - "สามารถสร้างการกระทำผกผันได้โดยใช้มุมเฟสที่เป็นลบ (PHASE(-90)) แทน PHASE(90) ในสูตรของ RNOT"
+        - "ไม่มีการกระทำผกผันสำหรับ RNOT"
+        - "การกระทำผกผันของ RNOT ได้มาเพียงแค่ใช้ READ หนึ่งครั้งเท่านั้น"
+    answer_index: 1
+    explanation:
+      ja: "本文には、RNOTは自分自身の逆操作ではないが、負の位相値を用いることでFigure 2-16の操作の逆(Figure 2-18)を構成できる、とある。"
+      en: "The text states that RNOT is not its own inverse, but the inverse of the operation in Figure 2-16 (Figure 2-18) can be constructed by using a negative phase value."
+      th: "เนื้อหาระบุว่า RNOT ไม่ใช่การกระทำผกผันของตัวมันเอง แต่สามารถสร้างการกระทำผกผันของการกระทำใน Figure 2-16 (Figure 2-18) ได้โดยใช้ค่าเฟสที่เป็นลบ"
+
+  - id: ch2_q30
+    question:
+      ja: "下図(Figure 2-19)は「量子スパイハンター」プログラムの回路図である。本文の説明によれば、この仕組みでスパイの存在を検出できる本質的な理由は何か。"
+      en: "The figure below (Figure 2-19) is the circuit diagram of the \"Quantum Spy Hunter\" program. According to the text's explanation, what is the essential reason this scheme can detect the presence of a spy?"
+      th: "รูปด้านล่าง (Figure 2-19) เป็นแผนภาพวงจรของโปรแกรม \"นักล่าสายลับควอนตัม (Quantum Spy Hunter)\" ตามคำอธิบายในเนื้อหา เหตุผลสำคัญที่กลไกนี้สามารถตรวจจับการมีอยู่ของสายลับได้คืออะไร"
+    image: "images/ch2/img-040.png"
+    options:
+      ja:
+        - "量子ビットにはCOPY操作が存在しないため、スパイは盗聴した量子ビットを完全に複製してBobに送ることができず、盗聴の痕跡が残るから"
+        - "量子通信路は物理的に盗聴不可能な構造になっているから"
+        - "AliceとBobは事前に秘密鍵を共有しており、スパイはそれを知らないから"
+        - "スパイは量子ビットを読み出すことができず、常に失敗するから"
+      en:
+        - "Because no COPY operation exists for qubits, a spy cannot perfectly duplicate an intercepted qubit and send it on to Bob, leaving a trace of the eavesdropping"
+        - "Because the quantum communication channel is physically structured so that it cannot be eavesdropped on"
+        - "Because Alice and Bob have already shared a secret key in advance, which the spy does not know"
+        - "Because the spy cannot read the qubit at all, and always fails"
+      th:
+        - "เพราะไม่มีการกระทำ COPY สำหรับควอนตัมบิต สายลับจึงไม่สามารถทำสำเนาควอนตัมบิตที่ดักฟังมาได้อย่างสมบูรณ์แล้วส่งต่อให้ Bob ได้ ทำให้เหลือร่องรอยของการดักฟัง"
+        - "เพราะช่องทางการสื่อสารเชิงควอนตัมมีโครงสร้างที่ไม่สามารถถูกดักฟังได้ในทางกายภาพ"
+        - "เพราะ Alice และ Bob ได้แชร์กุญแจลับกันไว้ล่วงหน้าแล้ว ซึ่งสายลับไม่ทราบ"
+        - "เพราะสายลับไม่สามารถอ่านค่าควอนตัมบิตได้เลย และล้มเหลวเสมอ"
+    answer_index: 0
+    explanation:
+      ja: "本文には、量子ビットにはCOPY操作がないためスパイができるのは盗聴した量子ビットをREADしてBobに似たものを送り直すことだけであり、READは情報を破壊するため送り直す量子ビットは元と異なってしまい、AliceとBobの選択が一致した場合に値が食い違う確率(25%)でスパイの存在が発覚する、とある。"
+      en: "The text explains that since qubits have no COPY operation, the only thing a spy can do is READ the intercepted qubit and resend something similar to Bob; because READ destroys information, the resent qubit ends up differing from the original, so whenever Alice's and Bob's choices match, there is a probability (25%) that the values disagree, revealing the spy's presence."
+      th: "เนื้อหาอธิบายว่าเนื่องจากควอนตัมบิตไม่มีการกระทำ COPY สิ่งเดียวที่สายลับทำได้คือ READ ควอนตัมบิตที่ดักฟังมาแล้วส่งสิ่งที่คล้ายกันต่อให้ Bob เนื่องจาก READ ทำลายข้อมูล ควอนตัมบิตที่ส่งต่อจึงแตกต่างจากต้นฉบับ ดังนั้นเมื่อตัวเลือกของ Alice และ Bob ตรงกัน จะมีความน่าจะเป็น (25%) ที่ค่าจะไม่ตรงกัน ซึ่งเผยให้เห็นการมีอยู่ของสายลับ"

@@ -1,0 +1,845 @@
+chapter: "4"
+title:
+  ja: "量子算術演算 (Arithmetic)"
+  en: "Quantum Arithmetic"
+  th: "การคำนวณเชิงเลขควอนตัม (Arithmetic)"
+questions:
+  - id: ch4_q01
+    question:
+      ja: "量子コンピュータで算術演算を行う際に、従来のデジタル回路をそのまま使えない最大の理由は何か。"
+      en: "What is the main reason that conventional digital circuits cannot be used as-is when performing arithmetic operations on a quantum computer?"
+      th: "เหตุผลหลักที่ไม่สามารถนำวงจรดิจิทัลแบบดั้งเดิมมาใช้ตรงๆ ในการคำนวณเชิงเลขบนคอมพิวเตอร์ควอนตัมคืออะไร"
+    image: null
+    options:
+      ja:
+        - "量子ビットは重ね合わせ状態にある入力に対しても、その全ての値に演算が同時に反映される必要があるため"
+        - "量子ビットは古典ビットより計算速度が本質的に遅いため"
+        - "量子回路は加算しかサポートしていないため"
+        - "量子ビットは0と1の値しか取れないため"
+      en:
+        - "Because even when qubits are in a superposition of input values, the operation must act on all of those values simultaneously"
+        - "Because qubits are inherently slower to compute with than classical bits"
+        - "Because quantum circuits only support addition"
+        - "Because qubits can only take the values 0 and 1"
+      th:
+        - "เพราะแม้คิวบิตจะอยู่ในสถานะซ้อนทับ (superposition) ของค่าอินพุตหลายค่า การดำเนินการก็ต้องส่งผลต่อทุกค่าพร้อมกัน"
+        - "เพราะคิวบิตมีความเร็วในการคำนวณที่ช้ากว่าบิตแบบดั้งเดิมโดยธรรมชาติ"
+        - "เพราะวงจรควอนตัมรองรับเฉพาะการบวกเท่านั้น"
+        - "เพราะคิวบิตสามารถมีค่าได้เพียง 0 และ 1 เท่านั้น"
+    answer_index: 0
+    explanation:
+      ja: "本文冒頭で、従来の演算は単一の入力集合に対して動作するが、QPUでは重ね合わせにある全ての値に対して演算が及ぶ必要があると述べられている。"
+      en: "The text opens by noting that conventional operations act on a single set of inputs, whereas on a QPU the operation must reach every value present in a superposition."
+      th: "เนื้อหาช่วงต้นระบุว่าการดำเนินการแบบดั้งเดิมทำงานกับชุดอินพุตเพียงชุดเดียว แต่บน QPU การดำเนินการต้องส่งผลถึงทุกค่าที่อยู่ในสถานะซ้อนทับ"
+
+  - id: ch4_q02
+    question:
+      ja: "下図はa, b, cの3量子ビットにトフォリゲート(if a and b then invert c)を適用する回路と、その円表記(サークル記法)を示している。図のようにbが|0⟩のとき、この操作はcに対してどのような影響を与えるか。"
+      en: "The figure below shows a circuit applying a Toffoli gate (if a and b then invert c) to three qubits a, b, c, along with its circle notation. As shown, when b is |0⟩, what effect does this operation have on c?"
+      th: "รูปด้านล่างแสดงวงจรที่ใช้เกท Toffoli (if a and b then invert c) กับคิวบิตสามตัวคือ a, b, c พร้อมสัญกรณ์วงกลม (circle notation) ของมัน เมื่อ b เป็น |0⟩ ดังในรูป การดำเนินการนี้ส่งผลต่อ c อย่างไร"
+    image: "images/ch4/img-001.png"
+    options:
+      ja:
+        - "cに対して何の影響も与えない。bが0の場合、入れ替えられる|3⟩と|7⟩の振幅がどちらも空(ゼロ)だから"
+        - "aとbの値によらず常にcを反転させる"
+        - "aが1のときのみ必ずcが反転する"
+        - "bの値を強制的に1に反転させる"
+      en:
+        - "It has no effect on c at all. When b is 0, the amplitudes of |3⟩ and |7⟩ that would be swapped are both empty (zero)"
+        - "It always inverts c regardless of the values of a and b"
+        - "c is always inverted whenever a is 1"
+        - "It forcibly flips the value of b to 1"
+      th:
+        - "ไม่ส่งผลต่อ c เลย เพราะเมื่อ b เป็น 0 แอมพลิจูดของ |3⟩ และ |7⟩ ที่จะถูกสลับกันนั้นว่างเปล่า (เป็นศูนย์) ทั้งคู่"
+        - "จะพลิกค่า c เสมอไม่ว่า a และ b จะมีค่าใด"
+        - "c จะถูกพลิกทุกครั้งที่ a เป็น 1 เท่านั้น"
+        - "มันจะบังคับพลิกค่า b ให้เป็น 1"
+    answer_index: 0
+    explanation:
+      ja: "トフォリゲートは|3⟩と|7⟩(a=1,b=1に対応する状態)の振幅を交換するが、図ではb=0であり交換対象の振幅はどちらも空なので、cには何の影響も生じない。"
+      en: "The Toffoli gate swaps the amplitudes of |3⟩ and |7⟩ (the states corresponding to a=1, b=1), but here b=0, so both amplitudes being swapped are empty, and c is unaffected."
+      th: "เกท Toffoli จะสลับแอมพลิจูดของ |3⟩ และ |7⟩ (สถานะที่สอดคล้องกับ a=1, b=1) แต่ในรูปนี้ b=0 ทำให้แอมพลิจูดทั้งสองที่จะถูกสลับว่างเปล่า จึงไม่มีผลต่อ c เลย"
+
+  - id: ch4_q03
+    question:
+      ja: "bをHADゲートで|0⟩と|1⟩の重ね合わせにした状態で量子版トフォリゲートをa, b, cに適用すると、cに何が起こるか(Figure 5-2)。"
+      en: "If b is put into a superposition of |0⟩ and |1⟩ using a HAD gate, and the quantum version of the Toffoli gate is then applied to a, b, c, what happens to c (Figure 5-2)?"
+      th: "หาก b ถูกทำให้อยู่ในสถานะซ้อนทับของ |0⟩ และ |1⟩ ด้วยเกท HAD แล้วนำเกท Toffoli แบบควอนตัมไปใช้กับ a, b, c จะเกิดอะไรขึ้นกับ c (Figure 5-2)"
+    image: null
+    options:
+      ja:
+        - "cが反転する経路と反転しない経路が、bの重ね合わせに応じて同時に(重ね合わせとして)実現される"
+        - "bの重ね合わせが直ちに壊れ、cは常に0に収束する"
+        - "従来の(古典的な)トフォリゲートと全く同じ結果になる"
+        - "演算が定義できずエラーになる"
+      en:
+        - "Both the branch where c is inverted and the branch where it is not are realized simultaneously, as a superposition, corresponding to b's superposition"
+        - "b's superposition collapses immediately, and c always settles to 0"
+        - "The result is exactly the same as with the conventional (classical) Toffoli gate"
+        - "The operation is undefined and results in an error"
+      th:
+        - "ทั้งกิ่งที่ c ถูกพลิกและกิ่งที่ไม่ถูกพลิกจะเกิดขึ้นพร้อมกันในรูปของการซ้อนทับ ตามสถานะซ้อนทับของ b"
+        - "สถานะซ้อนทับของ b จะยุบตัวลงทันที และ c จะกลายเป็น 0 เสมอ"
+        - "ผลลัพธ์จะเหมือนกับเกท Toffoli แบบดั้งเดิม (คลาสสิก) ทุกประการ"
+        - "การดำเนินการนี้ไม่สามารถนิยามได้และจะเกิดข้อผิดพลาด"
+    answer_index: 0
+    explanation:
+      ja: "量子版トフォリゲートはbの重ね合わせの両方の枝に同時に作用し、cを反転させる経路と反転させない経路を重ね合わせとして生成する。古典的なトフォリゲートにはこの芸当はできない。"
+      en: "The quantum Toffoli gate acts on both branches of b's superposition simultaneously, producing a superposition of the branch that inverts c and the branch that does not. A classical Toffoli gate cannot do this."
+      th: "เกท Toffoli แบบควอนตัมจะกระทำต่อทั้งสองกิ่งของสถานะซ้อนทับของ b พร้อมกัน ทำให้เกิดการซ้อนทับระหว่างกิ่งที่พลิก c กับกิ่งที่ไม่พลิก ซึ่งเกท Toffoli แบบคลาสสิกทำเช่นนี้ไม่ได้"
+
+  - id: ch4_q04
+    question:
+      ja: "QPUにおいて量子ビットのコピーができないことに起因して、利用できない従来のCPU的操作はどれか。"
+      en: "Because qubits cannot be copied on a QPU, which of the following conventional CPU-style operations is unavailable?"
+      th: "เนื่องจากไม่สามารถคัดลอกคิวบิตได้บน QPU การดำเนินการแบบ CPU ดั้งเดิมข้อใดต่อไปนี้ที่ไม่สามารถใช้งานได้"
+    image: null
+    options:
+      ja:
+        - "ある量子ビットの値を別の量子ビットへ「=」演算子で代入(コピー)する操作"
+        - "量子ビットを別の量子ビットとexchange(交換)する操作"
+        - "量子ビットにHADゲートを適用する操作"
+        - "量子ビットに対してREADを行う操作"
+      en:
+        - "Assigning (copying) the value of one qubit to another qubit with the \"=\" operator"
+        - "Exchanging (swapping) a qubit with another qubit"
+        - "Applying a HAD gate to a qubit"
+        - "Performing a READ on a qubit"
+      th:
+        - "การกำหนดค่า (คัดลอก) ค่าของคิวบิตหนึ่งไปยังอีกคิวบิตหนึ่งด้วยตัวดำเนินการ \"=\""
+        - "การแลกเปลี่ยน (exchange) คิวบิตหนึ่งกับอีกคิวบิตหนึ่ง"
+        - "การใช้เกท HAD กับคิวบิต"
+        - "การทำ READ กับคิวบิต"
+    answer_index: 0
+    explanation:
+      ja: "本文では、量子ビットはコピーできないため「=」による値の代入はできないが、exchange命令によるswap(交換)は可能であると説明されている。"
+      en: "The text explains that because qubits cannot be copied, assignment via \"=\" is not possible, but swapping via the exchange instruction is."
+      th: "เนื้อหาอธิบายว่าเนื่องจากไม่สามารถคัดลอกคิวบิตได้ การกำหนดค่าด้วย \"=\" จึงทำไม่ได้ แต่การสลับด้วยคำสั่ง exchange นั้นทำได้"
+
+  - id: ch4_q05
+    question:
+      ja: "QPUの基本演算(非READ演算)の性質に関する記述として正しいものはどれか。"
+      en: "Which statement correctly describes the nature of basic (non-READ) QPU operations?"
+      th: "ข้อใดอธิบายลักษณะของการดำเนินการพื้นฐานของ QPU (ที่ไม่ใช่ READ) ได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "READ以外の基本QPU演算はすべて可逆(reversible)である"
+        - "READも含め、すべてのQPU演算は可逆である"
+        - "QPU演算はREADも含めすべて不可逆である"
+        - "可逆性はQPU演算には特に要求されない"
+      en:
+        - "All basic QPU operations other than READ are reversible"
+        - "All QPU operations, including READ, are reversible"
+        - "All QPU operations, including READ, are irreversible"
+        - "Reversibility is not particularly required for QPU operations"
+      th:
+        - "การดำเนินการพื้นฐานของ QPU ทั้งหมดยกเว้น READ ล้วนสามารถผันกลับได้ (reversible)"
+        - "การดำเนินการของ QPU ทั้งหมด รวมถึง READ ด้วย ล้วนสามารถผันกลับได้"
+        - "การดำเนินการของ QPU ทั้งหมด รวมถึง READ ด้วย ล้วนไม่สามารถผันกลับได้"
+        - "QPU ไม่ได้กำหนดให้การดำเนินการต้องผันกลับได้เป็นพิเศษ"
+    answer_index: 0
+    explanation:
+      ja: "本文では、量子力学の性質により非READのQPU基本演算は可逆であり、READのみが唯一の不可逆操作であると説明されている。"
+      en: "The text explains that due to the nature of quantum mechanics, basic non-READ QPU operations are reversible, and READ is the only irreversible operation."
+      th: "เนื้อหาอธิบายว่าเนื่องจากธรรมชาติของกลศาสตร์ควอนตัม การดำเนินการพื้นฐานของ QPU ที่ไม่ใช่ READ ล้วนผันกลับได้ และมีเพียง READ เท่านั้นที่เป็นการดำเนินการที่ผันกลับไม่ได้"
+
+  - id: ch4_q06
+    question:
+      ja: "下図は4量子ビット(qunibble)に対するincrement(+1)回路である。最上位ビット(0x8)にかかっている、下位3ビット(0x1, 0x2, 0x4)すべてを条件とするCNOTゲートは、従来の加算における何に相当する操作か。"
+      en: "The figure below is an increment (+1) circuit for a 4-qubit register (qunibble). The CNOT gate acting on the highest-order bit (0x8), conditioned on all three lower bits (0x1, 0x2, 0x4), corresponds to what operation in conventional addition?"
+      th: "รูปด้านล่างแสดงวงจร increment (+1) สำหรับรีจิสเตอร์ 4 คิวบิต (qunibble) เกท CNOT ที่กระทำต่อบิตสูงสุด (0x8) โดยมีเงื่อนไขจากบิตล่างทั้งสาม (0x1, 0x2, 0x4) นั้น สอดคล้องกับการดำเนินการใดในการบวกแบบดั้งเดิม"
+    image: "images/ch4/img-004.png"
+    options:
+      ja:
+        - "桁上げ(キャリー)操作 ― 下位ビットがすべて1のときのみ上位ビットを反転させる"
+        - "符号反転操作"
+        - "ビットのシフト操作"
+        - "乗算操作"
+      en:
+        - "A carry operation — it inverts the higher-order bit only when all the lower bits are 1"
+        - "A sign-inversion operation"
+        - "A bit-shift operation"
+        - "A multiplication operation"
+      th:
+        - "การดำเนินการทดเลข (carry) — พลิกบิตที่สูงกว่าเฉพาะเมื่อบิตล่างทั้งหมดเป็น 1"
+        - "การดำเนินการพลิกเครื่องหมาย"
+        - "การดำเนินการเลื่อนบิต (bit shift)"
+        - "การดำเนินการคูณ"
+    answer_index: 0
+    explanation:
+      ja: "本文の解説にある通り、incrementは「下位ビットがすべて1ならば最上位ビットを反転する」という多条件CNOTから始まり、これは従来の加算における桁上げ(キャリー)操作に相当する。"
+      en: "As explained in the text, increment begins with a multi-conditioned CNOT that \"inverts the highest-order bit if all lower bits are 1,\" which corresponds to the carry operation in conventional addition."
+      th: "ตามที่เนื้อหาอธิบาย increment เริ่มต้นด้วยเกท CNOT แบบหลายเงื่อนไขที่ \"พลิกบิตสูงสุดหากบิตล่างทั้งหมดเป็น 1\" ซึ่งสอดคล้องกับการดำเนินการทดเลข (carry) ในการบวกแบบดั้งเดิม"
+
+  - id: ch4_q07
+    question:
+      ja: "Example 5-1のprepareステップ(a.write(1); a.hadamard(0x4); a.phase(45, 0x4);)によって、量子整数aはどのような状態になるか。"
+      en: "What state does the quantum integer a end up in after the prepare step of Example 5-1 (a.write(1); a.hadamard(0x4); a.phase(45, 0x4);)?"
+      th: "หลังจากขั้นตอน prepare ใน Example 5-1 (a.write(1); a.hadamard(0x4); a.phase(45, 0x4);) จำนวนเต็มควอนตัม a จะอยู่ในสถานะใด"
+    image: null
+    options:
+      ja:
+        - "|1⟩と|5⟩の重ね合わせ(45度の位相差付き)"
+        - "|0⟩と|4⟩の重ね合わせ"
+        - "|1⟩のみの単一状態"
+        - "16個すべての値の均等な重ね合わせ"
+      en:
+        - "A superposition of |1⟩ and |5⟩ (with a 45-degree phase difference)"
+        - "A superposition of |0⟩ and |4⟩"
+        - "A single state of |1⟩ only"
+        - "An equal superposition of all 16 values"
+      th:
+        - "การซ้อนทับของ |1⟩ และ |5⟩ (โดยมีผลต่างเฟส 45 องศา)"
+        - "การซ้อนทับของ |0⟩ และ |4⟩"
+        - "สถานะเดี่ยวของ |1⟩ เท่านั้น"
+        - "การซ้อนทับที่เท่ากันของค่าทั้ง 16 ค่า"
+    answer_index: 0
+    explanation:
+      ja: "write(1)で|1⟩を書き込んだ後、値4に対応する0x4ビットにHADと45度の位相を適用することで、|1⟩と|1+4=5⟩の重ね合わせが生成される。"
+      en: "After write(1) sets |1⟩, applying HAD and a 45-degree phase to the 0x4 bit (corresponding to value 4) creates a superposition of |1⟩ and |1+4=5⟩."
+      th: "หลังจาก write(1) ตั้งค่าเป็น |1⟩ แล้ว การใช้ HAD และเฟส 45 องศากับบิต 0x4 (ซึ่งสอดคล้องกับค่า 4) จะสร้างการซ้อนทับของ |1⟩ และ |1+4=5⟩"
+
+  - id: ch4_q08
+    question:
+      ja: "上記の準備状態(|1⟩と|5⟩の重ね合わせ)に対してincrement演算(a.add(1))を実行すると、結果はどうなるか。"
+      en: "If the increment operation (a.add(1)) is performed on the prepared state above (superposition of |1⟩ and |5⟩), what is the result?"
+      th: "หากดำเนินการ increment (a.add(1)) กับสถานะที่เตรียมไว้ข้างต้น (การซ้อนทับของ |1⟩ และ |5⟩) ผลลัพธ์จะเป็นอย่างไร"
+    image: null
+    options:
+      ja:
+        - "|2⟩と|6⟩の重ね合わせになり、それぞれの位相差は保たれる"
+        - "|0⟩に収束する"
+        - "|1⟩と|5⟩のまま変化しない"
+        - "重ね合わせが破壊され、測定するまで値が全く不明になる"
+      en:
+        - "It becomes a superposition of |2⟩ and |6⟩, with the phase difference between them preserved"
+        - "It collapses to |0⟩"
+        - "It remains unchanged as |1⟩ and |5⟩"
+        - "The superposition is destroyed, and the value becomes completely unknown until measured"
+      th:
+        - "จะกลายเป็นการซ้อนทับของ |2⟩ และ |6⟩ โดยผลต่างเฟสระหว่างกันยังคงเดิม"
+        - "จะยุบตัวลงเป็น |0⟩"
+        - "จะยังคงเป็น |1⟩ และ |5⟩ โดยไม่เปลี่ยนแปลง"
+        - "การซ้อนทับจะถูกทำลาย และค่าจะไม่เป็นที่ทราบเลยจนกว่าจะวัด"
+    answer_index: 0
+    explanation:
+      ja: "incrementは重ね合わせの各値に同時に作用するため、|1⟩→|2⟩、|5⟩→|6⟩となり、それぞれの位相差(45度)はそのまま保たれる。"
+      en: "Because increment acts on every value in the superposition simultaneously, |1⟩→|2⟩ and |5⟩→|6⟩, and their phase difference (45 degrees) is preserved unchanged."
+      th: "เนื่องจาก increment กระทำต่อทุกค่าที่อยู่ในสถานะซ้อนทับพร้อมกัน จึงได้ |1⟩→|2⟩ และ |5⟩→|6⟩ โดยผลต่างเฟส (45 องศา) ระหว่างกันยังคงเดิม"
+
+  - id: ch4_q09
+    question:
+      ja: "下図は、|1⟩と|5⟩の重ね合わせ状態にadd(12)を適用した後の円表記(サークル記法)を示している。この結果から読み取れることとして正しいものはどれか。"
+      en: "The figure below shows the circle notation after applying add(12) to the superposition of |1⟩ and |5⟩. Which of the following correctly describes what can be read from this result?"
+      th: "รูปด้านล่างแสดงสัญกรณ์วงกลม (circle notation) หลังจากใช้ add(12) กับสถานะซ้อนทับของ |1⟩ และ |5⟩ ข้อใดอธิบายสิ่งที่อ่านได้จากผลลัพธ์นี้ได้ถูกต้อง"
+    image: "images/ch4/img-009.png"
+    options:
+      ja:
+        - "12を加えた結果は|13⟩と|1⟩になっており、5+12=17が4量子ビットの表現範囲を超えてオーバーフローし、17-16=1に折り返っている"
+        - "12を加えた結果は|13⟩と|17⟩になっている"
+        - "add(12)は自動的にオーバーフローしないようクリップされる"
+        - "|1⟩と|5⟩のまま変化していない"
+      en:
+        - "The result of adding 12 is |13⟩ and |1⟩; 5+12=17 exceeds the representable range of the 4-qubit register, overflows, and wraps around to 17-16=1"
+        - "The result of adding 12 is |13⟩ and |17⟩"
+        - "add(12) is automatically clipped so that no overflow occurs"
+        - "It remains unchanged as |1⟩ and |5⟩"
+      th:
+        - "ผลจากการบวก 12 คือ |13⟩ และ |1⟩ โดย 5+12=17 เกินขอบเขตที่แทนได้ของรีจิสเตอร์ 4 คิวบิต จึงเกิด overflow แล้ววนกลับเป็น 17-16=1"
+        - "ผลจากการบวก 12 คือ |13⟩ และ |17⟩"
+        - "add(12) จะถูกจำกัดค่าโดยอัตโนมัติเพื่อไม่ให้เกิด overflow"
+        - "ยังคงเป็น |1⟩ และ |5⟩ โดยไม่เปลี่ยนแปลง"
+    answer_index: 0
+    explanation:
+      ja: "4量子ビット(0〜15)の範囲では1+12=13、5+12=17は表現範囲を超えるため17-16=1となり、従来の整数演算同様にオーバーフローで折り返る(ラップアラウンド)。"
+      en: "Within the 4-qubit range (0-15), 1+12=13 is fine, but 5+12=17 exceeds the representable range, so it becomes 17-16=1 — just as with conventional integer arithmetic, it overflows and wraps around."
+      th: "ในขอบเขตของ 4 คิวบิต (0-15) นั้น 1+12=13 อยู่ในขอบเขต แต่ 5+12=17 เกินขอบเขตที่แทนได้ จึงกลายเป็น 17-16=1 เช่นเดียวกับเลขคณิตจำนวนเต็มแบบดั้งเดิมที่จะเกิด overflow แล้ววนกลับ (wrap around)"
+
+  - id: ch4_q10
+    question:
+      ja: "a.add(12)のように量子レジスタへ固定の整数を加算する回路について、正しい記述はどれか。"
+      en: "Which statement is correct about circuits that add a fixed integer to a quantum register, such as a.add(12)?"
+      th: "ข้อใดอธิบายวงจรที่บวกจำนวนเต็มคงที่เข้ากับรีจิสเตอร์ควอนตัม เช่น a.add(12) ได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "加える整数の値ごとに使用するゲートの構成を変える必要がある"
+        - "どんな整数を加える場合でも全く同じゲート構成を使い回せる"
+        - "固定整数の加算は不可逆な操作である"
+        - "固定整数を加える場合、オーバーフローは発生しない"
+      en:
+        - "The gate configuration used must be changed for each different integer value being added"
+        - "The exact same gate configuration can be reused no matter what integer is added"
+        - "Adding a fixed integer is an irreversible operation"
+        - "Overflow never occurs when adding a fixed integer"
+      th:
+        - "ต้องเปลี่ยนโครงสร้างของเกทที่ใช้ตามค่าจำนวนเต็มที่จะบวกในแต่ละครั้ง"
+        - "สามารถใช้โครงสร้างเกทเดิมซ้ำได้ไม่ว่าจะบวกจำนวนเต็มใดก็ตาม"
+        - "การบวกจำนวนเต็มคงที่เป็นการดำเนินการที่ผันกลับไม่ได้"
+        - "จะไม่เกิด overflow เมื่อบวกจำนวนเต็มคงที่"
+    answer_index: 0
+    explanation:
+      ja: "本文では、加える整数(定数)が変わるたびに、使用するゲートの組み合わせを変更する必要があると述べられている。これは量子値と古典的な固定値との演算である。"
+      en: "The text states that the combination of gates used must be changed each time the integer (constant) being added changes. This is an operation between a quantum value and a classical fixed value."
+      th: "เนื้อหาระบุว่าต้องเปลี่ยนชุดเกทที่ใช้ทุกครั้งที่จำนวนเต็ม (ค่าคงที่) ที่จะบวกเปลี่ยนไป นี่คือการดำเนินการระหว่างค่าควอนตัมกับค่าคงที่แบบคลาสสิก"
+
+  - id: ch4_q11
+    question:
+      ja: "下図は2つの量子整数レジスタaとbを使ってa += bを実行する回路(Example 5-2)を示している。この回路はどのように構成されているか。"
+      en: "The figure below shows a circuit (Example 5-2) that performs a += b using two quantum integer registers a and b. How is this circuit constructed?"
+      th: "รูปด้านล่างแสดงวงจร (Example 5-2) ที่ทำการดำเนินการ a += b โดยใช้รีจิสเตอร์จำนวนเต็มควอนตัมสองตัวคือ a และ b วงจรนี้ถูกสร้างขึ้นอย่างไร"
+    image: "images/ch4/img-011.png"
+    options:
+      ja:
+        - "Figure 5-3等で見たincrement系の操作を、bの対応する各量子ビットを条件として繰り返し適用したもの"
+        - "aとbを単純にSWAP(交換)するだけの回路"
+        - "bの値をREADしてから古典的にaへ加算する回路"
+        - "aとbを両方0にリセットしてから加算する回路"
+      en:
+        - "It repeatedly applies the increment-style operations seen in Figure 5-3 and others, each conditioned on the corresponding qubit of b"
+        - "A circuit that simply SWAPs (exchanges) a and b"
+        - "A circuit that READs the value of b and then adds it to a classically"
+        - "A circuit that resets both a and b to 0 before adding"
+      th:
+        - "เป็นการนำการดำเนินการแบบ increment ที่เห็นใน Figure 5-3 และภาพอื่นๆ มาใช้ซ้ำๆ โดยมีเงื่อนไขจากคิวบิตแต่ละตัวของ b ที่สอดคล้องกัน"
+        - "วงจรที่เพียงแค่ SWAP (แลกเปลี่ยน) a และ b เท่านั้น"
+        - "วงจรที่ทำ READ ค่าของ b ก่อน แล้วจึงบวกเข้ากับ a แบบคลาสสิก"
+        - "วงจรที่รีเซ็ตทั้ง a และ b ให้เป็น 0 ก่อนแล้วจึงบวก"
+    answer_index: 0
+    explanation:
+      ja: "本文の解説にある通り、この回路はFigure 5-3や5-6で見たincrement系操作を、bの各ビットを条件(condition)として適用したものであり、bが重ね合わせにあっても正しく機能する。"
+      en: "As explained in the text, this circuit applies the increment-style operations seen in Figures 5-3 and 5-6, each conditioned on a bit of b, and it functions correctly even when b is in a superposition."
+      th: "ตามที่เนื้อหาอธิบาย วงจรนี้นำการดำเนินการแบบ increment ที่เห็นใน Figure 5-3 และ 5-6 มาใช้โดยมีเงื่อนไขจากแต่ละบิตของ b และทำงานได้ถูกต้องแม้ b จะอยู่ในสถานะซ้อนทับ"
+
+  - id: ch4_q12
+    question:
+      ja: "a += bの実装(Example 5-2)が、固定整数を加算する場合と比べて優れている点は何か。"
+      en: "What advantage does the implementation of a += b (Example 5-2) have compared to adding a fixed integer?"
+      th: "การนำ a += b ไปใช้งาน (Example 5-2) มีข้อได้เปรียบอย่างไรเมื่อเทียบกับการบวกจำนวนเต็มคงที่"
+    image: null
+    options:
+      ja:
+        - "入力の値(aやbの状態)が変わってもゲート自体を再構成する必要がない"
+        - "加算処理の実行速度そのものが速くなる"
+        - "使用する量子ビット数が必ず減る"
+        - "オーバーフローが原理的に発生しなくなる"
+      en:
+        - "The gates themselves do not need to be reconfigured even when the input values (the states of a or b) change"
+        - "The execution speed of the addition itself becomes faster"
+        - "The number of qubits used is always reduced"
+        - "Overflow becomes impossible in principle"
+      th:
+        - "ไม่จำเป็นต้องปรับโครงสร้างเกทใหม่แม้ค่าอินพุต (สถานะของ a หรือ b) จะเปลี่ยนไป"
+        - "ความเร็วในการดำเนินการบวกเองจะเร็วขึ้น"
+        - "จำนวนคิวบิตที่ใช้จะลดลงเสมอ"
+        - "overflow จะไม่เกิดขึ้นได้เลยในทางทฤษฎี"
+    answer_index: 0
+    explanation:
+      ja: "固定整数を加える場合は値ごとにゲート構成を変える必要があったが、a += bでは入力値(aやbの重ね合わせ)が変化してもゲート構成自体は変わらない、と本文で述べられている。"
+      en: "The text states that while adding a fixed integer required changing the gate configuration for each value, with a += b the gate configuration itself remains unchanged even as the input values (the superpositions of a or b) vary."
+      th: "เนื้อหาระบุว่าในขณะที่การบวกจำนวนเต็มคงที่ต้องเปลี่ยนโครงสร้างเกทตามแต่ละค่า แต่สำหรับ a += b โครงสร้างเกทเองจะไม่เปลี่ยนแปลงแม้ค่าอินพุต (การซ้อนทับของ a หรือ b) จะเปลี่ยนไป"
+
+  - id: ch4_q13
+    question:
+      ja: "新しいレジスタcに c = a + b として加算結果を格納する素朴な実装がQPUで許されない理由として、本文が挙げているものはどれか。"
+      en: "What reason does the text give for why a naive implementation that stores the result of addition as c = a + b in a new register c is not allowed on a QPU?"
+      th: "เนื้อหาระบุเหตุผลใดว่าเหตุใดการนำไปใช้งานแบบตรงไปตรงมาที่เก็บผลบวกลงในรีจิสเตอร์ใหม่ c ในรูป c = a + b จึงไม่ได้รับอนุญาตบน QPU"
+    image: null
+    options:
+      ja:
+        - "cの元の内容が失われ可逆性に反し、さらにb = c - aとすればaのコピーが作れてしまいコピー禁止則にも反するため"
+        - "量子コンピュータには加算という演算自体が存在しないため"
+        - "cレジスタは常に読み出し専用に固定されているため"
+        - "量子ビットは3つ以上のレジスタを同時に扱えないため"
+      en:
+        - "Because the original contents of c would be lost, violating reversibility, and furthermore b = c - a would allow a copy of a to be made, violating the no-cloning rule as well"
+        - "Because the operation of addition does not exist at all on a quantum computer"
+        - "Because register c is always fixed as read-only"
+        - "Because qubits cannot handle three or more registers at the same time"
+      th:
+        - "เพราะเนื้อหาเดิมของ c จะสูญหาย ซึ่งขัดกับหลักการผันกลับได้ และยิ่งไปกว่านั้น b = c - a จะทำให้สามารถสร้างสำเนาของ a ได้ ซึ่งขัดกับกฎห้ามคัดลอกด้วย"
+        - "เพราะการดำเนินการบวกไม่มีอยู่บนคอมพิวเตอร์ควอนตัมเลย"
+        - "เพราะรีจิสเตอร์ c ถูกกำหนดตายตัวให้เป็นแบบอ่านอย่างเดียวเสมอ"
+        - "เพราะคิวบิตไม่สามารถจัดการรีจิสเตอร์ตั้งแต่สามตัวขึ้นไปพร้อมกันได้"
+    answer_index: 0
+    explanation:
+      ja: "本文では、c = a + bは(1)cの元の値が失われて可逆性に違反し、(2)b = c - aとすることでaの複製が作れてしまいコピー禁止則にも違反すると説明されている。"
+      en: "The text explains that c = a + b (1) loses c's original value, violating reversibility, and (2) allows a duplicate of a to be made via b = c - a, violating the no-cloning rule as well."
+      th: "เนื้อหาอธิบายว่า c = a + b (1) ทำให้ค่าเดิมของ c สูญหาย ขัดกับหลักการผันกลับได้ และ (2) ทำให้สามารถสร้างสำเนาของ a ได้ผ่าน b = c - a ซึ่งขัดกับกฎห้ามคัดลอกด้วย"
+
+  - id: ch4_q14
+    question:
+      ja: "a -= b を実装する最も簡単な方法として、本文が述べているものはどれか。"
+      en: "What does the text say is the simplest way to implement a -= b?"
+      th: "เนื้อหาระบุว่าวิธีที่ง่ายที่สุดในการนำ a -= b ไปใช้งานคืออะไร"
+    image: null
+    options:
+      ja:
+        - "a += b を実現するゲート列を逆順に実行する"
+        - "bを先にREADしてから古典的に減算する"
+        - "減算専用の全く新しい回路をゼロから設計する必要がある"
+        - "bの符号を反転させてからa += 0を実行する"
+      en:
+        - "Run the gate sequence that implements a += b in reverse order"
+        - "READ b first, then subtract classically"
+        - "An entirely new circuit dedicated to subtraction must be designed from scratch"
+        - "Invert the sign of b and then execute a += 0"
+      th:
+        - "รันลำดับเกทที่ใช้ทำ a += b ย้อนกลับ"
+        - "ทำ READ b ก่อน แล้วจึงลบแบบคลาสสิก"
+        - "ต้องออกแบบวงจรใหม่ทั้งหมดสำหรับการลบโดยเฉพาะตั้งแต่ต้น"
+        - "พลิกเครื่องหมายของ b แล้วจึงดำเนินการ a += 0"
+    answer_index: 0
+    explanation:
+      ja: "本文では、a -= bはa += bのゲート群を逆順に実行するだけで実現できると述べられている。"
+      en: "The text states that a -= b can be achieved simply by running the gates of a += b in reverse order."
+      th: "เนื้อหาระบุว่า a -= b สามารถทำได้เพียงแค่รันชุดเกทของ a += b ย้อนกลับ"
+
+  - id: ch4_q15
+    question:
+      ja: "Table 5-1に示される3ビットの2の補数表現において、ビット列「101」が表す整数値はどれか。"
+      en: "In the 3-bit two's complement representation shown in Table 5-1, what integer value does the bit string \"101\" represent?"
+      th: "ในการแทนค่าแบบส่วนเติมเต็มสอง (two's complement) 3 บิต ที่แสดงใน Table 5-1 ลำดับบิต \"101\" แทนค่าจำนวนเต็มใด"
+    image: null
+    options:
+      ja:
+        - "-3"
+        - "5"
+        - "-5"
+        - "3"
+      en:
+        - "-3"
+        - "5"
+        - "-5"
+        - "3"
+      th:
+        - "-3"
+        - "5"
+        - "-5"
+        - "3"
+    answer_index: 0
+    explanation:
+      ja: "Table 5-1によれば、3ビット2の補数表現では000〜011が0〜3、100〜111が-4〜-1に対応しており、101は-3を表す。"
+      en: "According to Table 5-1, in 3-bit two's complement, 000-011 correspond to 0-3 and 100-111 correspond to -4 to -1, so 101 represents -3."
+      th: "ตาม Table 5-1 ในการแทนค่าแบบส่วนเติมเต็มสอง 3 บิต ค่า 000-011 สอดคล้องกับ 0-3 และ 100-111 สอดคล้องกับ -4 ถึง -1 ดังนั้น 101 จึงแทนค่า -3"
+
+  - id: ch4_q16
+    question:
+      ja: "2の補数表現において、レジスタの最上位ビット(highest-order bit)は何を表すか。"
+      en: "In two's complement representation, what does the highest-order bit of a register represent?"
+      th: "ในการแทนค่าแบบส่วนเติมเต็มสอง บิตสูงสุด (highest-order bit) ของรีจิสเตอร์แทนอะไร"
+    image: null
+    options:
+      ja:
+        - "整数の符号(正か負か)"
+        - "常に0に固定されるパリティビット"
+        - "オーバーフローが発生したかどうか"
+        - "桁上げ(キャリー)が発生したかどうか"
+      en:
+        - "The sign of the integer (positive or negative)"
+        - "A parity bit that is always fixed at 0"
+        - "Whether or not an overflow has occurred"
+        - "Whether or not a carry has occurred"
+      th:
+        - "เครื่องหมายของจำนวนเต็ม (บวกหรือลบ)"
+        - "บิตพาริตี (parity bit) ที่ถูกกำหนดให้เป็น 0 เสมอ"
+        - "ว่าเกิด overflow ขึ้นหรือไม่"
+        - "ว่าเกิดการทดเลข (carry) ขึ้นหรือไม่"
+    answer_index: 0
+    explanation:
+      ja: "本文では、最上位ビットは整数の符号を示す便利な指標として機能すると述べられている。"
+      en: "The text states that the highest-order bit serves as a convenient indicator of the integer's sign."
+      th: "เนื้อหาระบุว่าบิตสูงสุดทำหน้าที่เป็นตัวบ่งชี้เครื่องหมายของจำนวนเต็มที่สะดวกต่อการใช้งาน"
+
+  - id: ch4_q17
+    question:
+      ja: "下図(Figure 5-9)は2の補数表現における符号反転(a = -a)の回路である。この回路が行う演算手順として正しいものはどれか。"
+      en: "The figure below (Figure 5-9) is a circuit for sign inversion (a = -a) in two's complement representation. Which of the following correctly describes the operational steps this circuit performs?"
+      th: "รูปด้านล่าง (Figure 5-9) เป็นวงจรสำหรับการพลิกเครื่องหมาย (a = -a) ในการแทนค่าแบบส่วนเติมเต็มสอง ข้อใดอธิบายขั้นตอนการดำเนินการของวงจรนี้ได้ถูกต้อง"
+    image: "images/ch4/img-012.png"
+    options:
+      ja:
+        - "すべてのビットを反転してから、1を加える"
+        - "1を引いてから、すべてのビットを反転する"
+        - "最上位ビットのみを反転する"
+        - "全ビットを2倍してから1を引く"
+      en:
+        - "Invert all the bits, then add 1"
+        - "Subtract 1, then invert all the bits"
+        - "Invert only the highest-order bit"
+        - "Double all the bits, then subtract 1"
+      th:
+        - "พลิกบิตทั้งหมดก่อน แล้วจึงบวก 1"
+        - "ลบ 1 ก่อน แล้วจึงพลิกบิตทั้งหมด"
+        - "พลิกเฉพาะบิตสูงสุดเท่านั้น"
+        - "เพิ่มบิตทั้งหมดเป็นสองเท่า แล้วจึงลบ 1"
+    answer_index: 0
+    explanation:
+      ja: "本文にある通り、2の補数での符号反転は「全ビットを反転し、その後1を加える」という手順で行われ、図の回路も最初にNOT(⊕)ゲート群、続いてincrementと同様の桁上げ構造になっている。"
+      en: "As stated in the text, sign inversion in two's complement is performed by \"inverting all bits, then adding 1,\" and the circuit in the figure likewise consists of a group of NOT (⊕) gates followed by a carry structure similar to increment."
+      th: "ตามที่เนื้อหาระบุ การพลิกเครื่องหมายในส่วนเติมเต็มสองทำโดย \"พลิกบิตทั้งหมด แล้วจึงบวก 1\" และวงจรในรูปก็ประกอบด้วยกลุ่มเกท NOT (⊕) ก่อน ตามด้วยโครงสร้างทดเลขที่คล้ายกับ increment"
+
+  - id: ch4_q18
+    question:
+      ja: "3ビットの2の補数表現において、符号反転(negate)を行っても値が変化しない特別な数値はどれか。"
+      en: "In 3-bit two's complement representation, which special value remains unchanged even after sign inversion (negate)?"
+      th: "ในการแทนค่าแบบส่วนเติมเต็มสอง 3 บิต ค่าพิเศษใดที่ไม่เปลี่ยนแปลงแม้จะทำการพลิกเครื่องหมาย (negate)"
+    image: null
+    options:
+      ja:
+        - "-4"
+        - "0"
+        - "-1"
+        - "3"
+      en:
+        - "-4"
+        - "0"
+        - "-1"
+        - "3"
+      th:
+        - "-4"
+        - "0"
+        - "-1"
+        - "3"
+    answer_index: 0
+    explanation:
+      ja: "脚注にある通り、3ビットでは+4に対応する表現が存在しないため、-4を符号反転しても値は変化しないままとなる。"
+      en: "As noted in the footnote, since there is no representation corresponding to +4 in 3 bits, negating -4 leaves its value unchanged."
+      th: "ตามเชิงอรรถ เนื่องจาก 3 บิตไม่มีการแทนค่าที่สอดคล้องกับ +4 การพลิกเครื่องหมายของ -4 จึงทำให้ค่าไม่เปลี่ยนแปลง"
+
+  - id: ch4_q19
+    question:
+      ja: "Example 5-3のa.addSquared(b)(a += b * b)の実装について、正しい記述はどれか。"
+      en: "Which statement is correct about the implementation of a.addSquared(b) (a += b * b) in Example 5-3?"
+      th: "ข้อใดอธิบายการนำ a.addSquared(b) (a += b * b) ใน Example 5-3 ไปใช้งานได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "bのビットを条件とした繰り返し加算によって、bの2乗をaに加える"
+        - "aとbを単純に掛け合わせて全く新しいレジスタに格納する"
+        - "bを2倍した値をaに加える"
+        - "aの2乗を計算してbに格納する"
+      en:
+        - "It adds b squared to a through repeated additions conditioned on the bits of b"
+        - "It simply multiplies a and b together and stores the result in a brand-new register"
+        - "It adds twice the value of b to a"
+        - "It computes a squared and stores it in b"
+      th:
+        - "มันบวกค่ากำลังสองของ b เข้ากับ a ผ่านการบวกซ้ำๆ ที่มีเงื่อนไขจากบิตของ b"
+        - "มันเพียงคูณ a กับ b เข้าด้วยกันแล้วเก็บผลลัพธ์ในรีจิสเตอร์ใหม่ทั้งหมด"
+        - "มันบวกค่า b คูณสองเข้ากับ a"
+        - "มันคำนวณค่ากำลังสองของ a แล้วเก็บลงใน b"
+    answer_index: 0
+    explanation:
+      ja: "本文の解説で、この回路はbのビットを条件として繰り返し加算(乗算)を行うことで、bの2乗をaに加えていると説明されている。"
+      en: "The text explains that this circuit performs repeated addition (multiplication) conditioned on the bits of b, thereby adding b squared to a."
+      th: "เนื้อหาอธิบายว่าวงจรนี้ทำการบวกซ้ำๆ (การคูณ) โดยมีเงื่อนไขจากบิตของ b ทำให้ได้ค่ากำลังสองของ b บวกเข้ากับ a"
+
+  - id: ch4_q20
+    question:
+      ja: "b = b * b (bの2乗をbに上書きする)という演算を可逆なQPU操作として実装できない理由は何か。"
+      en: "Why can the operation b = b * b (overwriting b with its own square) not be implemented as a reversible QPU operation?"
+      th: "เหตุใดการดำเนินการ b = b * b (เขียนทับ b ด้วยค่ากำลังสองของตัวมันเอง) จึงไม่สามารถนำไปใช้งานเป็นการดำเนินการ QPU ที่ผันกลับได้"
+    image: null
+    options:
+      ja:
+        - "符号ビットの情報が失われてしまい、元に戻せなくなるため"
+        - "掛け算という演算自体がQPUでは定義されていないため"
+        - "bが2つ以上の値を同時に取ることができないため"
+        - "スクラッチ量子ビットが常に不足するため"
+      en:
+        - "Because information in the sign bit is lost and cannot be recovered"
+        - "Because the operation of multiplication itself is not defined on a QPU"
+        - "Because b cannot hold two or more values simultaneously"
+        - "Because scratch qubits are always in insufficient supply"
+      th:
+        - "เพราะข้อมูลในบิตเครื่องหมายจะสูญหายและไม่สามารถกู้คืนได้"
+        - "เพราะการดำเนินการคูณเองไม่ได้ถูกนิยามไว้บน QPU"
+        - "เพราะ b ไม่สามารถมีค่าตั้งแต่สองค่าขึ้นไปพร้อมกันได้"
+        - "เพราะคิวบิตสำรอง (scratch qubit) มีไม่เพียงพอเสมอ"
+    answer_index: 0
+    explanation:
+      ja: "本文では、b = b * bを素朴に実装しようとすると常に符号ビットの情報を失ってしまい、可逆な操作の組み合わせが存在しないと述べられている。一方でa += b * bは可逆(逆演算はa -= b * b)である。"
+      en: "The text explains that any naive implementation of b = b * b inevitably loses information in the sign bit, so no combination of reversible operations exists for it. By contrast, a += b * b is reversible (its inverse is a -= b * b)."
+      th: "เนื้อหาอธิบายว่าการนำ b = b * b ไปใช้งานแบบตรงไปตรงมาจะสูญเสียข้อมูลในบิตเครื่องหมายเสมอ จึงไม่มีชุดการดำเนินการที่ผันกลับได้สำหรับมัน ในทางกลับกัน a += b * b สามารถผันกลับได้ (การดำเนินการผกผันคือ a -= b * b)"
+
+  - id: ch4_q21
+    question:
+      ja: "量子条件実行(quantum-conditional execution)についての説明として正しいものはどれか。"
+      en: "Which statement correctly describes quantum-conditional execution?"
+      th: "ข้อใดอธิบายการดำเนินการแบบมีเงื่อนไขเชิงควอนตัม (quantum-conditional execution) ได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "条件となる値が重ね合わせで「セットされている/されていない」状態にあるとき、それに条件づけられた演算も重ね合わせで「実行される/されない」ことになる"
+        - "量子コンピュータでは条件分岐(if文)は原理的に実装不可能である"
+        - "条件実行は必ずREAD操作を伴わなければならない"
+        - "条件実行はコピー禁止則に違反するため使用できない"
+      en:
+        - "When the value that serves as the condition is in a superposition of being \"set/not set,\" the operation conditioned on it is likewise carried out in a superposition of being \"executed/not executed\""
+        - "Conditional branching (if statements) is fundamentally impossible to implement on a quantum computer"
+        - "Conditional execution must always be accompanied by a READ operation"
+        - "Conditional execution cannot be used because it violates the no-cloning rule"
+      th:
+        - "เมื่อค่าที่ใช้เป็นเงื่อนไขอยู่ในสถานะซ้อนทับของการ \"ถูกตั้งค่า/ไม่ถูกตั้งค่า\" การดำเนินการที่มีเงื่อนไขจากค่านั้นก็จะถูก \"ดำเนินการ/ไม่ดำเนินการ\" ในรูปของการซ้อนทับเช่นกัน"
+        - "การแตกแขนงแบบมีเงื่อนไข (คำสั่ง if) ไม่สามารถนำไปใช้งานได้เลยบนคอมพิวเตอร์ควอนตัมในทางหลักการ"
+        - "การดำเนินการแบบมีเงื่อนไขต้องมาพร้อมกับการดำเนินการ READ เสมอ"
+        - "การดำเนินการแบบมีเงื่อนไขไม่สามารถใช้ได้เพราะขัดกับกฎห้ามคัดลอก"
+    answer_index: 0
+    explanation:
+      ja: "本文では、従来のコンピュータと異なりQPUでは条件となる値が重ね合わせにあり得るため、それに依存する演算も重ね合わせで「実行/不実行」される、と説明されている。"
+      en: "The text explains that unlike conventional computers, on a QPU the condition value can be in a superposition, so the operation depending on it is likewise \"executed/not executed\" as a superposition."
+      th: "เนื้อหาอธิบายว่าต่างจากคอมพิวเตอร์แบบดั้งเดิม บน QPU ค่าที่ใช้เป็นเงื่อนไขสามารถอยู่ในสถานะซ้อนทับได้ ดังนั้นการดำเนินการที่ขึ้นกับค่านั้นจึงถูก \"ดำเนินการ/ไม่ดำเนินการ\" ในรูปของการซ้อนทับเช่นกัน"
+
+  - id: ch4_q22
+    question:
+      ja: "Example 5-4の回路(a.subtract(3); b.add(1, a.bits(0x4)); a.add(3);)をaが|1⟩と|5⟩の重ね合わせの状態で実行した場合について、下図のサークル格子(条件付き加算の前後)から読み取れる正しい説明はどれか。"
+      en: "When the circuit from Example 5-4 (a.subtract(3); b.add(1, a.bits(0x4)); a.add(3);) is executed with a in a superposition of |1⟩ and |5⟩, which explanation correctly matches what can be read from the circle grid (before and after the conditional addition) shown below?"
+      th: "เมื่อรันวงจรจาก Example 5-4 (a.subtract(3); b.add(1, a.bits(0x4)); a.add(3);) โดยที่ a อยู่ในสถานะซ้อนทับของ |1⟩ และ |5⟩ ข้อใดอธิบายสิ่งที่อ่านได้จากตารางวงกลม (ก่อนและหลังการบวกแบบมีเงื่อนไข) ในรูปด้านล่างได้ถูกต้อง"
+    image: "images/ch4/img-016.png"
+    options:
+      ja:
+        - "aが3未満、またはaが6より大きい部分だけbがインクリメントされる"
+        - "aの値に関わらず、bは常にインクリメントされる"
+        - "aが3以上6以下のときのみbがインクリメントされる"
+        - "bの値によらず、aが常に3増加する"
+      en:
+        - "b is incremented only for the portion where a is less than 3 or a is greater than 6"
+        - "b is always incremented regardless of the value of a"
+        - "b is incremented only when a is between 3 and 6 inclusive"
+        - "a always increases by 3 regardless of the value of b"
+      th:
+        - "b จะถูกเพิ่มค่าเฉพาะส่วนที่ a น้อยกว่า 3 หรือ a มากกว่า 6 เท่านั้น"
+        - "b จะถูกเพิ่มค่าเสมอไม่ว่า a จะมีค่าใด"
+        - "b จะถูกเพิ่มค่าเฉพาะเมื่อ a อยู่ระหว่าง 3 ถึง 6 เท่านั้น"
+        - "a จะเพิ่มขึ้น 3 เสมอไม่ว่า b จะมีค่าใด"
+    answer_index: 0
+    explanation:
+      ja: "a-3を行った後の最上位ビットが立つのはaが0,1,2または7以上のとき(すなわちa<3またはa>6)であり、本文でも「列0,1,2,7のみが影響を受ける」と説明されている。"
+      en: "After computing a-3, the highest-order bit is set when a is 0, 1, 2, or 7 or greater (that is, a<3 or a>6), and the text likewise explains that \"only columns 0, 1, 2, 7 are affected.\""
+      th: "หลังจากคำนวณ a-3 บิตสูงสุดจะถูกตั้งค่าเมื่อ a เป็น 0, 1, 2 หรือ 7 ขึ้นไป (กล่าวคือ a<3 หรือ a>6) และเนื้อหาก็อธิบายเช่นกันว่า \"มีเพียงคอลัมน์ 0, 1, 2, 7 เท่านั้นที่ได้รับผลกระทบ\""
+
+  - id: ch4_q23
+    question:
+      ja: "Example 5-5の「位相エンコーディング(phase-encoded results)」の説明として正しいものはどれか。"
+      en: "Which statement correctly describes the \"phase-encoded results\" in Example 5-5?"
+      th: "ข้อใดอธิบาย \"ผลลัพธ์ที่เข้ารหัสด้วยเฟส (phase-encoded results)\" ใน Example 5-5 ได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "演算後もレジスタの各状態をREADする確率(振幅の大きさ)は変化せず、条件を満たす状態の位相だけが反転する"
+        - "条件を満たす状態の振幅の大きさが2倍になる"
+        - "条件を満たさない状態が完全に消去される"
+        - "READを行うことで、この演算が行われたことを確実に確認できる"
+      en:
+        - "After the operation, the probability of READing each state of the register (the magnitude of the amplitude) remains unchanged, and only the phase of states satisfying the condition is inverted"
+        - "The magnitude of the amplitude of states satisfying the condition doubles"
+        - "States that do not satisfy the condition are completely erased"
+        - "Performing a READ reliably confirms that this operation has taken place"
+      th:
+        - "หลังการดำเนินการ ความน่าจะเป็นในการ READ แต่ละสถานะของรีจิสเตอร์ (ขนาดของแอมพลิจูด) ยังคงเดิม และมีเพียงเฟสของสถานะที่เข้าเงื่อนไขเท่านั้นที่ถูกพลิก"
+        - "ขนาดของแอมพลิจูดของสถานะที่เข้าเงื่อนไขจะเพิ่มเป็นสองเท่า"
+        - "สถานะที่ไม่เข้าเงื่อนไขจะถูกลบล้างไปโดยสิ้นเชิง"
+        - "การทำ READ จะยืนยันได้อย่างแน่นอนว่าการดำเนินการนี้เกิดขึ้นแล้ว"
+    answer_index: 0
+    explanation:
+      ja: "本文では、この操作は振幅の大きさを変えず、条件を満たす状態の位相だけを「マーク」するものであり、READの結果の確率分布はこの操作が行われたことを示さないと説明されている。"
+      en: "The text explains that this operation does not change the magnitude of the amplitudes but merely \"marks\" the phase of states satisfying the condition, and the probability distribution of READ results gives no indication that this operation occurred."
+      th: "เนื้อหาอธิบายว่าการดำเนินการนี้ไม่เปลี่ยนขนาดของแอมพลิจูด แต่เพียง \"ทำเครื่องหมาย\" เฟสของสถานะที่เข้าเงื่อนไขเท่านั้น และการแจกแจงความน่าจะเป็นของผล READ จะไม่บ่งชี้ว่าการดำเนินการนี้เกิดขึ้นแล้ว"
+
+  - id: ch4_q24
+    question:
+      ja: "下図(Figure 5-14)は「aが3未満かつbが1のとき位相を反転する」操作(Example 5-5)の前後をサークル記法で示したものである。図から読み取れることとして正しいものはどれか。"
+      en: "The figure below (Figure 5-14) shows, in circle notation, the state before and after the operation \"invert the phase when a is less than 3 and b is 1\" (Example 5-5). Which of the following correctly describes what can be read from the figure?"
+      th: "รูปด้านล่าง (Figure 5-14) แสดงสถานะก่อนและหลังการดำเนินการ \"พลิกเฟสเมื่อ a น้อยกว่า 3 และ b เป็น 1\" (Example 5-5) ด้วยสัญกรณ์วงกลม ข้อใดอธิบายสิ่งที่อ่านได้จากรูปนี้ได้ถูกต้อง"
+    image: "images/ch4/img-018.png"
+    options:
+      ja:
+        - "条件(a<3かつb=1)に該当する状態(色が変化している円)は、振幅の大きさは変わらず位相だけが変化している"
+        - "条件に該当する円は完全に消えている(振幅がゼロになる)"
+        - "条件に該当する円が新たに出現している(振幅がゼロから増加している)"
+        - "すべての円が同じように変化しており、条件による選別は起きていない"
+      en:
+        - "For states satisfying the condition (a<3 and b=1) — the circles whose color has changed — the magnitude of the amplitude is unchanged and only the phase has changed"
+        - "The circles satisfying the condition have disappeared entirely (their amplitude becomes zero)"
+        - "New circles satisfying the condition have appeared (their amplitude has increased from zero)"
+        - "All the circles have changed in the same way, with no selection occurring based on the condition"
+      th:
+        - "สำหรับสถานะที่เข้าเงื่อนไข (a<3 และ b=1) — วงกลมที่สีเปลี่ยนไป — ขนาดของแอมพลิจูดไม่เปลี่ยนแปลง มีเพียงเฟสเท่านั้นที่เปลี่ยนไป"
+        - "วงกลมที่เข้าเงื่อนไขหายไปโดยสิ้นเชิง (แอมพลิจูดกลายเป็นศูนย์)"
+        - "มีวงกลมใหม่ที่เข้าเงื่อนไขปรากฏขึ้น (แอมพลิจูดเพิ่มขึ้นจากศูนย์)"
+        - "วงกลมทั้งหมดเปลี่ยนแปลงในลักษณะเดียวกัน โดยไม่มีการคัดเลือกตามเงื่อนไขเกิดขึ้น"
+    answer_index: 0
+    explanation:
+      ja: "位相エンコーディングでは振幅の大きさは変化せず、条件を満たす状態(b=1の行でaが0,1,2,3の円)の位相だけが180度反転して色が変わる。"
+      en: "With phase encoding, the magnitude of the amplitudes does not change; only the phase of the states satisfying the condition (the circles where a is 0, 1, 2, or 3 in the b=1 row) flips by 180 degrees, changing their color."
+      th: "ในการเข้ารหัสด้วยเฟส ขนาดของแอมพลิจูดจะไม่เปลี่ยนแปลง มีเพียงเฟสของสถานะที่เข้าเงื่อนไข (วงกลมที่ a เป็น 0, 1, 2, 3 ในแถว b=1) เท่านั้นที่จะพลิก 180 องศา ทำให้สีเปลี่ยนไป"
+
+  - id: ch4_q25
+    question:
+      ja: "スクラッチ量子ビット(scratch qubit)の役割として、本文が説明しているものはどれか。"
+      en: "What role does the text describe for a scratch qubit?"
+      th: "เนื้อหาอธิบายบทบาทของคิวบิตสำรอง (scratch qubit) ว่าอย่างไร"
+    image: null
+    options:
+      ja:
+        - "入力や出力そのものではないが、演算を可逆にするために一時的な補助として使われる量子ビット"
+        - "常に測定専用に用いられる量子ビット"
+        - "エラー訂正のためだけに使われる量子ビット"
+        - "古典コンピュータとの通信専用に使われる量子ビット"
+      en:
+        - "A qubit that is not itself an input or output, but is used as a temporary aid to make an operation reversible"
+        - "A qubit used exclusively for measurement"
+        - "A qubit used solely for error correction"
+        - "A qubit used exclusively for communicating with a classical computer"
+      th:
+        - "คิวบิตที่ไม่ใช่อินพุตหรือเอาต์พุตโดยตรง แต่ถูกใช้เป็นตัวช่วยชั่วคราวเพื่อให้การดำเนินการผันกลับได้"
+        - "คิวบิตที่ใช้สำหรับการวัดเท่านั้นเสมอ"
+        - "คิวบิตที่ใช้เพื่อการแก้ไขข้อผิดพลาดเท่านั้น"
+        - "คิวบิตที่ใช้สำหรับสื่อสารกับคอมพิวเตอร์แบบคลาสสิกเท่านั้น"
+    answer_index: 0
+    explanation:
+      ja: "本文では、スクラッチ量子ビットは入出力の符号化には直接関与しないが、それらをつなぐ量子ロジックを一時的に助ける役割を果たすと説明されている。"
+      en: "The text explains that a scratch qubit is not directly involved in encoding the input or output, but temporarily assists the quantum logic that connects them."
+      th: "เนื้อหาอธิบายว่าคิวบิตสำรองไม่ได้มีส่วนโดยตรงในการเข้ารหัสอินพุตหรือเอาต์พุต แต่ช่วยเหลือตรรกะควอนตัมที่เชื่อมโยงสิ่งเหล่านั้นเข้าด้วยกันเป็นการชั่วคราว"
+
+  - id: ch4_q26
+    question:
+      ja: "符号付き整数aに対する絶対値abs(a)を、スクラッチ量子ビットなしで直接実装できない理由は何か。"
+      en: "Why can the absolute value abs(a) of a signed integer a not be implemented directly without a scratch qubit?"
+      th: "เหตุใดค่าสัมบูรณ์ abs(a) ของจำนวนเต็มมีเครื่องหมาย a จึงไม่สามารถนำไปใช้งานโดยตรงได้โดยไม่มีคิวบิตสำรอง"
+    image: null
+    options:
+      ja:
+        - "abs関数自体が入力の符号情報を破壊してしまうため、可逆な操作の組み合わせでは実現できない"
+        - "QPUには絶対値を計算する専用ハードウェアが存在しないため"
+        - "絶対値の計算にはHADゲートが使用できない制約があるため"
+        - "コンパイル時に必ずエラーが発生し実行できないため"
+      en:
+        - "Because the abs function itself destroys the sign information of the input, it cannot be realized with any combination of reversible operations"
+        - "Because there is no dedicated hardware on a QPU for computing absolute value"
+        - "Because there is a restriction preventing the use of the HAD gate when computing absolute value"
+        - "Because it always produces a compile-time error and cannot be executed"
+      th:
+        - "เพราะฟังก์ชัน abs เองจะทำลายข้อมูลเครื่องหมายของอินพุต จึงไม่สามารถทำได้ด้วยชุดการดำเนินการที่ผันกลับได้"
+        - "เพราะ QPU ไม่มีฮาร์ดแวร์เฉพาะสำหรับคำนวณค่าสัมบูรณ์"
+        - "เพราะมีข้อจำกัดที่ไม่สามารถใช้เกท HAD ในการคำนวณค่าสัมบูรณ์ได้"
+        - "เพราะจะเกิดข้อผิดพลาดตอนคอมไพล์เสมอและไม่สามารถรันได้"
+    answer_index: 0
+    explanation:
+      ja: "本文では、abs(a)という数学関数自体が入力の符号に関する情報を失わせるため、どんなに工夫してもスクラッチなしでは可逆なQPU操作の組み合わせを見つけることができないと説明されている。"
+      en: "The text explains that the mathematical function abs(a) itself discards information about the sign of the input, so no matter how it is arranged, no combination of reversible QPU operations can be found without a scratch qubit."
+      th: "เนื้อหาอธิบายว่าฟังก์ชันทางคณิตศาสตร์ abs(a) เองทำให้ข้อมูลเกี่ยวกับเครื่องหมายของอินพุตสูญหายไป ไม่ว่าจะจัดวางอย่างไรก็ไม่สามารถหาชุดการดำเนินการ QPU ที่ผันกลับได้โดยไม่มีคิวบิตสำรอง"
+
+  - id: ch4_q27
+    question:
+      ja: "下図(Figure 5-16)のabs(a)回路で、aの最上位ビット(0x4、符号ビット)からスクラッチ量子ビットへかかる最初のCNOTゲートについて、正しい説明はどれか。"
+      en: "In the abs(a) circuit shown below (Figure 5-16), which statement correctly describes the first CNOT gate going from the highest-order bit of a (0x4, the sign bit) to the scratch qubit?"
+      th: "ในวงจร abs(a) ที่แสดงด้านล่าง (Figure 5-16) ข้อใดอธิบายเกท CNOT ตัวแรกที่กระทำจากบิตสูงสุดของ a (0x4 ซึ่งเป็นบิตเครื่องหมาย) ไปยังคิวบิตสำรองได้ถูกต้อง"
+    image: "images/ch4/img-020.png"
+    options:
+      ja:
+        - "符号ビットの値をスクラッチ量子ビットへ「コピー」しているのではなく、両者を「エンタングル」させている"
+        - "符号ビットの値をスクラッチ量子ビットへ完全にコピーしている"
+        - "スクラッチ量子ビットを常に|1⟩へ初期化している"
+        - "aの符号ビットの値を消去(リセット)している"
+      en:
+        - "Rather than \"copying\" the value of the sign bit to the scratch qubit, it \"entangles\" the two"
+        - "It completely copies the value of the sign bit to the scratch qubit"
+        - "It always initializes the scratch qubit to |1⟩"
+        - "It erases (resets) the value of a's sign bit"
+      th:
+        - "แทนที่จะ \"คัดลอก\" ค่าของบิตเครื่องหมายไปยังคิวบิตสำรอง มันกลับทำให้ทั้งสองเกิด \"การพัวพัน (entangle)\" กัน"
+        - "มันคัดลอกค่าของบิตเครื่องหมายไปยังคิวบิตสำรองอย่างสมบูรณ์"
+        - "มันเริ่มต้นคิวบิตสำรองเป็น |1⟩ เสมอ"
+        - "มันลบ (รีเซ็ต) ค่าบิตเครื่องหมายของ a"
+    answer_index: 0
+    explanation:
+      ja: "本文で強調されている通り、量子ビットはコピーできないため、このCNOTは符号ビットとスクラッチビットを「コピー」するのではなく「エンタングル」させていると説明されている。"
+      en: "As emphasized in the text, since qubits cannot be copied, this CNOT is explained as \"entangling\" the sign bit and the scratch bit rather than \"copying\" one to the other."
+      th: "ตามที่เนื้อหาเน้นย้ำ เนื่องจากไม่สามารถคัดลอกคิวบิตได้ CNOT นี้จึงถูกอธิบายว่าทำให้บิตเครื่องหมายและบิตสำรอง \"พัวพัน\" กัน แทนที่จะ \"คัดลอก\" ค่าจากตัวหนึ่งไปยังอีกตัวหนึ่ง"
+
+  - id: ch4_q28
+    question:
+      ja: "「アンコンピュート(uncomputing)」というテクニックの説明として正しいものはどれか。"
+      en: "Which statement correctly describes the technique known as \"uncomputing\"?"
+      th: "ข้อใดอธิบายเทคนิคที่เรียกว่า \"การคำนวณย้อนกลับ (uncomputing)\" ได้ถูกต้อง"
+    image: null
+    options:
+      ja:
+        - "スクラッチ量子ビットをエンタングルさせた演算を逆順に実行し、スクラッチビットを初期の|0⟩状態(かつ非エンタングル状態)に戻す手法"
+        - "計算結果をREADしてから古典コンピュータで再計算するテクニック"
+        - "エラーが発生した量子ビットを新しい量子ビットと交換するテクニック"
+        - "量子レジスタの値をコピーして別の場所に保存しておく手法"
+      en:
+        - "A technique that runs the operations that entangled a scratch qubit in reverse order, returning the scratch bit to its initial |0⟩ state (and disentangling it)"
+        - "A technique that READs the computed result and then recomputes it on a classical computer"
+        - "A technique that exchanges a qubit where an error occurred with a new qubit"
+        - "A technique that copies the value of a quantum register and saves it elsewhere"
+      th:
+        - "เทคนิคที่รันการดำเนินการที่ทำให้คิวบิตสำรองเกิดการพัวพันย้อนกลับ เพื่อคืนบิตสำรองสู่สถานะเริ่มต้น |0⟩ (และหลุดจากการพัวพัน)"
+        - "เทคนิคที่ทำ READ ผลลัพธ์ที่คำนวณได้ แล้วจึงคำนวณใหม่บนคอมพิวเตอร์แบบคลาสสิก"
+        - "เทคนิคที่แลกเปลี่ยนคิวบิตที่เกิดข้อผิดพลาดกับคิวบิตใหม่"
+        - "เทคนิคที่คัดลอกค่าของรีจิสเตอร์ควอนตัมแล้วเก็บไว้ในที่อื่น"
+    answer_index: 0
+    explanation:
+      ja: "本文では、uncomputingとはスクラッチ量子ビットをエンタングルさせた元の演算を逆順に行うことで、スクラッチビットを解きほぐし初期状態|0⟩へ戻す手法であると説明されている。"
+      en: "The text explains that uncomputing is a technique of running the original operations that entangled the scratch qubit in reverse, thereby disentangling the scratch bit and returning it to its initial state of |0⟩."
+      th: "เนื้อหาอธิบายว่าการคำนวณย้อนกลับคือเทคนิคที่รันการดำเนินการเดิมที่ทำให้คิวบิตสำรองพัวพันย้อนกลับ เพื่อคลี่คลายบิตสำรองและคืนสู่สถานะเริ่มต้น |0⟩"
+
+  - id: ch4_q29
+    question:
+      ja: "b += abs(a) をスクラッチ量子ビットとuncomputingを使って実装する場合(Figure 5-18)、uncompute後もなぜ有用な計算結果が失われずに残るのか。"
+      en: "When b += abs(a) is implemented using a scratch qubit and uncomputing (Figure 5-18), why does the useful computed result remain intact even after uncomputing?"
+      th: "เมื่อ b += abs(a) ถูกนำไปใช้งานโดยใช้คิวบิตสำรองและการคำนวณย้อนกลับ (Figure 5-18) เหตุใดผลลัพธ์ที่เป็นประโยชน์จึงยังคงอยู่แม้หลังการคำนวณย้อนกลับ"
+    image: null
+    options:
+      ja:
+        - "abs(a)の計算結果はすでにb += abs(a)としてbレジスタへ反映済みであり、uncomputeするのはabs(a)を計算するために使ったaとスクラッチビット周りの一時的な演算部分だけだから"
+        - "uncomputeは形式的な操作であり、実際には量子状態を何も変化させていないから"
+        - "bレジスタの値は演算のたびに自動的にバックアップされているから"
+        - "スクラッチ量子ビットに答えのコピーが常に保存され続けるから"
+      en:
+        - "Because the result of abs(a) has already been reflected in register b as b += abs(a), and only the temporary operations involving a and the scratch bit used to compute abs(a) are uncomputed"
+        - "Because uncomputing is a purely formal operation that does not actually change the quantum state at all"
+        - "Because the value of register b is automatically backed up with every operation"
+        - "Because a copy of the answer is always kept stored in the scratch qubit"
+      th:
+        - "เพราะผลลัพธ์ของ abs(a) ได้ถูกสะท้อนลงในรีจิสเตอร์ b แล้วในรูปแบบ b += abs(a) และมีเพียงการดำเนินการชั่วคราวที่เกี่ยวข้องกับ a และบิตสำรองที่ใช้คำนวณ abs(a) เท่านั้นที่ถูกคำนวณย้อนกลับ"
+        - "เพราะการคำนวณย้อนกลับเป็นการดำเนินการเชิงรูปแบบเท่านั้น ไม่ได้เปลี่ยนแปลงสถานะควอนตัมจริงๆ เลย"
+        - "เพราะค่าของรีจิสเตอร์ b ถูกสำรองข้อมูลโดยอัตโนมัติทุกครั้งที่มีการดำเนินการ"
+        - "เพราะสำเนาของคำตอบจะถูกเก็บไว้ในคิวบิตสำรองตลอดเวลา"
+    answer_index: 0
+    explanation:
+      ja: "本文では、b += abs(a)のようにabs(a)の結果を先に他のレジスタ(b)へ反映させてから、abs(a)を計算するために使ったスクラッチビット周りの演算だけをuncomputeするため、bに反映済みの結果は保持されると説明されている。"
+      en: "The text explains that, as with b += abs(a), the result of abs(a) is first reflected in another register (b), and only the operations involving the scratch bit used to compute abs(a) are then uncomputed — so the result already reflected in b is preserved."
+      th: "เนื้อหาอธิบายว่าเช่นเดียวกับ b += abs(a) ผลลัพธ์ของ abs(a) จะถูกสะท้อนลงในรีจิสเตอร์อื่น (b) ก่อน จากนั้นจึงคำนวณย้อนกลับเฉพาะการดำเนินการที่เกี่ยวข้องกับบิตสำรองที่ใช้คำนวณ abs(a) เท่านั้น ทำให้ผลลัพธ์ที่สะท้อนลงใน b แล้วยังคงอยู่"
+
+  - id: ch4_q30
+    question:
+      ja: "多条件CNOTゲート(if a and b then c = ~c、トフォリゲート)の働きを通常のデジタル論理ゲート(AND, XORなど)を使って表すと、cの出力はどのように表されるか。"
+      en: "If the behavior of a multi-conditioned CNOT gate (if a and b then c = ~c, the Toffoli gate) is expressed using ordinary digital logic gates (AND, XOR, etc.), how is the output of c expressed?"
+      th: "หากแสดงพฤติกรรมของเกท CNOT แบบหลายเงื่อนไข (if a and b then c = ~c หรือเกท Toffoli) ด้วยเกทตรรกะดิจิทัลทั่วไป (AND, XOR ฯลฯ) เอาต์พุตของ c จะแสดงได้อย่างไร"
+    image: null
+    options:
+      ja:
+        - "c = c XOR (a AND b)"
+        - "c = c AND (a XOR b)"
+        - "c = NOT(a AND b AND c)"
+        - "c = a XOR b XOR c XOR 1"
+      en:
+        - "c = c XOR (a AND b)"
+        - "c = c AND (a XOR b)"
+        - "c = NOT(a AND b AND c)"
+        - "c = a XOR b XOR c XOR 1"
+      th:
+        - "c = c XOR (a AND b)"
+        - "c = c AND (a XOR b)"
+        - "c = NOT(a AND b AND c)"
+        - "c = a XOR b XOR c XOR 1"
+    answer_index: 0
+    explanation:
+      ja: "本文Figure 5-24で示されている通り、多条件CNOTゲートの働きはAND演算とXOR演算を組み合わせて c = c XOR (a AND b) と表現できる。"
+      en: "As shown in Figure 5-24 of the text, the behavior of the multi-conditioned CNOT gate can be expressed by combining AND and XOR operations as c = c XOR (a AND b)."
+      th: "ตามที่แสดงใน Figure 5-24 ของเนื้อหา พฤติกรรมของเกท CNOT แบบหลายเงื่อนไขสามารถแสดงได้โดยการรวมการดำเนินการ AND และ XOR เข้าด้วยกันเป็น c = c XOR (a AND b)"

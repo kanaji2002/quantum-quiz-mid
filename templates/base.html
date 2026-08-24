@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Quantum Quiz{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">⚛ Quantum Quiz</a>
+  <div class="topbar-right">
+    <nav>
+      <a href="{{ url_for('index') }}">{{ t('nav_home') }}</a>
+      <a href="{{ url_for('history') }}">{{ t('nav_history') }}</a>
+    </nav>
+    <div class="lang-switch">
+      {% for code in LANGS %}
+      <a href="{{ url_for('set_lang', code=code) }}" class="{{ 'active' if code == lang else '' }}">{{ LANG_LABELS[code] }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</header>
+<main class="container">
+{% block content %}{% endblock %}
+</main>
+<footer class="footer">{{ t('footer') }}</footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="progress-bar"><div class="progress-fill" style="width: {{ (progress[0] / progress[1] * 100) | round(1) }}%"></div></div>
+<p class="meta">{{ t('progress', cur=progress[0], total=progress[1]) }}　・　{{ t('score_inline', n=score) }}</p>
+
+<div class="question-card">
+  <h2 class="question-text">{{ q.question[lang] }}</h2>
+
+  {% if q.image %}
+  <img class="question-image" src="{{ url_for('static', filename=q.image) }}" alt="figure">
+  {% endif %}
+
+  {% if feedback %}
+    <ul class="options">
+      {% for opt in options %}
+      <li class="option
+        {% if loop.index0 == feedback.correct_pos %} correct{% endif %}
+        {% if loop.index0 == feedback.selected_pos and not feedback.correct %} wrong{% endif %}">
+        {{ opt }}
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="feedback {{ 'ok' if feedback.correct else 'ng' }}">
+      <p class="feedback-title">{% if feedback.correct %}{{ t('correct_title') }}{% else %}{{ t('wrong_title') }}{% endif %}</p>
+      {% if feedback.explanation %}<p class="explanation">{{ feedback.explanation }}</p>{% endif %}
+    </div>
+    <form method="post" action="{{ url_for('next_question') }}">
+      <button type="submit" class="btn-primary">{{ t('next_btn') }}</button>
+    </form>
+  {% else %}
+    <form method="post" action="{{ url_for('answer') }}">
+      <ul class="options selectable">
+        {% for opt in options %}
+        <li>
+          <label class="option-label">
+            <input type="radio" name="option" value="{{ loop.index0 }}" required>
+            <span>{{ opt }}</span>
+          </label>
+        </li>
+        {% endfor %}
+      </ul>
+      <button type="submit" class="btn-primary">{{ t('answer_btn') }}</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}
