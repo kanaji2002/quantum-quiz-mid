@@ -1,9 +1,10 @@
-# Programming Quantum Computers 章別クイズ（個人学習用）
+# Programming Quantum Computers — Chapter Quiz (Personal Study Tool)
 
-`Teleportation` / `One Qubit` / `Multi Qubit` / `Arithmetic` の4章から、各30問（計120問）の
-4択クイズを収録したローカル専用アプリです。配布は想定していません。
+A local-only app with 4-choice quizzes covering four chapters — `Teleportation`,
+`One Qubit`, `Multi Qubit`, and `Arithmetic` — 30 questions each (120 total).
+Not intended for distribution.
 
-## セットアップ
+## Setup
 
 ```bash
 cd quiz_app
@@ -12,24 +13,24 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## 起動
+## Run
 
 ```bash
 python3 app.py
 ```
 
-ブラウザで http://127.0.0.1:5001 を開いてください。
+Open http://127.0.0.1:5001 in your browser.
 
-## 使い方
+## Usage
 
-- ホーム画面で章（または全章まとめて）を選んでクイズ開始。問題の出題順は毎回固定です（前の問題の結果を参照する設問があるため）。
-- 選択肢をクリックして回答。正誤とその場で解説が表示されます。
-- 間違えた問題は自動で `quiz.db`（SQLite）に記録されます。
-- ヘッダーの「間違い履歴」から、これまでに間違えた回数の多い問題を確認できます（クリアも可能）。
-- ヘッダー右上で 日本語 / English / ไทย を切り替え可能です。問題文・選択肢・解説・画面表示すべてが選択した言語で表示されます。
+- On the home screen, pick a chapter (or all chapters combined) to start the quiz. Question order is fixed each time (some questions refer to the result of a previous one).
+- Click an option to answer. Correctness and an explanation are shown immediately.
+- Wrong answers are automatically logged to `quiz.db` (SQLite).
+- Use "Mistake History" in the header to review the questions you've gotten wrong most often (it can also be cleared).
+- Switch between Japanese / English / Thai from the top-right of the header. Question text, options, explanations, and the UI all display in the selected language.
 
-## データ構成
+## Data layout
 
-- `data/ch1.yaml` 〜 `data/ch4.yaml`: 問題データ（YAML）。各30問、`ja`/`en`/`th` の3言語を保持。
-- `static/images/ch1〜4/`: 教科書PDFから抽出した図版。
-- `quiz.db`: 実行時に自動生成されるSQLiteデータベース（間違い回答ログ）。gitignore等で除外推奨。
+- `data/ch1.yaml` – `data/ch4.yaml`: question data (YAML). 30 questions each, with `ja`/`en`/`th` translations.
+- `static/images/ch1-4/`: figures extracted from the textbook PDF.
+- `quiz.db`: SQLite database auto-generated at runtime (wrong-answer log). Excluded via `.gitignore`.
